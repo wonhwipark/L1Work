@@ -23,12 +23,12 @@
       "primary_label": "통합 r0003",
       "related": [
         {
-          "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0001_20261128_KST.md",
-          "label": "파일럿 r0001"
+          "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0003_20261129_KST.md",
+          "label": "추출 파일럿 r0003"
         }
       ],
-      "status": "인계 / 파일럿 대기",
-      "next_action": "대표 모듈 근거 대조"
+      "status": "인계 게시 / 업무 적용 미확인",
+      "next_action": "MD 사용처·target별 CMake 등록 확인"
     },
     {
       "id": "viewer-analyzer",
