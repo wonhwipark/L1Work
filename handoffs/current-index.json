@@ -23,16 +23,20 @@
       "primary_label": "통합 r0003",
       "related": [
         {
+          "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md",
+          "label": "추출 파일럿 r0005"
+        },
+        {
           "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0004_20261129_KST.md",
-          "label": "추출 파일럿 r0004"
+          "label": "이전 파일럿 r0004"
         },
         {
           "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0003_20261129_KST.md",
           "label": "이전 파일럿 r0003"
         }
       ],
-      "status": "인계 게시 / 현장 전환 미확인",
-      "next_action": "MD 정본 확인 시 구조화 전환·실조회 검증"
+      "status": "리뷰 반영 인계 / 현장 전환 대기",
+      "next_action": "G0-1 실행본 확인 후 전환 수락"
     },
     {
       "id": "viewer-analyzer",
