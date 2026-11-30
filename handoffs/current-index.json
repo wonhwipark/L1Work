@@ -86,11 +86,16 @@
     {
       "id": "job-mcp",
       "title": "Job-list · Agent MCP",
-      "primary": "L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md",
-      "primary_label": "통합 r0001",
-      "related": [],
-      "status": "인계 / 호스트 G0 대기",
-      "next_action": "기존 Run·Result 조회 확인"
+      "primary": "L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md",
+      "primary_label": "공통 E2E r0002",
+      "related": [
+        {
+          "file": "L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md",
+          "label": "기존 전문 스킬 r0001"
+        }
+      ],
+      "status": "통합 실행 인계 / 현장 G0 대기",
+      "next_action": "실제 Runner·LLM·MCP 계약 및 기존 결과 확인"
     },
     {
       "id": "control-center",
