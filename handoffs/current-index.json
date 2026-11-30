@@ -48,6 +48,15 @@
       "next_action": "회귀·활성본 검증"
     },
     {
+      "id": "viewer-skill-management",
+      "title": "Viewer Skill Management",
+      "primary": "L1_VIEWER_OPERATIONS_SKILL_MANAGEMENT_DETAILED_DESIGN_r0002_20261128_KST.md",
+      "primary_label": "상세 설계 r0002",
+      "related": [],
+      "status": "설계 인계 / 구현 방안 리뷰·Linux G0 대기",
+      "next_action": "기존 리뷰 결과·G0 근거 확인 후 구현"
+    },
+    {
       "id": "recovery",
       "title": "Channel Recovery",
       "primary": "L1_RECOVERY_POINT_ANALYSIS_INTEGRATED_IMPLEMENTATION_HANDOFF_r0008_20261127_KST.md",
