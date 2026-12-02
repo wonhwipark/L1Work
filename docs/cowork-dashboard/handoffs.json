@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md",
+      "title": "L1 Issue Analyzer 저사양 LLM · Source Map 활용 근본 원인 분석 인계",
+      "published_on": "2026-12-02"
+    },
+    {
       "filename": "L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md",
       "title": "L1 Workspace Viewer 개발·유지보수 이관 통합 인계서",
       "published_on": "2026-11-30"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md",
       "title": "L1 Source Map 정본 전환·구현·수락 인계",
-      "published_on": "2026-11-30"
-    },
-    {
-      "filename": "L1_MCP_JOBLIST_RESULT_EVIDENCE_READBACK_ONESHOT_HANDOFF_r0001_20261130_KST.md",
-      "title": "Linux MCP · Job-list Result/Evidence 조회 원샷 조사·보완 인계",
       "published_on": "2026-11-30"
     }
   ]
