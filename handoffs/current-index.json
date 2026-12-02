@@ -57,6 +57,15 @@
       "next_action": "기존 리뷰 결과·G0 근거 확인 후 구현"
     },
     {
+      "id": "issue-analyzer-rca",
+      "title": "Issue Analyzer · 근본 원인 분석",
+      "primary": "L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md",
+      "primary_label": "R2 판정 반영 인계 r0003",
+      "related": [],
+      "status": "R2 조건부 수용 / G0 읽기 전용 인계",
+      "next_action": "실제 진입점·캡처/빌드·peer·소비 계약 확인"
+    },
+    {
       "id": "recovery",
       "title": "Channel Recovery",
       "primary": "L1_RECOVERY_POINT_ANALYSIS_INTEGRATED_IMPLEMENTATION_HANDOFF_r0008_20261127_KST.md",
