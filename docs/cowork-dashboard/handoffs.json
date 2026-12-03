@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0005_20261204_KST.md",
+      "title": "L1Hub CoWork Windows–Linux 통합 오케스트레이션 인계서",
+      "published_on": "2026-12-04"
+    },
+    {
       "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0004_20261204_KST.md",
       "title": "L1Hub CoWork Windows–Linux 통합 설계·셋업 인계서",
       "published_on": "2026-12-04"
@@ -10,11 +15,6 @@
       "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0003_20261204_KST.md",
       "title": "L1Hub CoWork Windows–Linux 통합 설계·셋업 인계서",
       "published_on": "2026-12-04"
-    },
-    {
-      "filename": "L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md",
-      "title": "L1 Issue Analyzer 저사양 LLM · Source Map 활용 근본 원인 분석 인계",
-      "published_on": "2026-12-02"
     }
   ]
 }
