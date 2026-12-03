@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0003_20261204_KST.md",
+      "title": "L1Hub CoWork Windows–Linux 통합 설계·셋업 인계서",
+      "published_on": "2026-12-04"
+    },
+    {
       "filename": "L1_ISSUE_ANALYZER_LOW_LLM_SOURCE_MAP_RCA_IMPLEMENTATION_HANDOFF_r0003_20261202_KST.md",
       "title": "L1 Issue Analyzer 저사양 LLM · Source Map 활용 근본 원인 분석 인계",
       "published_on": "2026-12-02"
@@ -10,11 +15,6 @@
       "filename": "L1_CHANNEL_RECOVERY_LOW_LLM_INTEGRATED_DESIGN_HANDOFF_r0015_20261202_KST.md",
       "title": "L1 Channel Recovery 저사양 LLM 통합 설계 및 스킬 변경 제안 인계서 r0015",
       "published_on": "2026-12-02"
-    },
-    {
-      "filename": "L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md",
-      "title": "L1 Workspace Viewer 개발·유지보수 이관 통합 인계서",
-      "published_on": "2026-11-30"
     }
   ]
 }
