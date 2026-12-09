@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0002_20261210_KST.md",
+      "title": "Issue Analyzer 결과의 L1Hub·Windows·Viewer 연동 인계서",
+      "published_on": "2026-12-10"
+    },
+    {
       "filename": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
       "title": "Issue Analyzer 결과의 L1Hub·Windows·Viewer 연동 인계서",
       "published_on": "2026-12-09"
@@ -10,11 +15,6 @@
       "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0009_20261207_KST.md",
       "title": "L1Hub CoWork Windows–Linux 통합 오케스트레이션 인계서",
       "published_on": "2026-12-07"
-    },
-    {
-      "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0006_20261204_KST.md",
-      "title": "L1Hub CoWork Windows–Linux 통합 오케스트레이션 인계서",
-      "published_on": "2026-12-04"
     }
   ]
 }
