@@ -114,6 +114,24 @@
       "related": [],
       "status": "인계 / 업무 적용 미확인",
       "next_action": "권한·환경 G0 조사"
+    },
+    {
+      "id": "l1hub-cowork",
+      "title": "L1Hub · CoWork 셋업",
+      "primary": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0009_20261207_KST.md",
+      "primary_label": "개정 초안 r0009",
+      "related": [],
+      "status": "공개 인계 / 현장 전환 NOT_RUN",
+      "next_action": "업무 GPT로 G0 읽기 전용 확인"
+    },
+    {
+      "id": "issue-analyzer-l1hub",
+      "title": "Issue Analyzer · L1Hub 연동",
+      "primary": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
+      "primary_label": "연동 인계 r0001",
+      "related": [],
+      "status": "공개 인계 / 호스트·Viewer 검증 NOT_RUN",
+      "next_action": "지정 이슈 1건의 G0 범위 확인"
     }
   ]
 }

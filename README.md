@@ -1,5 +1,12 @@
 # L1Work
 
+## 공개 스킬 배포 및 인계서 게시
+
+- 신규 승인 ZIP은 [GitHub Releases](https://github.com/wonhwipark/L1Work/releases)에 첨부하고 릴리스 노트에 스킬명·버전·파일명·다운로드 링크·SHA-256을 기록합니다. 공개 승인 및 해시 확인을 마친 패키지를 게시합니다.
+- Skill Updater v0.5.44의 기본 `auto/latest` 설정은 GitHub Contents의 루트 ZIP을 우선 탐색합니다. 현장 전환 전에는 기존 자동 갱신 대상의 루트 ZIP도 함께 제공합니다. 사내 Windows·Linux의 활성 버전·실효 설정은 각 호스트에서 확인합니다.
+- Releases로 자동 갱신을 전환할 때는 해당 호스트가 요구하는 모든 승인 ZIP과 `skill-index.json`을 같은 최신 Release에 넣습니다. 매니페스트의 `schema_version: 1`과 스킬별 `version`, `asset`, `sha256`을 확인합니다. 격리 환경에서 `source.mode: release`, `source.allow_root_zip_discovery: false`로 대상 선택·다운로드·해시 검증을 확인한 뒤 호스트를 전환합니다. 사용 중인 루트 ZIP은 설치 경로와 기존 링크 검증을 마친 뒤 정리합니다.
+- 신규 공개 인계서는 [handoffs/](handoffs/README.md)에 게시합니다. 공개 검토본과 승인본의 상태를 구분해 [정본 인덱스 설정](handoffs/current-index.json)에 등록하고, 기존 문서는 용도·공개 범위·참조 링크를 확인해 정리합니다.
+
 ## Job-list v0.4.39 경량 One-shot 공개 배포 (2026-11-28 KST)
 
 - **[검증된 최종 패키지](job-list_v0_4_39_1128.zip)** — 314,842 bytes / SHA-256 `9d4fd7c31555080df50ce0b7fda728f81f37ad9ca26baf1fd52faf5c0ce03d84`, GitHub 원격 바이트 재조회 PASS.
