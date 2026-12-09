@@ -1,7 +1,7 @@
 # Viewer v0.5.6 기술 Knowledge·Work 가독성 통합 인계 r0001
 
 - 2026-11-26 KST / 기존 Work L1-WORKSPACE-RAG-20261111-001.
-- 저장소 wonhwipark/L1Work, main. 신규 단일 입력: [l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip](../l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip), 446,659 bytes, 44 files, SHA-256 `147c414777e6fd368520e7a7e7b9c8298c9fa047f2411d8525191e7b91c77343`, commit `1064f12c9c387612f3dc603bdec939bbefc7c810`. v0.5.3 원본·v0.5.5 후보 보존, 미게시 v0.5.4 요구 포함.
+- 저장소 wonhwipark/L1Work, main. 신규 단일 입력: [l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip), 446,659 bytes, 44 files, SHA-256 `147c414777e6fd368520e7a7e7b9c8298c9fa047f2411d8525191e7b91c77343`, commit `1064f12c9c387612f3dc603bdec939bbefc7c810`. v0.5.3 원본·v0.5.5 후보 보존, 미게시 v0.5.4 요구 포함.
 - development_not_for_deployment. 실제 업무 호스트 설치·Write ON·Job·그룹 게시 승인 아님.
 
 ## 1. 업무 GPT 원샷 요청

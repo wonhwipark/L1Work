@@ -384,10 +384,10 @@ Module→Feature→Scenario를 기준 탐색으로 유지. Procedure는 실제 �
 
 | 공개 개발/기준본 | 실제 근거 및 제한 |
 |---|---|
-| [Analyzer v0.15.4](../code-analyzer_v0_15_4_1119.zip) | 공개 기준본. 업무 활성본 동일성 미확인. 기존 callers/callees의 파일 budget 우회 및 불량 line/endpoint CONFIRMED 결손이 공개 원본에서 확인된 이력 |
-| [Analyzer v0.15.5](../code-analyzer_v0_15_5_1125.zip) | 594,930 B, SHA-256 61099248ab0a4b2597ca8316e613f5987caaee671d735337eea1e0f70a6c2877. 격리 9 PASS; 후속 선별 61 PASS/1 FAIL(설치 버전 불일치). 무관한 선언과 가상 callee의 CONFIRMED 사례 남음. 운영 설치 보류 |
-| [Analyzer v0.15.6](../code-analyzer_v0_15_6_1125.zip) | 611,206 B, SHA-256 bf1f369aed47e75c38fad3061041e720d5497953b0d90bcf4dc2fbf0d97b69ef. 버전 정합성 및 단순 직접 호출 근거 보완, 격리 harness 13/13 PASS(일부 대역). 전체 회귀·설치 self-check·독립 리뷰·업무 호스트 NOT_RUN. development_not_for_deployment |
-| [Converter v0.2.26](../doc-converter_v0_2_26_1117.zip) | 공개 기준, 현장 활성 계약 확인. 기존 합성 평가에서 역순 입력도 형식 PASS: 의미 검증 별도 필요 |
+| [Analyzer v0.15.4](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/code-analyzer_v0_15_4_1119.zip) | 공개 기준본. 업무 활성본 동일성 미확인. 기존 callers/callees의 파일 budget 우회 및 불량 line/endpoint CONFIRMED 결손이 공개 원본에서 확인된 이력 |
+| [Analyzer v0.15.5](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/code-analyzer_v0_15_5_1125.zip) | 594,930 B, SHA-256 61099248ab0a4b2597ca8316e613f5987caaee671d735337eea1e0f70a6c2877. 격리 9 PASS; 후속 선별 61 PASS/1 FAIL(설치 버전 불일치). 무관한 선언과 가상 callee의 CONFIRMED 사례 남음. 운영 설치 보류 |
+| [Analyzer v0.15.6](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/code-analyzer_v0_15_6_1125.zip) | 611,206 B, SHA-256 bf1f369aed47e75c38fad3061041e720d5497953b0d90bcf4dc2fbf0d97b69ef. 버전 정합성 및 단순 직접 호출 근거 보완, 격리 harness 13/13 PASS(일부 대역). 전체 회귀·설치 self-check·독립 리뷰·업무 호스트 NOT_RUN. development_not_for_deployment |
+| [Converter v0.2.26](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/doc-converter_v0_2_26_1117.zip) | 공개 기준, 현장 활성 계약 확인. 기존 합성 평가에서 역순 입력도 형식 PASS: 의미 검증 별도 필요 |
 | [preflight v0.2.0](../knowledge_analysis_preflight_v0_2_0_1121.zip) | 개발 보조, C++ parser·LLM runner·Writer 아님. 기존 fail-closed 보존 |
 
 Updater는 실제 지원하는 probe_meta.coverage_partial, structure_files_analyzed, missing_structure_count, missing_source_count, unanchored_edge_count 및 RN 등 선택적 meta를 보존. v0.15.6의 anchor_kind/source_excerpt 등도 실제 제공 시만 사용. 구조·source 근거와 현재 실행을 별도 검증. 해당 필드 미지원이면 미확인으로 두고 새 필수 schema를 강제하지 않음.

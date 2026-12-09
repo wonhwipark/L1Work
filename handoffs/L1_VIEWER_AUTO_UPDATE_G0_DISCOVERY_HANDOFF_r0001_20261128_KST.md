@@ -2,7 +2,7 @@
 - 상태: 조사 요청 / 구현·배포 미승인
 - 대상: 업무 GPT (필요 시 Qwen 또는 Linux MCP의 읽기 전용 조사)
 - 목표: 설계 GPT가 공통 Viewer 개발을 유지하고, 기존 Linux cron(사용자 확인: 3시간마다 실행)을 활용해 승인된 Viewer만 LLM 없이 자동 적용.
-- 기준: [Skill Updater v0.5.44](../skill-updater_v0_5_44_1027.zip), [Viewer v0.5.8](../l1-workspace-viewer-wiki-integrated_v0_5_8_1127.zip), [통합 개발 인계](L1_SOURCE_MAP_VIEWER_ANALYZER_DEVELOPMENT_DELIVERY_r0001_20261127_KST.md). 게시본과 실제 설치본은 구분. v0.5.8은 개발 후보이며 운영 배포 승인 아님.
+- 기준: [Skill Updater v0.5.44](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/skill-updater_v0_5_44_1027.zip), [Viewer v0.5.8](../l1-workspace-viewer-wiki-integrated_v0_5_8_1127.zip), [통합 개발 인계](L1_SOURCE_MAP_VIEWER_ANALYZER_DEVELOPMENT_DELIVERY_r0001_20261127_KST.md). 게시본과 실제 설치본은 구분. v0.5.8은 개발 후보이며 운영 배포 승인 아님.
 
 ## 1. G0 필수 조사
 | ID | 확인 대상 | 제출 근거 |

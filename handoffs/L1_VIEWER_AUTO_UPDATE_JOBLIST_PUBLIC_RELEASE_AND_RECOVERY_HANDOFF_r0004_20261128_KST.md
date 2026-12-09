@@ -1,11 +1,11 @@
 # Viewer G0 Job-list v0.4.39 — 검증된 공개 배포 및 업무 GPT 실행·복구 인계 r0004
 
 - 기준일: 2026-11-28 KST
-- **실제 게시 ZIP:** [job-list_v0_4_39_1128.zip](../job-list_v0_4_39_1128.zip)
+- **실제 게시 ZIP:** [job-list_v0_4_39_1128.zip](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/job-list_v0_4_39_1128.zip)
 - **GitHub 릴리스 커밋:** [9ba5c2697c2e08d010154a919bcbd545b3571c9e](https://github.com/wonhwipark/L1Work/commit/9ba5c2697c2e08d010154a919bcbd545b3571c9e)
 - ZIP bytes: **314,842** / SHA-256: **`9d4fd7c31555080df50ce0b7fda728f81f37ad9ca26baf1fd52faf5c0ce03d84`**
 - Git Blob SHA: `ff2d4273d41ae9b1c5501da1b95f6bc5cfe25154`
-- 기준 원본: [v0.4.38 ZIP](../job-list_v0_4_38_1115.zip), 원본 SHA-256 `0cdda16fe214f86811d4df25cc04f3453ec93789ddc9bc2b0769e730bb9c16e0`
+- 기준 원본: [v0.4.38 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/job-list_v0_4_38_1115.zip), 원본 SHA-256 `0cdda16fe214f86811d4df25cc04f3453ec93789ddc9bc2b0769e730bb9c16e0`
 - Job ID: `JOB-20261128-VIEWER-AUTOUPDATE-G0-01` / Profile: `viewer-autoupdate-g0-linux`
 - 만료: 2026-12-15 23:59:59 KST, 재시도 0회
 - 관련 문서: [G0 조사 항목](L1_VIEWER_AUTO_UPDATE_G0_DISCOVERY_HANDOFF_r0001_20261128_KST.md), [전달·복구 이력 r0003](L1_VIEWER_AUTO_UPDATE_JOBLIST_DELIVERY_AND_RECOVERY_HANDOFF_r0003_20261128_KST.md), [복구 상세 r0002](L1_VIEWER_AUTO_UPDATE_JOBLIST_RECOVERY_HANDOFF_r0002_20261128_KST.md), [PUBLIC 운영 계약](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/main/collab/ops/CONTRACTS/JOBLIST_PUBLIC_DELIVERY_V1.md)

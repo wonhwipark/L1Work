@@ -11,10 +11,10 @@
 
 | 대상 | 공개 소스 기준 / 실제 설치 확인 | 우선 검토 |
 |---|---|---|
-| `doc-converter` | [v0.2.21 ZIP](../doc-converter_v0_2_21_1106.zip) | 기존 renderer/MSC package 재사용. SVG 내장 **B형 단일 HTML** 자동 생성, 파일명 충돌 방지, 조건부 Phase 이동은 최소 EXTEND 후보 |
-| `work-ledger-kernel` | [v0.7.37 ZIP](../work-ledger-kernel_v0_7_37_1103.zip) | Work·Evidence·게시 경로·hash·readback CONNECT. SVG 복사가 정말 불가할 경우 제한된 EXTEND 후보 |
-| `l1-fix-workflow` | [v1.6.67 ZIP](../l1-fix-workflow_v1_6_67_1110.zip) | 기존 Work 조회/재개·분석/MSC handoff REUSE·CONNECT. 별도 렌더러나 그룹 writer 신설 금지 |
-| `code-analyzer` | [v0.15.2 ZIP](../code-analyzer_v0_15_2_1107.zip) | 검증 코드 사실·기존 MSC 참조·source revision REUSE. viewer 목적으로 분석 재실행 금지 |
+| `doc-converter` | [v0.2.21 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/doc-converter_v0_2_21_1106.zip) | 기존 renderer/MSC package 재사용. SVG 내장 **B형 단일 HTML** 자동 생성, 파일명 충돌 방지, 조건부 Phase 이동은 최소 EXTEND 후보 |
+| `work-ledger-kernel` | [v0.7.37 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/work-ledger-kernel_v0_7_37_1103.zip) | Work·Evidence·게시 경로·hash·readback CONNECT. SVG 복사가 정말 불가할 경우 제한된 EXTEND 후보 |
+| `l1-fix-workflow` | [v1.6.67 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-fix-workflow_v1_6_67_1110.zip) | 기존 Work 조회/재개·분석/MSC handoff REUSE·CONNECT. 별도 렌더러나 그룹 writer 신설 금지 |
+| `code-analyzer` | [v0.15.2 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/code-analyzer_v0_15_2_1107.zip) | 검증 코드 사실·기존 MSC 참조·source revision REUSE. viewer 목적으로 분석 재실행 금지 |
 | **`l1-knowledge-updater`** | **업무 설치본 원문·버전 미확인 / 후속 G0 필수** | 두 진입의 같은 Work 저장, 후보/Preview/승인, 그룹 writer·MSC 링크 연계 확인 |
 
 추가 확인: 그룹 공용 `l1sw-dev-knowledge` writer의 실제 I/O·권한·저장 위치, 기존 Git 게시 및 HTML/SVG 독자 접근. 동명 GitHub.com 저장소를 업무 정본으로 추정하지 않는다. 공개 ZIP과 설치본의 동등성은 미확인.

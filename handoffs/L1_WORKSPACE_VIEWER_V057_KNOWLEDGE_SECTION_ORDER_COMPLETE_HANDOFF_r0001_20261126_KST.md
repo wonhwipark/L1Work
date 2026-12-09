@@ -1,7 +1,7 @@
 # Viewer v0.5.7 Knowledge 표준 섹션 순서 통합 인계 r0001
 
 - 2026-11-26 KST / L1-WORKSPACE-RAG-20261111-001 / wonhwipark/L1Work main
-- 단일 신규 Viewer ZIP: [l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip](../l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip), 457657 bytes, 46 files, SHA-256 `4a7a7ce742106cebbb4192c250a716ec303ac223ad31fb9673dfe61cb8332ddd`. v0.5.6 원본 보존, 이전 [v0.5.6 완결 인계](./L1_WORKSPACE_VIEWER_V056_TECHNICAL_KNOWLEDGE_READABILITY_COMPLETE_HANDOFF_r0001_20261126_KST.md)의 V56-01~08 및 전체 보호/매핑/설치 게이트 유지. 이전 ZIP 재설치 금지.
+- 단일 신규 Viewer ZIP: [l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip), 457657 bytes, 46 files, SHA-256 `4a7a7ce742106cebbb4192c250a716ec303ac223ad31fb9673dfe61cb8332ddd`. v0.5.6 원본 보존, 이전 [v0.5.6 완결 인계](./L1_WORKSPACE_VIEWER_V056_TECHNICAL_KNOWLEDGE_READABILITY_COMPLETE_HANDOFF_r0001_20261126_KST.md)의 V56-01~08 및 전체 보호/매핑/설치 게이트 유지. 이전 ZIP 재설치 금지.
 - development_not_for_deployment. 이번 전달은 운영 설치·Write ON·Job·그룹 게시 승인이 아님.
 
 ## 변경 및 책임

@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 5fb27ffd408f155eae88c29c2ea661249458f53b
           persist-credentials: false
           sparse-checkout: |
             job-list_v0_4_34_1109.zip

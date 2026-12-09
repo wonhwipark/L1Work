@@ -76,14 +76,14 @@
 
 ## Viewer v0.5.7 — Knowledge 표준 섹션 순서 (2026-11-26)
 
-- [업무 GPT 단일 인계](./L1_WORKSPACE_VIEWER_V057_KNOWLEDGE_SECTION_ORDER_COMPLETE_HANDOFF_r0001_20261126_KST.md) · [전체 ZIP](../l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip)
+- [업무 GPT 단일 인계](./L1_WORKSPACE_VIEWER_V057_KNOWLEDGE_SECTION_ORDER_COMPLETE_HANDOFF_r0001_20261126_KST.md) · [전체 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_7_1126.zip)
 - 검증된 동일 계층 섹션 순서 정렬·목차 동기화, 원문·MSC 링크·기존 스킬 유지. 457657 bytes / SHA-256 `4a7a7ce742106cebbb4192c250a716ec303ac223ad31fb9673dfe61cb8332ddd`. V8 대역 및 ZIP 검증 PASS; 실제 Node/브라우저/업무 호스트/독립 리뷰/운영 설치 NOT_RUN. development_not_for_deployment.
 
 ---
 
 ## Viewer v0.5.6 — 기술 Knowledge·Work 가독성 통합 개발 인계 (2026-11-26)
 
-- [업무 GPT 단일 인계 r0001](./L1_WORKSPACE_VIEWER_V056_TECHNICAL_KNOWLEDGE_READABILITY_COMPLETE_HANDOFF_r0001_20261126_KST.md) · [Viewer v0.5.6 전체 ZIP](../l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip)
+- [업무 GPT 단일 인계 r0001](./L1_WORKSPACE_VIEWER_V056_TECHNICAL_KNOWLEDGE_READABILITY_COMPLETE_HANDOFF_r0001_20261126_KST.md) · [Viewer v0.5.6 전체 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_6_1126.zip)
 - 기술 레퍼런스 유형별 표현, Work 업무명·상단 상태 요약, 문서 내 MSC 링크 유지. 실제 업무 필드 매핑은 업무 GPT 담당. 원본·기존 스킬 변경 없음.
 - ZIP 446,659 bytes / SHA-256 `147c414777e6fd368520e7a7e7b9c8298c9fa047f2411d8525191e7b91c77343`. V8 대역 5개 시험 프로그램·제한 DOM 단언 7개·패키지 검증 PASS. 실제 Node/브라우저/업무 통합·독립 리뷰·운영 설치 NOT_RUN. development_not_for_deployment.
 
@@ -123,7 +123,7 @@
 ## Qwen 기반 Knowledge Updater 분석 품질 개선 + Code Analyzer 개발 후보 — 이전 r0001 보존 (2026-11-25)
 
 - **[업무 GPT 이전 구현 인계 r0001](./L1_KNOWLEDGE_UPDATER_QWEN36_ANALYSIS_QUALITY_IMPLEMENTATION_HANDOFF_r0001_20261125_KST.md)** — 실제 Analyzer·Converter 호출, 분석 준비/근거·커버리지·MSC/Work/Viewer 단계별 검증, 현장 최소 보완·회귀·회신 요구.
-- **[Code Analyzer v0.15.5 전체 개발 ZIP](../code-analyzer_v0_15_5_1125.zip)** — 594,930 bytes / SHA-256 `61099248ab0a4b2597ca8316e613f5987caaee671d735337eea1e0f70a6c2877`. callers/callees scope 제한 및 anchor/partial coverage 개선. v0.15.4 보존.
+- **[Code Analyzer v0.15.5 전체 개발 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/code-analyzer_v0_15_5_1125.zip)** — 594,930 bytes / SHA-256 `61099248ab0a4b2597ca8316e613f5987caaee671d735337eea1e0f70a6c2877`. callers/callees scope 제한 및 anchor/partial coverage 개선. v0.15.4 보존.
 - 상태: 격리 9 PASS, ZIP CRC/manifest PASS; 전체 suite·독립 코드 리뷰·실제 업무 Linux/LLM E2E NOT_RUN. development_not_for_deployment; 자동 설치 금지.
 
 ---
@@ -131,7 +131,7 @@
 ## Recovery Viewer v0.5.3 + Kernel v0.7.47 — 신규 통합 인계 (2026-11-24)
 
 - **[업무 GPT 단일 통합 HO](L1_CHANNEL_RECOVERY_VIEWER_KERNEL_CONVERTER_COMPLETE_HANDOFF_r0001_20261124_KST.md)** — 업무 GPT의 Recovery Seed 전후/AS-IS·TO-BE doc-converter HTML/SVG 생성, 기존 Work/Evidence 등록·Kernel recovery/ 파생 탐색·Viewer MSC 연결. v0.5.2 기존 UI/Write/도우미 계약 전체 보존.
-- **[Viewer 전체 ZIP v0.5.3](../l1-workspace-viewer-wiki-integrated_v0_5_3_1124.zip)** — 399,993 bytes / SHA-256 `9fe5d6cce9ac7064152099e183cdeee21421a0cefe9044ce48d39db686b67411`. 기존 v0.5.2 기능 보존, Recovery 읽기·상세·MSC artifact callback.
+- **[Viewer 전체 ZIP v0.5.3](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_3_1124.zip)** — 399,993 bytes / SHA-256 `9fe5d6cce9ac7064152099e183cdeee21421a0cefe9044ce48d39db686b67411`. 기존 v0.5.2 기능 보존, Recovery 읽기·상세·MSC artifact callback.
 - **[Kernel 전체 ZIP v0.7.47](../work-ledger-kernel_v0_7_47_1124.zip)** — 406,507 bytes / SHA-256 `5c1f73a09b2cd8c4ec93134f387ed7f80cec799b534f2d044978b66e6c38b20c`. Recovery v0.7.46 + Viewer Write guard v0.7.43 병합, 물리적 recovery/ 파생 보기.
 - 상태: 개발용 PUBLIC ZIP 배송과 업무 Linux 실제 설치·독립 리뷰·Browser/Converter E2E는 구분. 개발 패키지는 development_not_for_deployment.
 
@@ -142,7 +142,7 @@
 ## Viewer 최신 통합 인계 — v0.5.2 + Updater/Converter MSC HTML 연결 (2026-11-24)
 
 - **[업무 GPT 최신 단일 인계 r0002](./L1_WORKSPACE_VIEWER_V052_MSC_UPDATER_CONVERTER_COMPLETE_HANDOFF_r0002_20261124_KST.md)** — 실제 Updater→doc-converter 호출·HTML/SVG 생성·Workspace artifact/Evidence 등록·Viewer 링크 표시를 단계별 조사. r0001의 전체 UI·Write·도우미 계약과 A01~A10/H01~H05, MSC T1~T8 보존. 최신 현장 회신 양식 포함.
-- **[Viewer v0.5.2 전체 ZIP](../l1-workspace-viewer-wiki-integrated_v0_5_2_1124.zip)** — 374,930 bytes / SHA-256 `15e83f136fa10ef680619602b55d74c4cd4c0c86a6cc470c1bec9cac250239ba`; **이번 Viewer 구현 입력은 r0002 + 이 ZIP 하나**. [기존 v0.5.2 가독성 완결 인계 r0001](./L1_WORKSPACE_VIEWER_V052_READABILITY_COMPLETE_HANDOFF_r0001_20261124_KST.md)은 r0002에 원문 보존.
+- **[Viewer v0.5.2 전체 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_2_1124.zip)** — 374,930 bytes / SHA-256 `15e83f136fa10ef680619602b55d74c4cd4c0c86a6cc470c1bec9cac250239ba`; **이번 Viewer 구현 입력은 r0002 + 이 ZIP 하나**. [기존 v0.5.2 가독성 완결 인계 r0001](./L1_WORKSPACE_VIEWER_V052_READABILITY_COMPLETE_HANDOFF_r0001_20261124_KST.md)은 r0002에 원문 보존.
 - **시험 상태 분리:** v0.5.1 게시본의 [후속 Node 재검증](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/51c436e96821aa3d86fb4c8adf978f63b140773e/collab/projects/L1-WORKSPACE-RAG-20261111-001/VIEWER_V051_POST_UPLOAD_VERIFICATION_r0001_20261123_KST.md)은 **25 PASS(10+15)**. **v0.5.2 Node 3개·브라우저 E2E·실제 업무 Linux G0·MSC HTML 링크·Write/LLM/Agent/운영 적용은 NOT_RUN**; 과거 버전 PASS를 최신 버전에 대입하지 않음.
 - **운영 경계:** `development_not_for_deployment`. 인계/ZIP 공개 게시는 실제 설치·Converter 호출·현장 적용 완료가 아님. 실제 원본 코드·MSC·로그·인증정보는 업무 Work에만 보존. 기존 승인 범위에서 현장 G0→최소 연결·회귀시험→비민감 상태 회신.
 
@@ -150,7 +150,7 @@
 
 ## Viewer v0.5.1 — 2026-11-23 (단일 완결 인계)
 
-- [v0.5.1 신규 통합 ZIP](../l1-workspace-viewer-wiki-integrated_v0_5_1_1123.zip) — 349332 bytes / SHA-256 `0bc0240261e29c863c541e9650e9f99271b2b924ffd52be753598889f66cf290`, 기존 v0.5.0 불변
+- [v0.5.1 신규 통합 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_1_1123.zip) — 349332 bytes / SHA-256 `0bc0240261e29c863c541e9650e9f99271b2b924ffd52be753598889f66cf290`, 기존 v0.5.0 불변
 - [업무 GPT 최종 인계서](./L1_WORKSPACE_VIEWER_V051_TODAY_ASSISTANT_HANDOFF_r0001_20261123_KST.md) — v0.5.0 계약 전체 포함, 이전 문서 별도 전달 불필요
 - [미리보기](./L1_Workspace_Viewer_v0_5_1_20261123_KST.html) · [개발 결과](./L1_WORKSPACE_VIEWER_V051_DEVELOPMENT_RESULT_20261123_KST.md) · [체크섬](./L1_WORKSPACE_VIEWER_V051_SHA256SUMS_20261123_KST.txt)
 
@@ -164,7 +164,7 @@
 
 ## Viewer v0.5.0 — 오늘의 업무·우측 업무 도우미 (2026-11-22)
 
-- **[업무 GPT 인계서](L1_WORKSPACE_VIEWER_V050_TODAY_ASSISTANT_HANDOFF_r0001_20261122_KST.md)** · [전체 개발 ZIP](../l1-workspace-viewer-wiki-integrated_v0_5_0_1122.zip) · [단독 HTML 미리보기](L1_Workspace_Viewer_v0_5_0_20261122_KST.html)
+- **[업무 GPT 인계서](L1_WORKSPACE_VIEWER_V050_TODAY_ASSISTANT_HANDOFF_r0001_20261122_KST.md)** · [전체 개발 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_5_0_1122.zip) · [단독 HTML 미리보기](L1_Workspace_Viewer_v0_5_0_20261122_KST.html)
 - v0.4.1의 제목·너비·필터 개선 포함. 우측 목차/도우미, 오늘 업무 탭, Work별 대화·상태·영수증·결과 연결. **기본 합성 예시, 실제 LLM/Agent 호출·운영 적용 없음.**
 - 자체시험 25 PASS / 실제 브라우저·호스트 검증은 사용자 지시대로 업무 환경에서 진행. development_not_for_deployment. [개발 결과](L1_WORKSPACE_VIEWER_V050_DEVELOPMENT_RESULT_20261122_KST.md) · [SHA-256](L1_WORKSPACE_VIEWER_V050_SHA256SUMS_20261122_KST.txt)
 
@@ -172,7 +172,7 @@
 
 ## Viewer 2안 Wiki 통합 UI v0.4.0 (2026-11-21)
 
-- **[업무 GPT 통합 Viewer v0.4.0 G0/E2E 인계](L1_WORKSPACE_VIEWER_WIKI_INTEGRATED_V040_G0_AND_E2E_HANDOFF_r0001_20261121_KST.md)** · [통합 20파일 ZIP](../l1-workspace-viewer-wiki-integrated_v0_4_0_1121.zip) · [단독 HTML 미리보기](L1_Workspace_Viewer_Wiki_Integrated_Preview_v0_4_0_20261121.html)
+- **[업무 GPT 통합 Viewer v0.4.0 G0/E2E 인계](L1_WORKSPACE_VIEWER_WIKI_INTEGRATED_V040_G0_AND_E2E_HANDOFF_r0001_20261121_KST.md)** · [통합 20파일 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-workspace-viewer-wiki-integrated_v0_4_0_1121.zip) · [단독 HTML 미리보기](L1_Workspace_Viewer_Wiki_Integrated_Preview_v0_4_0_20261121.html)
 - 팀 위키형 Blue Gray + Write UI v0.2.0 + 환경설정 v0.3.0 + 메뉴·폴더 숨김/탐색 복원 통합. **공개 개발 패키지 전달 PASS / 실제 Linux 브라우저·쓰기 E2E·운영 적용 NOT_RUN**. 기존 r0001~r0003, 이전 ZIP·리뷰·영수증 보존.
 
 ---
@@ -180,8 +180,8 @@
 ## Viewer Write — Workflow v1.6.75 / Kernel v0.7.43 전체 스킬 개발 패키지 (2026-11-21)
 
 - **[업무 GPT 우선 실행 인계 r0003](L1_WORKSPACE_VIEWER_WRITE_WORKFLOW_KERNEL_FULL_SKILLS_HANDOFF_r0003_20261121_KST.md)** — 기존 [r0002 통합 연동 HO](L1_WORKSPACE_VIEWER_WRITE_V020_WORKFLOW_KERNEL_E2E_ONESHOT_HANDOFF_r0002_20261121_KST.md) 보완. 최신 두 스킬의 **수정된 전체 ZIP**과 원본 ZIP SHA·단위/모의시험·기존 전체 회귀/실제 Linux Write E2E 미검증 경계 명시. **실제 호스트 사용은 별도 G0·보안/운영 승인 게이트**.
-- **[l1-fix-workflow v1.6.75 전체 ZIP](../l1-fix-workflow_v1_6_75_1121.zip)** — **832,039 B**, SHA-256 `fd337ee31e09c9f694146c9d159799ca7182af052c93121e73888a9ee367a0a1`, 315 entries; Viewer Write canonical Work ID/document/revision routing, SDK/README/release/manifest/단위시험 포함.
-- **[work-ledger-kernel v0.7.43 전체 ZIP](../work-ledger-kernel_v0_7_43_1121.zip)** — **379,642 B**, SHA-256 `9866ff7164884b0fb346bd31d37dbdf2013b5e5910e5857f8e35075624cf92f1`, 166 entries; 기존 잠금 CAS writer 위임·세션/ACL/원본 재검사·영수증/readback helper, 단위시험·manifest 포함.
+- **[l1-fix-workflow v1.6.75 전체 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/l1-fix-workflow_v1_6_75_1121.zip)** — **832,039 B**, SHA-256 `fd337ee31e09c9f694146c9d159799ca7182af052c93121e73888a9ee367a0a1`, 315 entries; Viewer Write canonical Work ID/document/revision routing, SDK/README/release/manifest/단위시험 포함.
+- **[work-ledger-kernel v0.7.43 전체 ZIP](https://github.com/wonhwipark/L1Work/blob/5fb27ffd408f155eae88c29c2ea661249458f53b/work-ledger-kernel_v0_7_43_1121.zip)** — **379,642 B**, SHA-256 `9866ff7164884b0fb346bd31d37dbdf2013b5e5910e5857f8e35075624cf92f1`, 166 entries; 기존 잠금 CAS writer 위임·세션/ACL/원본 재검사·영수증/readback helper, 단위시험·manifest 포함.
 - **판정:** GitHub 원격 바이트·전체 ZIP CRC/manifest PASS, 기존 모듈 시험 Workflow 8/8+Kernel 13/13+교차 4/4+staging 5/5 PASS. **전체 기존 스킬 suite/실 Linux G0·B1~B3·E3/E4·운영 WRITE ON=NOT_RUN**. 신규 버전은 `development_not_for_deployment`, 승인된 최종 배포/운영 설치본 아님. 기존 v1.6.74/v0.7.42 불변 보존.
 
 ---
@@ -278,7 +278,7 @@
 
 ## PEC·ACE 두 스킬 최종 ZIP 실제 배포 완료 (2026-11-19)
 
-- **[최신 업무 GPT 인계 §15](L1_KNOWLEDGE_UPDATER_ACE_PEC_HOP_ACON_DESIGN_APPLICATION_PROPOSAL_r0001_20261118_KST.md)** — `code-analyzer v0.15.4` PEC-HOP [최종 ZIP](../code-analyzer_v0_15_4_1119.zip) · `l1-fix-workflow v1.6.74` ACE [최종 ZIP](../l1-fix-workflow_v1_6_74_1119.zip). **L1Work/main 실제 배송·원격 SHA256 PASS**, 자체 패키지 12+10 PASS; 독립 코드 리뷰는 **사용자 명시 생략**으로 PASS 아님. 업무 Linux 설치/활성·효용 시험은 업무 환경 자체 책임, 외부 전송 요구 없음. 아래 “최종 ZIP 미게시”는 당시에만 유효한 과거 기록.
+- **[최신 업무 GPT 인계 §15](L1_KNOWLEDGE_UPDATER_ACE_PEC_HOP_ACON_DESIGN_APPLICATION_PROPOSAL_r0001_20261118_KST.md)** — `code-analyzer v0.15.4` PEC-HOP [최종 ZIP](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/code-analyzer_v0_15_4_1119.zip) · `l1-fix-workflow v1.6.74` ACE [최종 ZIP](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-fix-workflow_v1_6_74_1119.zip). **L1Work/main 실제 배송·원격 SHA256 PASS**, 자체 패키지 12+10 PASS; 독립 코드 리뷰는 **사용자 명시 생략**으로 PASS 아님. 업무 Linux 설치/활성·효용 시험은 업무 환경 자체 책임, 외부 전송 요구 없음. 아래 “최종 ZIP 미게시”는 당시에만 유효한 과거 기록.
 
 ## PEC-HOP·ACE 상위 2개 스킬만 수정 — 22건 실패 없는 개발 CI (2026-11-19)
 

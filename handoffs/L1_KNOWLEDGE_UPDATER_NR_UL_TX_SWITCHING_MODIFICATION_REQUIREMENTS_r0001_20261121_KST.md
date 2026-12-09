@@ -55,7 +55,7 @@
 
 ## 4. 의존성·원본 근거
 
-- L1Work 최신 PUBLIC 참조 ZIP: [doc-converter v0.2.26](https://github.com/wonhwipark/L1Work/blob/main/doc-converter_v0_2_26_1117.zip), [code-analyzer v0.15.4](https://github.com/wonhwipark/L1Work/blob/main/code-analyzer_v0_15_4_1119.zip). 이는 설치 확인이 아니라 공개 원본 참조다.
+- L1Work 최신 PUBLIC 참조 ZIP: [doc-converter v0.2.26](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/doc-converter_v0_2_26_1117.zip), [code-analyzer v0.15.4](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/code-analyzer_v0_15_4_1119.zip). 이는 설치 확인이 아니라 공개 원본 참조다.
 - CoWork 기존 정본: `collab/projects/L1-WORKSPACE-RAG-20261111-001/L1_WORKSPACE_KNOWLEDGE_UPDATER_OWNERSHIP_AND_VIEWER_UX_DELTA_r0004_20261118_KST.md`; `L1_MSC_DUAL_ENTRY_DOCUMENT_DESIGN_r0001_20261117_KST.md`; `LOW_RESOURCE_LLM_RESEARCH_LICENSE_MSC_AND_CANDIDATE_QA_r0001_20261121_KST.md`.
 - 코드/논문 차용은 아이디어만. 외부 라이브러리·라이선스 포함 코드·상용 CodeQL CLI 사용 없이 기존 구현 우선.
 

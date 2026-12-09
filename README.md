@@ -3,20 +3,20 @@
 ## 공개 스킬 배포 및 인계서 게시
 
 - 신규 승인 ZIP은 [GitHub Releases](https://github.com/wonhwipark/L1Work/releases)에 첨부하고 릴리스 노트에 스킬명·버전·파일명·다운로드 링크·SHA-256을 기록합니다. 공개 승인 및 해시 확인을 마친 패키지를 게시합니다.
-- Skill Updater v0.5.44의 기본 `auto/latest` 설정은 GitHub Contents의 루트 ZIP을 우선 탐색합니다. 현장 전환 전에는 기존 자동 갱신 대상의 루트 ZIP도 함께 제공합니다. 사내 Windows·Linux의 활성 버전·실효 설정은 각 호스트에서 확인합니다.
-- Releases로 자동 갱신을 전환할 때는 해당 호스트가 요구하는 모든 승인 ZIP과 `skill-index.json`을 같은 최신 Release에 넣습니다. 매니페스트의 `schema_version: 1`과 스킬별 `version`, `asset`, `sha256`을 확인합니다. 격리 환경에서 `source.mode: release`, `source.allow_root_zip_discovery: false`로 대상 선택·다운로드·해시 검증을 확인한 뒤 호스트를 전환합니다. 사용 중인 루트 ZIP은 설치 경로와 기존 링크 검증을 마친 뒤 정리합니다.
+- [공개 안정본 17종](https://github.com/wonhwipark/L1Work/releases/tag/public-skills-20261210)은 Releases에서 받습니다. 같은 ZIP의 루트 사본과 후속 버전이 확인된 구버전은 루트에서 정리했습니다. 구버전 참조 링크는 해당 ZIP이 있는 Git 커밋으로 연결합니다.
+- Skill Updater v0.5.44의 기본 `auto/latest`는 루트 ZIP을 우선 탐색하므로, 최신 공개 안정본을 받으려면 [사내 설치 안내](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/SKILL_UPDATER_INSTALL.md)에 따라 `source.mode: release`, `source.allow_root_zip_discovery: false`를 확인합니다. 승인 대상 전체가 최신 Release의 `skill-index.json`에 포함되는지 대조하고 다운로드·SHA-256 검증을 마친 뒤 호스트 설정에 적용합니다.
 - 신규 공개 인계서는 [handoffs/](handoffs/README.md)에 게시합니다. 공개 검토본과 승인본의 상태를 구분해 [정본 인덱스 설정](handoffs/current-index.json)에 등록하고, 기존 문서는 용도·공개 범위·참조 링크를 확인해 정리합니다.
 
 ## Job-list v0.4.39 경량 One-shot 공개 배포 (2026-11-28 KST)
 
-- **[검증된 최종 패키지](job-list_v0_4_39_1128.zip)** — 314,842 bytes / SHA-256 `9d4fd7c31555080df50ce0b7fda728f81f37ad9ca26baf1fd52faf5c0ce03d84`, GitHub 원격 바이트 재조회 PASS.
+- **[검증된 최종 패키지](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/job-list_v0_4_39_1128.zip)** — 314,842 bytes / SHA-256 `9d4fd7c31555080df50ce0b7fda728f81f37ad9ca26baf1fd52faf5c0ce03d84`, GitHub 원격 바이트 재조회 PASS.
 - Viewer 자동 업데이트를 위한 **G0 읽기 전용 Linux 현장 조사 One-shot 1건**만 활성화. 과거 Job 결과·Queue·다른 스킬 ZIP 제외, 기존 실행 엔진과 persistent 이력 보존 계약 유지.
 - **[최신 업무 GPT 실행·실패 복구 인계 r0004](handoffs/L1_VIEWER_AUTO_UPDATE_JOBLIST_PUBLIC_RELEASE_AND_RECOVERY_HANDOFF_r0004_20261128_KST.md)** — 공개 게시 PASS, **Linux Skill Updater 설치·Job 실행·Viewer 자동 업데이트 적용은 미확인/미실행**. 확인은 기존 예약 실행 영수증으로 별도 진행.
 
 
 ## l1-cleanup v0.13.7 릴리스 (2026-11-20 KST)
 
-- **[최종 패키지 l1-cleanup_v0_13_7_1120.zip](l1-cleanup_v0_13_7_1120.zip)** — SHA-256 `a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2` (216,672 bytes), GitHub Actions 원격 게시 확인.
+- **[최종 패키지 l1-cleanup_v0_13_7_1120.zip](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-cleanup_v0_13_7_1120.zip)** — SHA-256 `a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2` (216,672 bytes), GitHub Actions 원격 게시 확인.
 - 기존 v0.13.6 기반 최소 개선: P0 Linux 프로세스 FD/maps/cwd 보호 검사(기존 운영 동작 유지를 위해 **`L1_CLEANUP_PROCESS_GUARD_STRICT=1` 명시 설정 시 강화 검사 적용**; `UNKNOWN`이면 차단), P1 기존 HTML 보고서의 폴더·소스별 크기 탐색, P2 읽기 전용 `system-health` 진단.
 - **검증:** 신규 2건 + OS 안전 19건 + 기존 안전 82건 + 산출물 6건 = 109건 PASS, ZIP CRC/manifest 전 파일 SHA-256/크기·PACKAGE_CONTENTS 정합성 PASS. Windows 실환경 및 업무 Linux 설치/운영 E2E는 별도 확인 필요. 스킬 설치·LIVE 정책 변경은 수행하지 않음.
 - [CI 릴리스 검증 기록](https://github.com/wonhwipark/L1Work/actions/runs/44578645761) · 기존 버전과 정책은 보존.
@@ -25,8 +25,8 @@ L1 업무용 스킬 패키지 및 별도 승인된 공개 자료를 제공하는
 
 ## 최신 스킬 ZIP 배포 (2026-11-19)
 
-- **PEC-HOP** — [`code-analyzer_v0_15_4_1119.zip`](code-analyzer_v0_15_4_1119.zip), SHA-256 `11e1da15ee12e750c3652190c348a7fc8e31aa1741876e3c06bc0af3413b16af`
-- **ACE** — [`l1-fix-workflow_v1_6_74_1119.zip`](l1-fix-workflow_v1_6_74_1119.zip), SHA-256 `b810ce0cf072609431737c58b0ef2b7a0a8ec0701a0746e6a94283c374224989`
+- **PEC-HOP** — [`code-analyzer_v0_15_4_1119.zip`](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/code-analyzer_v0_15_4_1119.zip), SHA-256 `11e1da15ee12e750c3652190c348a7fc8e31aa1741876e3c06bc0af3413b16af`
+- **ACE** — [`l1-fix-workflow_v1_6_74_1119.zip`](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-fix-workflow_v1_6_74_1119.zip), SHA-256 `b810ce0cf072609431737c58b0ef2b7a0a8ec0701a0746e6a94283c374224989`
 - 두 ZIP 모두 **PUBLIC 게시·원격 바이트 검증 완료**. 코드 독립 리뷰는 이번 두 스킬에 한해 **사용자 요청으로 생략**했으며 자체/패키지 시험 22건 PASS. 실제 업무 Linux `skill-updater` 설치·호스트 기능 검증은 별도. 자세한 인계: [업무 GPT 적용·검증 §15](handoffs/L1_KNOWLEDGE_UPDATER_ACE_PEC_HOP_ACON_DESIGN_APPLICATION_PROPOSAL_r0001_20261118_KST.md).
 
 ## 바로가기

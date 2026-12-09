@@ -382,8 +382,8 @@ PY
 
 | 최종 스킬·기능 | L1Work `main` 루트 실제 공개 ZIP | 크기 | 공개 raw bytes SHA-256 |
 |---|---|---:|---|
-| `code-analyzer` PEC-HOP v0.15.4 | [`code-analyzer_v0_15_4_1119.zip`](../code-analyzer_v0_15_4_1119.zip) | 515581 B | `11e1da15ee12e750c3652190c348a7fc8e31aa1741876e3c06bc0af3413b16af` |
-| `l1-fix-workflow` ACE v1.6.74 | [`l1-fix-workflow_v1_6_74_1119.zip`](../l1-fix-workflow_v1_6_74_1119.zip) | 760324 B | `b810ce0cf072609431737c58b0ef2b7a0a8ec0701a0746e6a94283c374224989` |
+| `code-analyzer` PEC-HOP v0.15.4 | [`code-analyzer_v0_15_4_1119.zip`](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/code-analyzer_v0_15_4_1119.zip) | 515581 B | `11e1da15ee12e750c3652190c348a7fc8e31aa1741876e3c06bc0af3413b16af` |
+| `l1-fix-workflow` ACE v1.6.74 | [`l1-fix-workflow_v1_6_74_1119.zip`](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-fix-workflow_v1_6_74_1119.zip) | 760324 B | `b810ce0cf072609431737c58b0ef2b7a0a8ec0701a0746e6a94283c374224989` |
 
 - **실제 PUBLIC commit:** `b27d7ccaf7d3d827e493e0b61db9ff083817daaf`. 기존 공개 ZIP 두 버전은 무변경. GitHub API로 배송 후 **L1Work `main`의 실제 바이너리 전체 바이트를 재조회해 원본과 직접 대조했고 SHA-256 재계산까지 두 건 PASS**.
 - **릴리스 시험:** CoWork PRIVATE [CI run 44512854513](https://github.com/wonhwipark/CoWork-Skill-Collab/actions/runs/44512854513) SUCCESS. 실제 두 스킬 패키지 합성 12+10 PASS, 원본 파일 보존·CRC·manifest 전파일 SHA·Python 컴파일·보안 패턴/중첩 아카이브 검사 및 **최종 ZIP 두 번 빌드 바이트 일치 PASS**. 이번 최종 ZIP은 개발 후보에서 메타데이터/문구를 재정리하고 재해싱해 `channel=public_release`가 된 **별도 최종 바이트**입니다.
