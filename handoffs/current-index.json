@@ -127,11 +127,16 @@
     {
       "id": "issue-analyzer-l1hub",
       "title": "Issue Analyzer · L1Hub 연동",
-      "primary": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
-      "primary_label": "연동 인계 r0001",
-      "related": [],
-      "status": "공개 인계 / 호스트·Viewer 검증 NOT_RUN",
-      "next_action": "지정 이슈 1건의 G0 범위 확인"
+      "primary": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0002_20261210_KST.md",
+      "primary_label": "리뷰 반영 인계 r0002",
+      "related": [
+        {
+          "file": "L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md",
+          "label": "이전 r0001"
+        }
+      ],
+      "status": "개정 인계 / 현장 G0·파일럿 NOT_RUN",
+      "next_action": "지정 Jira 1건의 읽기 전용 G0"
     }
   ]
 }
