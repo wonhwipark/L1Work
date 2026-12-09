@@ -1,0 +1,31 @@
+name: Publish L1Work skill bundle 20261210
+
+on:
+  push:
+    branches:
+      - release/l1work-public-skills-20261210
+    paths:
+      - '.github/workflows/l1work-public-skills-20261210.yml'
+
+permissions: {}
+
+concurrency:
+  group: l1work-public-skills-20261210
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify public source and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/release-20261210/publish.py

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "autotask-builder": {
+      "version": "0.4.24",
+      "asset": "autotask-builder_v0_4_24_0918.zip",
+      "sha256": "0f2765d6d779dedb42dc5fb1d2c379d3f5587f3b056646a4bd40ab1d547be698",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "cl-ait-dev-orchestrator": {
+      "version": "0.1.11",
+      "asset": "cl-ait-dev-orchestrator_v0_1_11_0919.zip",
+      "sha256": "a8db8a7878cde2e69d386b76e7f183cc7345ead6d1229c114e02c3aa9fc9554d",
+      "revision": 11,
+      "channel": "stable"
+    },
+    "code-analyzer": {
+      "version": "0.15.4",
+      "asset": "code-analyzer_v0_15_4_1119.zip",
+      "sha256": "11e1da15ee12e750c3652190c348a7fc8e31aa1741876e3c06bc0af3413b16af",
+      "revision": 4,
+      "channel": "stable"
+    },
+    "code-fix": {
+      "version": "0.4.19",
+      "asset": "code-fix_v0_4_19_20260928.zip",
+      "sha256": "f170df1e3a538249c9ceb14249d37f00c6a486da81e40f7ac29b84a4ba3e2944",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "doc-converter": {
+      "version": "0.2.26",
+      "asset": "doc-converter_v0_2_26_1117.zip",
+      "sha256": "b0ebd0aa4d771adc30648ab2bce23a3c1648e408984bedb36d0e3da45108312c",
+      "revision": 26,
+      "channel": "stable"
+    },
+    "hld-code-compare": {
+      "version": "0.10.15",
+      "asset": "hld-code-compare_v0_10_15_0825.zip",
+      "sha256": "c02296c33b8eadf77b2febe826f542a6c42572e3fc2b40b6fd621ea6deb501e3",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "hld-code-implement": {
+      "version": "0.5.14",
+      "asset": "hld-code-implement_v0_5_14_0815.zip",
+      "sha256": "26cd3dae17f2359a4e202d9be69d00bbf32fd8f994506cfa2ff248c2a875abf9",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "hld-composer": {
+      "version": "0.4.32",
+      "asset": "hld-composer_v0_4_32_1008.zip",
+      "sha256": "baf21608d99453696959bacd864991ec010a6c2a276cb2c3f96f9a375f31ead0",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "job-list": {
+      "version": "0.4.39",
+      "asset": "job-list_v0_4_39_1128.zip",
+      "sha256": "9d4fd7c31555080df50ce0b7fda728f81f37ad9ca26baf1fd52faf5c0ce03d84",
+      "revision": 7,
+      "channel": "stable"
+    },
+    "l1-cleanup": {
+      "version": "0.13.7",
+      "asset": "l1-cleanup_v0_13_7_1120.zip",
+      "sha256": "a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "l1-defect": {
+      "version": "0.1.2",
+      "asset": "l1-defect_v0_1_2.zip",
+      "sha256": "21ab83b425632624b2cfc5e54f4d22d50cb5e3728dbe815017669217f5545d4b",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "l1-fix-workflow": {
+      "version": "1.6.74",
+      "asset": "l1-fix-workflow_v1_6_74_1119.zip",
+      "sha256": "b810ce0cf072609431737c58b0ef2b7a0a8ec0701a0746e6a94283c374224989",
+      "revision": 74,
+      "channel": "stable"
+    },
+    "l1-fla": {
+      "version": "0.3.47",
+      "asset": "l1-fla_v0_3_47_1029.zip",
+      "sha256": "0bbac5f3692fc91e2c91087abd8f45ed41746162a5ec8ee38db2b7aa4ae800d2",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "l1-knowledge-manager": {
+      "version": "0.5.4",
+      "asset": "l1-knowledge-manager_v0_5_4_0830.zip",
+      "sha256": "da4a43694d7eb52dfda56293d12da98cd647a8a6b33735ad3c940dfc77e87280",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "l1-study-runner": {
+      "version": "0.2.13",
+      "asset": "l1-study-runner_v0_2_13_0901.zip",
+      "sha256": "0cb2b93e6c9568821cf9249b348bd3c7eab9fa958482ab9120f30f283ccaa9b7",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "skill-updater": {
+      "version": "0.5.44",
+      "asset": "skill-updater_v0_5_44_1027.zip",
+      "sha256": "0185778e44f7cce2d11a5e6b78f6e3f86e4b886ea07861984caa7fc7965b4fcd",
+      "revision": 1,
+      "channel": "stable"
+    },
+    "work-ledger-kernel": {
+      "version": "0.7.42",
+      "asset": "work-ledger-kernel_v0_7_42_1116.zip",
+      "sha256": "ece2bce143ef35a1c8cc3bc12ddf6a73e27e0f218fc69fec87844759d9dfc164",
+      "revision": 42,
+      "channel": "stable"
+    }
+  }
+}
