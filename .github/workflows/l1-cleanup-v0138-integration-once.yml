@@ -123,7 +123,7 @@ jobs:
           # Integrate established provider plans, never turn name-only hints into deletion targets.
           p=root/'scripts'/'environment_audit.py'
           a=p.read_text(encoding='utf-8')
-          a=one(a,"    for entry in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):\n        try: registered.append(('Skills',base._expand_registered_path(entry)))\n        except Exception as exc: policy_error=type(exc).__name__)",'''    for raw in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):
+          a=one(a,"    for entry in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):\n        try: registered.append(('Skills',base._expand_registered_path(entry)))\n        except Exception as exc: policy_error=type(exc).__name__",'''    for raw in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):
                   try: registered.append(('Skills',base._expand_registered_path(raw)))
                   except Exception as exc: policy_error=type(exc).__name__
               for entry in (policy or {}).get('registered_skill_paths',[]):
