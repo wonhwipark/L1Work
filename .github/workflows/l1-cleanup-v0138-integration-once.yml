@@ -1,4 +1,4 @@
-name: l1-cleanup v0.13.8 integration gate
+name: l1-cleanup v0.13.8 approved release delivery
 on:
   push:
     paths:
@@ -6,656 +6,266 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: l1-cleanup-v0138-integration
   cancel-in-progress: false
 jobs:
-  integration:
+  package:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Fetch and verify pinned original and candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/cleanup-v0138"
-          curl --fail --location --silent --show-error 'https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-cleanup_v0_13_7_1120.zip' -o "$RUNNER_TEMP/cleanup-v0138/source.zip"
-          python - <<'PY'
-          import os, zipfile, hashlib, pathlib, json, base64, re, stat
-          from pathlib import Path
-          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
-          src=work/'source.zip'
-          assert src.stat().st_size==216672
-          assert hashlib.sha256(src.read_bytes()).hexdigest()=='a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2'
-          def extract(z,dst):
-              assert z.testzip() is None
-              seen=set()
-              for i in z.infolist():
-                  p=pathlib.PurePosixPath(i.filename)
-                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename and ':' not in i.filename
-                  assert not stat.S_ISLNK(i.external_attr>>16)
-                  assert i.filename not in seen
-                  seen.add(i.filename)
-              z.extractall(dst)
-          with zipfile.ZipFile(src) as z: extract(z,work/'base')
-          root=work/'base'/'l1-cleanup_v0_13_7'
-          manifest=json.loads((root/'PACKAGE_MANIFEST.json').read_text())
-          for row in manifest['files']:
-              p=root/row['path']
-              assert p.stat().st_size==row['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],row['path']
-          for line in (root/'PACKAGE_CONTENTS.sha256').read_text().splitlines():
-              h,p=line.split('  ',1)
-              assert hashlib.sha256((root/p).read_bytes()).hexdigest()==h,p
-          handoff=Path('handoffs/L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md').read_text()
-          candidate=base64.b64decode(''.join(re.search(r'```base64\s+([\s\S]+?)```',handoff).group(1).split()),validate=True)
-          assert len(candidate)==5561 and hashlib.sha256(candidate).hexdigest()=='dd3cdbfd41981a5e4958b10f3668189bd838f64dbf79b291e7539473464027a8'
-          import io
-          with zipfile.ZipFile(io.BytesIO(candidate)) as z:
-              assert set(z.namelist())=={'environment_audit.py','test_environment_audit.py'}
-              extract(z,work/'candidate')
-          print('SOURCE_AND_CANDIDATE_INTEGRITY=PASS')
-          PY
-      - name: Baseline regression and source map
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/cleanup-v0138/base/l1-cleanup_v0_13_7"
-          python -m pip install --disable-pip-version-check -q pytest
-          python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/baseline-tests.txt"
-          python - <<'PY'
-          import ast
-          from pathlib import Path
-          for f in ['scripts/l1_cleanup.py','scripts/ide_cleanup.py','scripts/skill_artifact_cleanup.py','scripts/opencode_db_event_prune.py']:
-              t=ast.parse(Path(f).read_text())
-              print(f,[(n.name,n.lineno) for n in t.body if isinstance(n,ast.FunctionDef) and any(x in n.name for x in ['audit','registered','inventory','plan','execute','quarantine','purge','discover'])])
-          PY
-      - name: Integrate 14 day policy and interactive audit candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os, shutil, re
-          from pathlib import Path
-          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
-          root=work/'base'/'l1-cleanup_v0_13_7'
-          def edit(path,fn):
-              p=root/path
-              s=p.read_text(encoding='utf-8')
-              new=fn(s)
-              assert new!=s,path
-              p.write_text(new,encoding='utf-8')
-          def one(s,old,new):
-              assert s.count(old)==1,old
-              return s.replace(old,new,1)
-          # Keep the original event transaction/backup protections. Enforce at the plan boundary,
-          # including execution re-planning, so a legacy 7-day plan cannot be executed.
-          def db(s):
-              s=one(s,'idle_days=7, timeout=120, _fixed_cutoff_ms=None','idle_days=14, timeout=120, _fixed_cutoff_ms=None')
-              s=one(s,'not 1 <= idle_days <= 3650','not 14 <= idle_days <= 3650')
-              return s
-          edit('scripts/opencode_db_event_prune.py',db)
-          # Update legacy fixtures to the new minimum, while retaining every original
-          # assertion and adding negative coverage for the previously permitted interval.
-          p=root/'scripts'/'opencode_db_event_prune.py'
-          p.write_text(p.read_text().replace('INVALID_IDLE_DAYS_1_TO_3650','INVALID_IDLE_DAYS_14_TO_3650'))
-          p=root/'tests'/'test_opencode_db_events_v0135.py'
-          t=p.read_text()
-          t=one(t,'self.old = now - 12*m.DAY_MS','self.old = now - 16*m.DAY_MS')
-          t=one(t,'def make_plan(self, days=7):','def make_plan(self, days=14):')
-          t=one(t,'    def test_no_old_sessions(self):', '    def test_less_than_14_days_is_blocked(self):\n        for days in (1,7,13):\n            self.assertEqual(m.plan(self.db,idle_days=days)["status"],"BLOCKED")\n\n    def test_12_day_session_is_preserved(self):\n        with sqlite3.connect(self.db) as con:\n            con.execute("UPDATE session SET time_updated=? WHERE id=\'old\'",(int(time.time()*1000)-12*m.DAY_MS,))\n        self.assertEqual(m.plan(self.db)["status"],"NO_TARGET")\n\n    def test_no_old_sessions(self):')
-          p.write_text(t)
-          def cli(s):
-              s=one(s,'default=7,help="session inactivity days, minimum 1; default 7"','default=14,help="session inactivity days, minimum 14; default 14"')
-              s=one(s,'    rep,out=audit_with_policy(policy)\n    print("POLICY_AUDIT: PASS")','    rep,out=audit_with_policy(policy)\n    from environment_audit import run_from_existing\n    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)\n    print("ENVIRONMENT_AUDIT:",env_report["status"])\n    print("POLICY_AUDIT:", "PARTIAL" if env_report["status"]=="PARTIAL" else "PASS")')
-              s=one(s,'        rep=write_reports(rows,out,args.mode,selected,decision,time.time()-start)\n        print(f"OS:', '        rep=write_reports(rows,out,args.mode,selected,decision,time.time()-start)\n        if not args.root and not args.log_root:\n            from environment_audit import run_from_existing\n            env_report=run_from_existing(sys.modules[__name__],out)\n            print("ENVIRONMENT_AUDIT:",env_report["status"],out/"environment_audit.html")\n        print(f"OS:')
-              return s
-          edit('scripts/l1_cleanup.py',cli)
-          shutil.copyfile(work/'candidate'/'environment_audit.py',root/'scripts'/'environment_audit.py')
-          shutil.copyfile(work/'candidate'/'test_environment_audit.py',root/'tests'/'test_environment_audit_v0138.py')
-          # Candidate inventory remains read-only. Route DB through original planner with 14-day cutoff.
-          p=root/'scripts'/'environment_audit.py'
-          s=p.read_text()
-          s=one(s,"    call('opencode_db',db)","    call('opencode_db',db)\n    def db_plan():\n        import opencode_db_event_prune as ev\n        return ev.plan(None,idle_days=14)\n    call('opencode_db_plan',db_plan)")
-          p.write_text(s)
-          # Integrate established provider plans, never turn name-only hints into deletion targets.
-          p=root/'scripts'/'environment_audit.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"    for entry in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):\n        try: registered.append(('Skills',base._expand_registered_path(entry)))\n        except Exception as exc: policy_error=type(exc).__name__",'''    for raw in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):
-                  try: registered.append(('Skills',base._expand_registered_path(raw)))
-                  except Exception as exc: policy_error=type(exc).__name__
-              for entry in (policy or {}).get('registered_skill_paths',[]):
-                  try:
-                      if entry.get('enabled',True) and entry.get('path'):
-                          registered.append(('Skills',base._expand_registered_path(entry['path'])))
-                  except Exception as exc: policy_error=type(exc).__name__''')
-          a=one(a,"h/'l1sw-private-skills', h/'l1sw-skills',","h/'l1sw-private-skills', h/'l1-private-skills', h/'l1sw-skills',")
-          a=one(a,"def inspect_root(category, root, *, days=30, max_entries=100000, now=None):","def inspect_root(category, root, *, days=30, max_entries=100000, now=None, covered=(), seen_files=None):")
-          a=one(a,"    stack=[root]\n    while stack:","    canonical=root.resolve(strict=True)\n    seen_files=set() if seen_files is None else seen_files\n    covered={os.path.normcase(os.path.abspath(x)) for x in covered}\n    result['allocated_bytes_known']=0; result['allocated_bytes_unknown_files']=0\n    stack=[root]\n    while stack:")
-          a=one(a,"        try:\n            with os.scandir(d) as it:","        try:\n            ds=d.lstat()\n            if linklike(ds) or ds.st_dev!=rs.st_dev or (d!=root and os.path.ismount(d)):\n                issue(d,'DIRECTORY_IDENTITY_CHANGED'); continue\n            d.resolve(strict=True).relative_to(canonical)\n            with os.scandir(d) as it:")
-          a=one(a,"                    rel=p.relative_to(root); parts=[x.lower() for x in rel.parts]; name=parts[-1]","                    if os.path.normcase(os.path.abspath(p)) in covered:\n                        result['excluded'].append({'path':str(p),'reason':'COVERED_BY_EXISTING_PROVIDER'}); continue\n                    try: p.resolve(strict=True).relative_to(canonical)\n                    except (OSError,ValueError): issue(p,'CANONICAL_ROOT_ESCAPE'); continue\n                    rel=p.relative_to(root); parts=[x.lower() for x in rel.parts]; name=parts[-1]")
-          a=one(a,"                    result['logical_bytes']+=st.st_size","                    identity=(st.st_dev,st.st_ino) if st.st_ino else ('path',os.path.normcase(str(p)))\n                    if identity in seen_files: continue\n                    seen_files.add(identity)\n                    result['logical_bytes']+=st.st_size\n                    blocks=getattr(st,'st_blocks',None)\n                    if blocks is None: result['allocated_bytes_unknown_files']+=1\n                    else: result['allocated_bytes_known']+=blocks*512")
-          a=one(a,"        except OSError: issue(d,'ENUMERATION_ERROR')","        except (OSError,ValueError): issue(d,'ENUMERATION_ERROR')")
-          # Prefer the more specific root and avoid counting it again under an ancestor.
-          a=one(a,"    seen=set(); reports=[]\n    for category, p in roots:\n        key=(category,os.path.normcase(os.path.abspath(p)))\n        if key in seen: continue\n        seen.add(key); reports.append(inspect_root(category,p,days=days,max_entries=max_entries))","    seen=set(); reports=[]; seen_files=set()\n    ordered=sorted(roots,key=lambda item:len(Path(item[1]).absolute().parts),reverse=True)\n    completed_roots=[]\n    for category,p in ordered:\n        key=os.path.normcase(os.path.abspath(p))\n        if key in seen: continue\n        seen.add(key)\n        report=inspect_root(category,p,days=days,max_entries=max_entries,covered=completed_roots,seen_files=seen_files)\n        reports.append(report)\n        if report['status']=='COMPLETE': completed_roots.append(Path(p).absolute())")
-          a=one(a,"logical bytes per root; overlapping roots and hardlinks may double count; no reclaim estimate or deletion plan","logical and known allocated bytes; overlapping completed roots and repeated file identities excluded; review hints are not deletion plans")
-          # Fix the stale artifact root restriction by extending the existing engine, with strict boundaries.
-          p.write_text(a,encoding='utf-8')
-          p=root/'scripts'/'skill_artifact_cleanup.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:","    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or _linklike(st):")
-          a=one(a,"def root_path(path, expected):",'''def _linklike(st):
-              return stat.S_ISLNK(st.st_mode) or bool(getattr(st,'st_file_attributes',0)&0x400)
-          
-          
-          def _validate_root(path):
-              p=Path(path).expanduser().absolute()
-              for a in (p,*p.parents):
-                  st=a.lstat()
-                  if _linklike(st): raise ValueError('ROOT_LINK_OR_REPARSE')
-              if not p.is_dir(): raise ValueError('ROOT_MISSING_OR_SYMLINK')
-              return p
-          
-          
-          def _skill_root_path(path):
-              p=_validate_root(path)
-              name=p.name.lower()
-              if name in {'l1sw-private-skills','l1-private-skills','l1sw-skills'}:
-                  return p
-              if name=='skills' and p.parent.name.lower() in {'.claude','.agents','opencode','.opencode'}:
-                  return p
-              raise ValueError('UNRECOGNIZED_SKILLS_ROOT')
-          
-          
-          def root_path(path, expected):''')
-          a=one(a,"    p=Path(path).expanduser().absolute()\n    if p.name.lower() != expected.lower():","    p=_validate_root(path)\n    if p.name.lower() != expected.lower():")
-          a=one(a,"    current=path\n    while True:\n        if current.is_symlink(): raise ValueError('PATH_COMPONENT_IS_SYMLINK')\n        if current==root: break\n        current=current.parent","    root=_validate_root(root); dev=root.lstat().st_dev\n    current=path\n    while True:\n        st=current.lstat()\n        if _linklike(st): raise ValueError('PATH_COMPONENT_IS_SYMLINK_OR_REPARSE')\n        if st.st_dev!=dev or (current!=root and current.is_mount()): raise ValueError('MOUNT_BOUNDARY')\n        if current==root: break\n        current=current.parent\n    path.resolve(strict=True).relative_to(root.resolve(strict=True))")
-          a=one(a,"def walk_regular(root, *, max_files=MAX_FILES):\n    stack=[root]; count=0","def walk_regular(root, *, max_files=MAX_FILES):\n    root=_validate_root(root); dev=root.lstat().st_dev\n    stack=[root]; count=0")
-          a=one(a,"        try:\n            with os.scandir(base) as it: entries=sorted(it,key=lambda x:x.name)","        try:\n            _reject_symlink_ancestors(base,root)\n            with os.scandir(base) as it: entries=sorted(it,key=lambda x:x.name)")
-          a=one(a,"        except (OSError, PermissionError):\n            continue","        except (OSError, ValueError):\n            continue")
-          a=one(a,"                if e.is_symlink(): continue\n                if e.is_dir(follow_symlinks=False):","                st=e.stat(follow_symlinks=False); child=Path(e.path)\n                if _linklike(st) or st.st_dev!=dev or (stat.S_ISDIR(st.st_mode) and child.is_mount()): continue\n                if e.is_dir(follow_symlinks=False):")
-          a=one(a,"    parts=rel.parts\n    if not parts or path.name in PROTECTED_NAMES: return None","    parts=rel.parts\n    lower=[x.lower() for x in parts]\n    if not parts or path.name.lower() in {x.lower() for x in PROTECTED_NAMES}: return None\n    if any(x in {'workspace','workspaces','knowledge','evidence','backup','backups','rollback','quarantine','auth','credentials','secrets','l1-cleanup'} or 'backup' in x or 'quarantine' in x for x in lower): return None\n    if any(x in path.name.lower() for x in ('secret','token','credential','password','receipt','manifest','lock')): return None\n    if path.suffix.lower() in {'.db','.sqlite','.sqlite3','.json','.jsonl','.py','.ps1','.sh','.md','.yaml','.yml','.toml','.zip','.bak'} or path.name.lower().endswith(('-wal','-shm')): return None")
-          a=one(a,"        scope=parts[1:-1]\n        if any(x in PROTECTED_DIRS for x in scope): return None","        scope=lower[1:-1]\n        if any(x in PROTECTED_DIRS for x in scope): return None")
-          a=one(a,"        sr=root_path(skills_root, 'skills')\n        if sr.parent.name.lower() != '.claude': raise ValueError('SKILLS_PARENT_MUST_BE_CLAUDE')","        sr=_skill_root_path(skills_root)")
-          a=one(a,"            root_path(r,'skills' if mode=='skills' else '.opencode')\n            if mode=='skills' and Path(r).parent.name!='.claude': raise ValueError('SKILLS_PARENT_MUST_BE_CLAUDE')","            if mode=='skills': _skill_root_path(r)\n            elif mode=='opencode': root_path(r,'.opencode')\n            else: raise ValueError('INVALID_ROOT_MODE')")
-          a=one(a,"if match is None or match['fingerprint']!=x['fingerprint'] or match['kind']!=x['kind']:","if match is None or match['fingerprint']!=x['fingerprint'] or match['kind']!=x['kind'] or match['path']!=x.get('path'):")
-          a=one(a,"        q=Path(dest).expanduser().absolute() if dest else Path.home()/'.l1-cleanup'/'quarantine'","        if not re.fullmatch(r'[a-f0-9]{32}',plan.get('plan_id','')): raise ValueError('INVALID_PLAN_ID')\n        q=Path(dest).expanduser().absolute() if dest else Path.home()/'.l1-cleanup'/'quarantine'")
-          a=one(a,"            if a.is_symlink(): raise ValueError('QUARANTINE_SYMLINK_BLOCKED')","            if a.exists() and _linklike(a.lstat()) or a.is_symlink(): raise ValueError('QUARANTINE_SYMLINK_BLOCKED')")
-          a=one(a,"        base=root_path(root,'skills' if mode=='skills' else '.opencode')\n        if mode=='skills' and base.parent.name.lower()!='.claude': raise ValueError('INVALID_SKILLS_PARENT')","        base=_skill_root_path(root) if mode=='skills' else root_path(root,'.opencode')")
-          a=one(a,"            root_path(root,'skills' if root.name.lower()=='skills' else '.opencode')","            if root.name.lower()=='.opencode': root_path(root,'.opencode')\n            else: _skill_root_path(root)")
-          # New roots are still read-only until active-file guard is proven and explicitly connected.
-          # Old legacy artifact engine remains available. Do not expand automatic/scheduled deletion.
-          a=one(a,"        # Full read-only re-evaluation of every candidate eligibility; do not allow","        if roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude':\n            raise ValueError('NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')\n        # Full read-only re-evaluation of every candidate eligibility; do not allow")
-          p.write_text(a,encoding='utf-8')
-          # Additional OpenCode retention enforcement at execute boundary, including forged cutoff.
-          p=root/'scripts'/'opencode_db_event_prune.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"if type(days) is not int or not 1 <= days <= 3650:","if type(days) is not int or not 14 <= days <= 3650:")
-          a=one(a,"        p = dbm.resolve_db_path(spec.get('database'))","        created=spec.get('created_at_epoch_ms'); cutoff=spec.get('cutoff_ms')\n        if type(created) is not int or type(cutoff) is not int or created>int(time.time()*1000) or cutoff>created-days*DAY_MS or cutoff>int(time.time()*1000)-days*DAY_MS:\n            return dict(out,reason='INVALID_PLAN_CUTOFF')\n        p = dbm.resolve_db_path(spec.get('database'))")
-          a=one(a,"    max_t = con.execute('SELECT MAX(time_updated) FROM session').fetchone()[0]","    if con.execute(\"SELECT 1 FROM session WHERE typeof(time_updated) != 'integer' OR time_updated < 946684800000 OR time_updated > 4102444800000 LIMIT 1\").fetchone():\n        raise ValueError('UNSUPPORTED_SESSION_TIME')\n    max_t = con.execute('SELECT MAX(time_updated) FROM session').fetchone()[0]")
-          a=one(a,"        result['database'] = str(p)","        if _fixed_cutoff_ms is not None and (type(_fixed_cutoff_ms) is not int or _fixed_cutoff_ms>int(time.time()*1000)-idle_days*DAY_MS):\n            return dict(result,reason='INVALID_FIXED_CUTOFF')\n        result['database'] = str(p)")
-          p.write_text(a,encoding='utf-8')
-          # Tests: candidate protection and new root read-only gate; old engine approval/restore unchanged.
-          (root/'tests'/'test_v0138_review_boundaries.py').write_text('''import json, os, time, tempfile
-          from pathlib import Path
-          import unittest
-          import skill_artifact_cleanup as sa
-          import environment_audit as ea
-          
-          class ReviewBoundaryTests(unittest.TestCase):
-              def setUp(self):
-                  self.t=tempfile.TemporaryDirectory()
-                  self.addCleanup(self.t.cleanup)
-                  self.home=Path(self.t.name)
-                  self.root=self.home/'l1sw-private-skills'
-                  self.tmp=self.root/'sample'/'tmp'
-                  self.tmp.mkdir(parents=True)
-                  (self.tmp.parent/'SKILL.md').write_text('name: sample')
-                  self.old=self.tmp/'old.tmp'
-                  self.old.write_text('temp')
-                  old=time.time()-45*86400
-                  os.utime(self.old,(old,old))
-                  self.keep=self.tmp/'notes.md'
-                  self.keep.write_text('protected')
-              def test_known_root_inventory_and_guard(self):
-                  plan=sa.inventory(skills_root=self.root)
-                  self.assertEqual([x['rel'] for x in plan['candidates']],['sample/tmp/old.tmp'])
-                  fp=sa.report(plan,self.home/'reports')
-                  result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
-                  self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')
-                  self.assertTrue(self.old.exists() and self.keep.exists())
-              def test_nested_roots_deduplicated(self):
-                  report=ea.inventory([('Skills',self.root),('Skills',self.tmp)])
-                  self.assertEqual(sum(x['logical_bytes'] for x in report['roots']),sum(p.stat().st_size for p in self.root.rglob('*') if p.is_file()))
-              def test_no_escape_or_link_count(self):
-                  outside=self.home/'outside.tmp'
-                  outside.write_text('x'*12345)
-                  try: (self.tmp/'escape.tmp').symlink_to(outside)
-                  except (OSError,NotImplementedError): self.skipTest('symlink unavailable')
-                  result=ea.inspect_root('Skills',self.root)
-                  self.assertFalse(any('escape.tmp' in x['path'] for x in result['findings']))
-                  self.assertLess(result['logical_bytes'],12345)
-              def test_forged_path_not_accepted(self):
-                  legacy=self.home/'.claude'/'skills'
-                  legacy.parent.mkdir()
-                  self.root.rename(legacy)
-                  plan=sa.inventory(skills_root=legacy)
-                  plan['candidates'][0]['path']=str(self.home/'forged.tmp')
-                  p=sa.report(plan,self.home/'report')
-                  self.assertEqual(sa.quarantine(p,confirm=sa.CONFIRM,dest=self.home/'q')['reason'],'STALE_OR_FORGED_PLAN')
-          ''',encoding='utf-8')
-          # Persist existing DB and artifact plans as separate private, explicit-approval inputs.
-          p=root/'scripts'/'environment_audit.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"    def db_plan():\n        import opencode_db_event_prune as ev\n        return ev.plan(None,idle_days=14)","    def db_plan():\n        import opencode_db_event_prune as ev\n        import opencode_db_maintenance as dbm\n        plan=ev.plan(None,idle_days=14)\n        dbm._private_write(out/'opencode_db_event_plan.json',plan,json_data=True)\n        dbm._private_write(out/'opencode_db_event_plan.html',ev.plan_html(plan))\n        return {k:plan.get(k) for k in ('status','reason','idle_days','target_sessions','target_rows','estimated_payload_bytes','estimated_min_free_with_same_volume_backup_bytes','estimated_min_free_with_external_backup_bytes','replay_loss')} | {'plan_file':'opencode_db_event_plan.json'}")
-          a=one(a,"        sr=Path.home()/'.claude/skills'; oc=Path.home()/'.opencode'\n        if not sr.exists() and not oc.exists():return {'status':'NOT_FOUND'}\n        plan=sa.inventory(skills_root=sr if sr.exists() else None,opencode_root=oc if oc.exists() else None)\n        sa.report(plan,out/'legacy_skill_artifacts')\n        return {'status':'PLAN_CREATED','candidate_count':len(plan.get('candidates',[])), 'potential_bytes':plan.get('potential_bytes')}","        oc=Path.home()/'.opencode'\n        paths=[]; seen=set()\n        for cat,sr in roots_for(Path.home(),os.environ,os.name=='nt')+registered:\n            if cat!='Skills' or not sr.is_dir(): continue\n            try: sr=sa._skill_root_path(sr)\n            except (OSError,ValueError): continue\n            key=os.path.normcase(str(sr))\n            if key not in seen: paths.append((sr,None));seen.add(key)\n        if oc.is_dir(): paths.append((None,oc))\n        if not paths:return {'status':'NOT_FOUND'}\n        plans=[]\n        for sr,ocroot in paths:\n            plan=sa.inventory(skills_root=sr,opencode_root=ocroot)\n            fn=sa.report(plan,out/'legacy_skill_artifacts')\n            plans.append({'plan_file':str(fn.relative_to(out)),'candidate_count':len(plan['candidates']),'potential_bytes':plan['potential_bytes'],'execution_status':'EXISTING_APPROVAL_REQUIRED' if sr is None or sr.parent.name.lower()=='.claude' else 'BLOCKED_NEW_ROOT_ACTIVITY_GATE'})\n        return {'status':'PLAN_CREATED','plans':plans}")
-          # Add visible version/cache hints only; never infer safe deletion from version names.
-          a=one(a,"                        continue\n                    if not stat.S_ISREG(st.st_mode):",'''                        if category=='VS Code' and not protected and len(parts)>1 and parts[-2] in {'bin','servers','extensions'}:
-                                      result['findings'].append({'path':str(p),'kind':'installed_version_hint','classification':'REVIEW_REQUIRED','bytes':None,'reason':'verify active version, compatibility and rollback before any cleanup'})
-                                  continue
-                              if not stat.S_ISREG(st.st_mode):''')
-          a=one(a,"                    elif category=='VS Code' and ('extensions' in parts or 'bin' in parts or 'servers' in parts):","                    elif category=='VS Code' and known_cache:\n                        result['review_bytes']+=st.st_size\n                        result['findings'].append({'path':str(p),'kind':'ide_cache_hint','classification':'REVIEW_REQUIRED','bytes':st.st_size,'reason':'verify IDE activity and existing approved cache policy'})\n                    elif category=='VS Code' and ('extensions' in parts or 'bin' in parts or 'servers' in parts):")
-          p.write_text(a,encoding='utf-8')
-          # Add report links to existing manual audit page, while leaving scheduled-clean unchanged.
-          p=root/'scripts'/'l1_cleanup.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)","    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)\n    _link_environment_report(out)")
-          a=one(a,"            env_report=run_from_existing(sys.modules[__name__],out)","            env_report=run_from_existing(sys.modules[__name__],out)\n            _link_environment_report(out)")
-          a=one(a,"def policy_audit(args):",'''def _link_environment_report(out):
-              page=Path(out)/'cleanup_report.html'
-              if not page.is_file(): return
-              s=page.read_text(encoding='utf-8')
-              link='<p><a href="environment_audit.html">OpenCode / VS Code / Skills 환경 통합 감사</a></p>'
-              if '</body>' in s: s=s.replace('</body>',link+'</body>',1)
-              else: s+=link
-              page.write_text(s,encoding='utf-8')
-          
-          
-          def policy_audit(args):''')
-          p.write_text(a,encoding='utf-8')
-          # Add volume observation to the existing successful DB and artifact paths. Do not attribute
-          # all volume changes to cleanup; actual contribution is UNKNOWN on uncontrolled volumes.
-          p=root/'scripts'/'opencode_db_event_prune.py'
-          a=p.read_text(encoding='utf-8')
-          if 'import shutil' not in a and 'import os, shutil' not in a:
-              a='import shutil\n'+a if not a.startswith('#!') and 'from __future__' not in a else a
-          if 'import shutil' not in a:
-              a=a.replace('import os\n','import os\nimport shutil\n',1)
-          # shutil is imported in the original module or inserted above; use a local helper to avoid import assumptions.
-          a=one(a,"        out['approved'] = True\n        out['before_bytes']","        out['approved'] = True\n        import shutil as _volume_shutil\n        try: free_before=_volume_shutil.disk_usage(p.parent).free\n        except OSError: free_before=None\n        out['before_bytes']")
-          a=one(a,"        out['status'] = 'PASS'\n        out['replay_history_preserved'] = False","        try: free_after=_volume_shutil.disk_usage(p.parent).free\n        except OSError: free_after=None\n        out['EST_RECLAIM']=spec.get('estimated_payload_bytes')\n        out['QUARANTINED_BYTES']=0\n        out['MEASURED_FREED']='UNKNOWN'\n        out['observed_volume_free_before']=free_before\n        out['observed_volume_free_after']=free_after\n        out['observed_volume_free_delta']=None if free_before is None or free_after is None else free_after-free_before\n        out['measurement_scope']='after backup; concurrent filesystem changes not isolated'\n        out['status'] = 'PASS'\n        out['replay_history_preserved'] = False")
-          p.write_text(a,encoding='utf-8')
-          p=root/'scripts'/'skill_artifact_cleanup.py'
-          a=p.read_text(encoding='utf-8')
-          a=one(a,"        batch.mkdir(mode=0o700)\n        rec=","        try: free_before=shutil.disk_usage(q).free\n        except OSError: free_before=None\n        batch.mkdir(mode=0o700)\n        rec=")
-          a=one(a,"        return {'status':'COMPLETED','moved':len(rec['rows']),'bytes':sum(x['size'] for x in rec['rows']),'manifest':str(man)}","        try: free_after=shutil.disk_usage(q).free\n        except OSError: free_after=None\n        return {'status':'COMPLETED','moved':len(rec['rows']),'bytes':sum(x['size'] for x in rec['rows']),'manifest':str(man),'EST_RECLAIM':plan.get('potential_bytes'),'QUARANTINED_BYTES':sum(x['size'] for x in rec['rows']),'MEASURED_FREED':0,'observed_volume_free_delta':None if free_before is None or free_after is None else free_after-free_before,'measurement_scope':'same-volume move; no file-content storage credited as reclaimed'}")
-          a=one(a,"        for x in rec['rows']:\n            Path(x['quarantine']).unlink(); n+=1","        try: free_before=shutil.disk_usage(m.parent).free\n        except OSError: free_before=None\n        for x in rec['rows']:\n            Path(x['quarantine']).unlink(); n+=1")
-          a=one(a,"        return {'status':'PURGED','deleted':n}","        try: free_after=shutil.disk_usage(m.parent).free\n        except OSError: free_after=None\n        return {'status':'PURGED','deleted':n,'EST_RECLAIM':sum(x['size'] for x in rec['rows']),'QUARANTINED_BYTES':0,'MEASURED_FREED':'UNKNOWN','observed_volume_free_delta':None if free_before is None or free_after is None else free_after-free_before,'measurement_scope':'purge complete; concurrent filesystem writes not isolated'}")
-          p.write_text(a,encoding='utf-8')
-          # Do not label this as stable: remaining M1-M5 requirements and host gates are open.
-          (root/'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md').write_text(
-              'r0002 partial integration; 14-day DB event policy and interactive audit candidate. '
-              'Remaining gates: full provider deduplication, safe inventory-to-plan conversion, '
-              'physical free-byte measurement, OS boundary/TOCTOU verification and actual host trials. '
-              'No production installation or deletion. No stable release.\n')
-          print('PATCH_APPLIED=PARTIAL_DEVELOPMENT')
-          PY
-      - name: Correct Windows filesystem identity and platform-specific regression fixtures
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os,re
-          from pathlib import Path
-          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
-          def one(s,a,b):
-              assert s.count(a)==1,a
-              return s.replace(a,b,1)
-          # Windows DirEntry.stat does not provide reliable dev/inode/nlink.
-          # Obtain no-follow metadata using os.lstat on Windows, retaining Linux behavior.
-          for name in ('environment_audit.py','folder_diagnostic.py','ide_cleanup.py','l1_cleanup.py','skill_artifact_cleanup.py'):
-              p=root/'scripts'/name
-              s=p.read_text(encoding='utf-8')
-              s,n=re.subn(r'\b(e|entry)\.stat\(follow_symlinks=False\)',lambda m:"(os.lstat("+m[1]+".path) if os.name == 'nt' else "+m[0]+")",s)
-              assert n>0,name
-              p.write_text(s,encoding='utf-8')
-              print('WINDOWS_LSTAT',name,n)
-          p=root/'scripts'/'l1_cleanup.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,'                    if st.st_dev!=dev or _mounted(p,mounts): return False,"nested mount or foreign filesystem",None\n                    if stat.S_ISLNK(st.st_mode) or _is_reparse(st): return False,"nested symlink/junction",None','                    if stat.S_ISLNK(st.st_mode) or _is_reparse(st): return False,"nested symlink/junction",None\n                    if st.st_dev!=dev or _mounted(p,mounts): return False,"nested mount or foreign filesystem",None')
-          p.write_text(s,encoding='utf-8')
-          # No test is dropped. Correct Windows-invalid filename, HOME handling,
-          # fixture-only SQLite handle lifetimes, and birthtime simulation.
-          p=root/'tests'/'test_environment_audit_v0138.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,"self.put('tmp/<x>.tmp')","self.put('tmp/&x.tmp')")
-          s=one(s,"self.assertIn('&lt;x&gt;',s);self.assertNotIn('<x>',s)","self.assertIn('&amp;x.tmp',s);self.assertNotIn('/&x.tmp',s)")
-          p.write_text(s,encoding='utf-8')
-          for name in ('test_ide_cleanup_v0132.py','test_roo_task_audit_v0133.py'):
-              p=root/'tests'/name
-              s=p.read_text(encoding='utf-8')
-              s=s.replace("monkeypatch.setenv('HOME',str(h))","monkeypatch.setenv('USERPROFILE' if os.name=='nt' else 'HOME',str(h))")
-              if name=='test_roo_task_audit_v0133.py':
-                  s=one(s,'            self.st_ctime=ctime','            self.st_ctime=ctime\n            self.st_birthtime=ctime')
-                  s=s.replace('.read_text()',".read_text(encoding='utf-8')")
-              p.write_text(s,encoding='utf-8')
-          for name in ('test_opencode_db_events_v0135.py','test_opencode_db_v0134.py'):
-              p=root/'tests'/name
-              s=p.read_text(encoding='utf-8')
-              s=one(s,'import sqlite3','import sqlite3\nfrom contextlib import closing')
-              s,n=re.subn(r'with sqlite3\.connect\(([^()\n]*)\) as (\w+):',lambda m:'with closing(sqlite3.connect('+m[1]+')) as '+m[2]+', '+m[2]+':',s)
-              assert n>=3,name
-              p.write_text(s,encoding='utf-8')
-          p=root/'tests'/'test_safety.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,"    v=home/'.cache'/'JetBrains'/'CLion2026.2'/'cache'","    if m.IS_WINDOWS:\n        monkeypatch.setenv('LOCALAPPDATA',str(home/'AppData'/'Local'))\n        v=home/'AppData'/'Local'/'JetBrains'/'CLion2026.2'/'cache'\n    else:\n        v=home/'.cache'/'JetBrains'/'CLion2026.2'/'cache'")
-          p.write_text(s,encoding='utf-8')
-          # dbstat is optional in SQLite builds. Keep PARTIAL for missing dbstat;
-          # never infer missing core page/freelist metadata or allow timed-out scans.
-          p=root/'scripts'/'opencode_db_maintenance.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,"'diagnostic_complete': True}","'diagnostic_complete': True, 'core_metadata_verified': False, 'dbstat_state':'NOT_RUN'}")
-          s=one(s,"            try:\n                rows = _run_bounded(con, 'SELECT name, SUM(pgsize) FROM dbstat","            res['core_metadata_verified'] = bool(page_size > 0 and pages > 0 and 0 <= freelist <= pages)\n            try:\n                rows = _run_bounded(con, 'SELECT name, SUM(pgsize) FROM dbstat")
-          s=one(s,"                res['table_size_source'] = 'dbstat (includes index names; approximate physical pages)'","                res['table_size_source'] = 'dbstat (includes index names; approximate physical pages)'\n                res['dbstat_state']='PASS'")
-          s=one(s,"                res['warnings'].append('DBSTAT_UNAVAILABLE_OR_TIMED_OUT: ' + str(e)[:120])","                res['dbstat_state']='UNSUPPORTED' if ('no such table: dbstat' in str(e).lower() or 'no such module: dbstat' in str(e).lower()) else 'FAILED'\n                res['warnings'].append('DBSTAT_UNAVAILABLE_OR_TIMED_OUT: ' + str(e)[:120])")
-          s=one(s,"def compact(db_path=None,","def _core_vacuum_diagnostic_ok(data):\n    return data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('core_metadata_verified') is True and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested'))\n\n\ndef compact(db_path=None,")
-          s=one(s,"        if before['status'] != 'PASS': return dict(result, reason='DB_INSPECTION_FAILED')","        if not _core_vacuum_diagnostic_ok(before): return dict(result, reason='DB_INSPECTION_FAILED')\n        result['diagnostic_status']=before['status']; result['dbstat_state']=before.get('dbstat_state')")
-          s=one(s,"        result['status'] = 'PASS' if final['status']=='PASS' else 'VERIFY_FAILED'","        result['status'] = 'PASS' if _core_vacuum_diagnostic_ok(final) else 'VERIFY_FAILED'\n        result['final_diagnostic_status']=final['status']")
-          p.write_text(s,encoding='utf-8')
-          p=root/'tests'/'test_opencode_db_v0134.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,"        self.assertEqual(got['status'], 'PASS')","        with closing(sqlite3.connect(self.db)) as db:\n            try:\n                db.execute('SELECT name FROM dbstat LIMIT 1').fetchone()\n                dbstat_available=True\n            except sqlite3.OperationalError as exc:\n                self.assertIn('dbstat',str(exc)); dbstat_available=False\n        self.assertEqual(got['status'], 'PASS' if dbstat_available else 'PARTIAL')\n        self.assertTrue(got['core_metadata_verified'])\n        self.assertEqual(got['dbstat_state'],'PASS' if dbstat_available else 'UNSUPPORTED')")
-          p.write_text(s,encoding='utf-8')
-          print('WINDOWS_PORTABILITY_PATCH_APPLIED')
-          PY
-      - name: Reconcile canonical aliases and guarded artifact execution
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os,re
-          from pathlib import Path
-          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
-          def one(s,a,b):
-              assert s.count(a)==1,a
-              return s.replace(a,b,1)
-          p=root/'scripts'/'l1_cleanup.py'
-          s=p.read_text(encoding='utf-8')
-          s=one(s,'        if path == base or not is_under(path,base): return False\n        rel=path.relative_to(base)','        # Protection comparisons must recognize Windows short/long path aliases.\n        path=path.resolve(); base=base.resolve()\n        if path == base or not is_under(path,base): return False\n        rel=path.relative_to(base)')
-          s=one(s,'def _inspect_quarantine(qdir: Path, retention_days=14):','''def _q_existing_path(path):
-              p=Path(path).absolute()
-              if '..' in p.parts: raise ValueError('quarantine path traversal')
-              for component in (p,*p.parents):
-                  st=component.lstat()
-                  if stat.S_ISLNK(st.st_mode) or _is_reparse(st):
-                      raise ValueError('symlink/reparse quarantine ancestry')
-              return p.resolve(strict=True)
-          
-          
-          def _inspect_quarantine(qdir: Path, retention_days=14):''')
-          s=one(s,"        size=_q_physical_size(q)\n        base['size_bytes']=size","        q=_q_existing_path(q)\n        base['path']=str(q)\n        size=_q_physical_size(q)\n        base['size_bytes']=size")
-          s=one(s,"        mp=Path(raw).absolute()\n        base['manifest']=str(mp); base['run_id']=marker.get('run_id')","        mp=_q_existing_path(raw)\n        base['manifest']=str(mp); base['run_id']=marker.get('run_id')")
-          s=one(s,"        output=(canonical_root()/'output').absolute()\n        if mp.name!='quarantine_manifest.json'","        output=_q_existing_path(canonical_root()/'output')\n        if mp.name!='quarantine_manifest.json'")
-          s=one(s,"        if str(q) not in {str(Path(x).absolute()) for x in m.get('quarantine_roots',[])}:","        if q not in {_q_existing_path(x) for x in m.get('quarantine_roots',[]) if Path(x).exists()}:")
-          s=one(s,"            if str(Path(str(it.get('quarantine_root',''))).absolute())!=str(q): continue","            raw_root=Path(str(it.get('quarantine_root',''))).absolute()\n            if not raw_root.exists() or _q_existing_path(raw_root)!=q: continue")
-          s=one(s,"                if dst.parent!=q or dst.name==QUARANTINE_MARKER:","                if _q_existing_path(dst.parent)!=q or dst.name==QUARANTINE_MARKER:")
-          s=one(s,"    rows=[_inspect_quarantine(x,days) for x in _q_discovery_dirs(policy,scan_roots)]","    rows=[]; seen=set()\n    for x in _q_discovery_dirs(policy,scan_roots):\n        item=_inspect_quarantine(x,days)\n        key=os.path.normcase(item['path'])\n        if key not in seen: rows.append(item); seen.add(key)")
-          p.write_text(s,encoding='utf-8')
-          p=root/'tests'/'test_os_safety_v0123.py';s=p.read_text(encoding='utf-8')
-          s=one(s,"    original=m._filesystem_mounts\n    monkeypatch.setattr(m,'_filesystem_mounts',lambda: original() | {str(nested)})","    if m.IS_WINDOWS:\n        original_mount=os.path.ismount\n        monkeypatch.setattr(os.path,'ismount',lambda p: Path(p)==nested or original_mount(p))\n    else:\n        original=m._filesystem_mounts\n        monkeypatch.setattr(m,'_filesystem_mounts',lambda: original() | {str(nested)})")
-          p.write_text(s,encoding='utf-8')
-          p=root/'scripts'/'opencode_db_maintenance.py';s=p.read_text(encoding='utf-8')
-          s=one(s,"    return data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('core_metadata_verified') is True and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested'))","    return data.get('core_metadata_verified') is True and (data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested')))")
-          p.write_text(s,encoding='utf-8')
-          p=root/'scripts'/'skill_artifact_cleanup.py';s=p.read_text(encoding='utf-8')
-          s=one(s,"def quarantine(plan_file, *, confirm='', dest=None):",'''def _artifact_use_state(path):
-              """Point-in-time file-use preflight; UNKNOWN is never idle.
-              Linux reuses /proc inspection. Windows checks the OS sharing contract
-              for this exact regular file. Closing the probe is not an atomic guarantee.
-              """
-              if sys.platform.startswith('linux'):
-                  try:
-                      from process_guard import inspect_process_use
-                      return inspect_process_use(path)
-                  except Exception:
-                      return 'UNKNOWN','LINUX_ACTIVITY_CHECK_FAILED'
-              if os.name != 'nt': return 'UNKNOWN','UNSUPPORTED_OS'
-              try:
-                  import ctypes
-                  from ctypes import wintypes
-                  k=ctypes.WinDLL('kernel32',use_last_error=True)
-                  open_file=k.CreateFileW
-                  open_file.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
-                  open_file.restype=wintypes.HANDLE
-                  close_file=k.CloseHandle; close_file.argtypes=[wintypes.HANDLE]; close_file.restype=wintypes.BOOL
-                  h=open_file(str(path),0x80000000,0,None,3,0x00200000,None)
-                  if h in (None,ctypes.c_void_p(-1).value):
-                      err=ctypes.get_last_error()
-                      return ('ACTIVE','WINDOWS_SHARING_OR_LOCK_VIOLATION') if err in (32,33) else ('UNKNOWN','WINDOWS_EXCLUSIVE_PROBE_FAILED')
-                  if not close_file(h): return 'UNKNOWN','WINDOWS_HANDLE_CLOSE_FAILED'
-                  return 'IDLE','WINDOWS_EXCLUSIVE_FILE_PROBE'
-              except Exception:
-                  return 'UNKNOWN','WINDOWS_ACTIVITY_CHECK_FAILED'
-          
-          
-          def _new_root_activity_gate(root, source):
-              root=_validate_root(root)
-              try: root.resolve(strict=True).relative_to(Path.home().resolve(strict=True))
-              except (OSError,ValueError): raise ValueError('NEW_ROOT_OUTSIDE_CURRENT_USER_HOME')
-              _reject_symlink_ancestors(source,root)
-              st=stat_plain(source)
-              if os.name!='nt' and (os.geteuid()==0 or st.st_uid!=os.geteuid() or root.lstat().st_uid!=os.geteuid()):
-                  raise ValueError('NEW_ROOT_OWNER_OR_PRIVILEGE_UNVERIFIED')
-              state,reason=_artifact_use_state(source)
-              if state!='IDLE': raise ValueError('NEW_ROOT_ACTIVITY_'+state+':'+reason)
-          
-          
-          def quarantine(plan_file, *, confirm='', dest=None):''')
-          s=one(s,"        if roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude':\n            raise ValueError('NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')","        new_skill_root=roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude'")
-          s=one(s,"                raise ValueError('STALE_OR_FORGED_PLAN')\n        if not re.fullmatch","                raise ValueError('STALE_OR_FORGED_PLAN')\n            if new_skill_root and x['mode']=='skills': _new_root_activity_gate(Path(roots['skills']),Path(x['path']))\n        if not re.fullmatch")
-          s=one(s,"            _reject_symlink_ancestors(source,root)\n            st=stat_plain(source)","            _reject_symlink_ancestors(source,root)\n            if new_skill_root and x['mode']=='skills': _new_root_activity_gate(root,source)\n            st=stat_plain(source)")
-          s=one(s,"    roots=rec.get('roots')\n    if not isinstance(roots,dict)","    _validate_root(batch)\n    _reject_symlink_ancestors(m,batch)\n    roots=rec.get('roots')\n    if not isinstance(roots,dict)")
-          s=one(s,"            if q.is_symlink() or not q.is_file() or Path(rec['quarantine_root']) not in q.parents:","            _reject_symlink_ancestors(q,Path(rec['quarantine_root']))\n            stat_plain(q)\n            if q.is_symlink() or not q.is_file() or Path(rec['quarantine_root']) not in q.parents:")
-          s=one(s,"            q=Path(x['quarantine'])\n            if Path(rec['quarantine_root']) not in q.parents","            q=Path(x['quarantine'])\n            _reject_symlink_ancestors(q,Path(rec['quarantine_root']))\n            stat_plain(q)\n            if Path(rec['quarantine_root']) not in q.parents")
-          p.write_text(s,encoding='utf-8')
-          p=root/'scripts'/'environment_audit.py';s=p.read_text(encoding='utf-8')
-          s=one(s,"'BLOCKED_NEW_ROOT_ACTIVITY_GATE'","'STRICT_PER_FILE_ACTIVITY_CHECK_REQUIRED_AT_EXECUTION'")
-          p.write_text(s,encoding='utf-8')
-          p=root/'tests'/'test_v0138_review_boundaries.py';s=p.read_text(encoding='utf-8')
-          s=one(s,'import unittest','import unittest\nfrom unittest.mock import patch')
-          s=one(s,"        result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')\n        self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')\n        self.assertTrue(self.old.exists() and self.keep.exists())",'''        with patch.object(Path,'home',return_value=self.home), patch.object(sa.os,'geteuid',return_value=self.old.stat().st_uid or 1000,create=True), patch.object(sa,'_artifact_use_state',return_value=('UNKNOWN','fixture')):
-                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
-                      self.assertEqual(result['status'],'BLOCKED')
-                      self.assertTrue(self.old.exists() and self.keep.exists())
-                  with patch.object(sa,'_new_root_activity_gate',side_effect=ValueError('NEW_ROOT_ACTIVITY_ACTIVE:fixture')):
-                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
-                      self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_ACTIVE:fixture')
-                  with patch.object(sa,'_new_root_activity_gate') as check:
-                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
-                      self.assertEqual(result['status'],'COMPLETED',result)
-                      self.assertEqual(check.call_count,2)
-                      self.assertFalse(self.old.exists()); self.assertTrue(self.keep.exists())
-                      self.assertEqual(sa.restore(result['manifest'],confirm=sa.RESTORE_CONFIRM)['status'],'RESTORED')
-              def test_real_held_file_is_not_idle(self):
-                  with self.old.open('rb'):
-                      state,reason=sa._artifact_use_state(self.old)
-                      self.assertIn(state,('ACTIVE','UNKNOWN'),reason)''')
-          p.write_text(s,encoding='utf-8')
-          print('FINAL_BOUNDARY_PATCH=APPLIED')
-          PY
-      - name: Run development tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/cleanup-v0138/base/l1-cleanup_v0_13_7"
-          python -m compileall -q scripts
-          PYTHONPATH="$PWD/scripts" python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
-          PYTHONPATH="$PWD/scripts" python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
-      - name: Exercise actual manual CLI with isolated synthetic home
-        shell: bash
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/cleanup-v0138"
-          export HOME="$work/synthetic-home"
-          export XDG_CONFIG_HOME="$HOME/.config"
-          export XDG_DATA_HOME="$HOME/.local/share"
-          export XDG_CACHE_HOME="$HOME/.cache"
-          export XDG_STATE_HOME="$HOME/.local/state"
-          mkdir -p "$HOME/l1sw-private-skills/sample/tmp" "$HOME/.config/Code/Cache" "$HOME/.opencode/logs"
-          printf 'name: sample\n' > "$HOME/l1sw-private-skills/sample/SKILL.md"
-          printf 'temporary\n' > "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
-          touch -d '45 days ago' "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
-          cd "$work/base/l1-cleanup_v0_13_7"
-          python scripts/l1_cleanup.py audit --mode fast --output-dir "$work/cli-audit" > "$work/cli-audit.txt"
-          test -f "$work/cli-audit/environment_audit.json"
-          test -f "$work/cli-audit/opencode_db_event_plan.json"
-          grep -q environment_audit.html "$work/cli-audit/cleanup_report.html"
-          test -f "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
-          python scripts/l1_cleanup.py audit --mode fast --root "$HOME/l1sw-private-skills/sample" --output-dir "$work/cli-explicit" > "$work/cli-explicit.txt"
-          test ! -f "$work/cli-explicit/environment_audit.json"
-          echo 'MANUAL_CLI_ROUTING_AND_READ_ONLY=PASS'
-      - name: Reconcile retention documentation and installer safety
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os, re
-          from pathlib import Path
-          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
-          def replace_once(s,a,b):
-              assert s.count(a)==1,a
-              return s.replace(a,b,1)
-          p=root/'SKILL.md'
-          s=p.read_text(encoding='utf-8')
-          assert s.count('--idle-days 7')==2
-          s=s.replace('--idle-days 7','--idle-days 14')
-          s=replace_once(s,'최근 7일 이내 변경 세션','최근 14일 이내 변경 세션')
-          old='7일 대상이 거의 없으면 **임의 삭제 금지**; '
-          assert s.count(old)==1
-          start=s.index(old); end=s.index('필요시 OpenCode',start)
-          s=s[:start]+'14일 기준의 대상이 거의 없어도 **임의 삭제 금지**. 14일 미만 보존 정책은 지원하지 않는다. '+s[end:]
-          s=replace_once(s,'Version: 0.13.7 (per-skill/OpenCode artifact audit + opt-in quarantine; all v0.13.5 behaviors retained)','Version: 0.13.8-development (not for installation; prior production version 0.13.7)')
-          p.write_text(s,encoding='utf-8')
-          p=root/'install.sh'
-          s=p.read_text(encoding='utf-8')
-          line='CANON="$HOME/l1sw-private-skills/l1-cleanup"'
-          s=replace_once(s,line,'if [ "$(tr -d "\\r\\n " < "$PKG_DIR/VERSION")" != "0.13.8" ]; then echo "INSTALL_BLOCKED: unapproved package version" >&2; exit 4; fi\n'+line)
-          s=replace_once(s,'0.13.5|0.13.6) ;;','0.13.5|0.13.6|0.13.7|0.13.8) ;;')
-          p.write_text(s,encoding='utf-8')
-          p=root/'install.ps1'
-          s=p.read_text(encoding='utf-8')
-          line="$Canon = Join-Path $HOME 'l1sw-private-skills\\l1-cleanup'"
-          s=replace_once(s,line,"if ((Get-Content -LiteralPath (Join-Path $PkgDir 'VERSION') -Raw).Trim() -ne '0.13.8') { throw 'INSTALL_BLOCKED: unapproved package version' }\n"+line)
-          s=replace_once(s,"'0.13.5','0.13.6'","'0.13.5','0.13.6','0.13.7','0.13.8'")
-          p.write_text(s,encoding='utf-8')
-          print('RETENTION_DOC_AND_INSTALLER_GUARD=PASS')
-          PY
-      - name: Build non-installable development ZIP after tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import os, zipfile, hashlib, json, shutil, re
-          from pathlib import Path
-          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
-          root=work/'base'/'l1-cleanup_v0_13_7'
-          for p in list(root.rglob('__pycache__'))+list(root.rglob('.pytest_cache')):
-              if p.is_dir(): shutil.rmtree(p)
-          # Mark the complete archive as development, not a stable installed version.
-          (root/'VERSION').write_text('0.13.8-development\n')
-          skill=root/'SKILL.md'
-          txt=skill.read_text(encoding='utf-8')
-          txt=re.sub(r'(?m)^version:\s*0\.13\.7\s*$', 'version: 0.13.8-development',txt,count=1)
-          txt += '\n\n## v0.13.8 development-only integration\nGeneral interactive audit and policy-audit additionally produce environment_audit.html, OpenCode 14-day idle event plan and skill artifact plans. No automatic scheduled deletion change. New root execution requires an explicit existing plan, a current-user-home root, per-file activity checks (UNKNOWN or ACTIVE block), and same-volume quarantine. These checks are point-in-time and not an atomic guarantee; production-host verification remains open. This archive is not approved for installation or deployment.\n'
-          skill.write_text(txt,encoding='utf-8')
-          manifest_file=root/'PACKAGE_MANIFEST.json'
-          manifest=json.loads(manifest_file.read_text())
-          manifest['version']='0.13.8-development'
-          manifest['deployment_status']='DEVELOPMENT_NOT_FOR_DEPLOYMENT'
-          old_rows={x['path']:x for x in manifest['files']}
-          rows=[]
-          for p in sorted(root.rglob('*')):
-              if not p.is_file() or p.name in ('PACKAGE_MANIFEST.json','PACKAGE_CONTENTS.sha256'): continue
-              rel=p.relative_to(root).as_posix()
-              row=dict(old_rows.get(rel,{}))
-              row.update(path=rel,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size)
-              rows.append(row)
-          manifest['files']=rows
-          manifest_file.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          sums=root/'PACKAGE_CONTENTS.sha256'
-          sums.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix()+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=sums),encoding='utf-8')
-          out=work/'l1-cleanup_v0_13_8_1212_development.zip'
-          prefix='l1-cleanup_v0_13_8_development/'
-          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-              for p in sorted(root.rglob('*')):
-                  if p.is_file(): z.write(p,prefix+p.relative_to(root).as_posix())
-          with zipfile.ZipFile(out) as z:
-              assert z.testzip() is None
-              assert len(z.namelist())==len(set(z.namelist()))
-              m=json.loads(z.read(prefix+'PACKAGE_MANIFEST.json'))
-              for row in m['files']:
-                  b=z.read(prefix+row['path'])
-                  assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']
-              for line in z.read(prefix+'PACKAGE_CONTENTS.sha256').decode().splitlines():
-                  h,p=line.split('  ',1)
-                  assert hashlib.sha256(z.read(prefix+p)).hexdigest()==h
-          print('DEVELOPMENT_ZIP',out.name,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
-          PY
-      - name: Preserve isolated development evidence only
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: l1-cleanup-v0138-development-not-for-deployment
-          path: |
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/DEVELOPMENT_NOT_FOR_DEPLOYMENT.md
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/l1_cleanup.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/opencode_db_event_prune.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/environment_audit.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/skill_artifact_cleanup.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_v0138_review_boundaries.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
-            ${{ runner.temp }}/cleanup-v0138/*tests.txt
-            ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
-            ${{ runner.temp }}/cleanup-v0138/source.zip
-          retention-days: 7
-  windows-package-test:
-    needs: integration
-    runs-on: windows-latest
     timeout-minutes: 15
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: l1-cleanup-v0138-development-not-for-deployment
-          path: evidence
-      - name: Verify exact development ZIP and run Windows regression
+          repository: wonhwipark/L1Work
+          run-id: 48909352510
+          github-token: ${{ github.token }}
+          path: pinned
+      - name: Build installable ZIP from tested artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import zipfile,hashlib,pathlib,json,stat
+          from pathlib import Path
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          src=list(Path('pinned').rglob('l1-cleanup_v0_13_8_1212_development.zip'))
+          assert len(src)==1
+          src=src[0]
+          assert src.stat().st_size==230841 and h(src.read_bytes())=='8bde24aa33c96067e0f3e1d8f32a85b357a3333f0fd630d9ed40ca5fbac9bc9d'
+          def safe(z):
+              assert z.testzip() is None
+              seen=set()
+              for e in z.infolist():
+                  p=pathlib.PurePosixPath(e.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in e.filename and ':' not in e.filename and not stat.S_ISLNK(e.external_attr>>16)
+                  assert e.filename.casefold() not in seen
+                  seen.add(e.filename.casefold())
+          with zipfile.ZipFile(src) as z:
+              safe(z); z.extractall('build')
+          root=Path('build/l1-cleanup_v0_13_8_development')
+          old=json.loads((root/'PACKAGE_MANIFEST.json').read_text(encoding='utf-8'))
+          for row in old['files']:
+              b=(root/row['path']).read_bytes()
+              assert len(b)==row['bytes'] and h(b)==row['sha256']
+          for line in (root/'PACKAGE_CONTENTS.sha256').read_text().splitlines():
+              digest,p=line.split('  ',1); assert h((root/p).read_bytes())==digest
+          assert (root/'VERSION').read_text().strip()=='0.13.8-development'
+          (root/'VERSION').write_text('0.13.8\n')
+          (root/'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md').unlink()
+          p=root/'SKILL.md'; s=p.read_text(encoding='utf-8')
+          s=s.replace('Version: 0.13.8-development (not for installation; prior production version 0.13.7)','Version: 0.13.8')
+          s=s.replace('## v0.13.8 development-only integration','## v0.13.8 — Windows/Linux 통합 정리')
+          s=s.replace('This archive is not approved for installation or deployment.','업무 호스트 E2E는 설치 후 확인한다. 기존 승인·백업·복구·예약 정책을 유지한다.')
+          assert '0.13.8-development' not in s and 'not approved for installation' not in s
+          s=s.replace('Version: 0.13.8\n','Version: 0.13.8\n\n일반 클린업 요청은 기존 로그, OpenCode, VS Code, 스킬 폴더 통합 audit/policy-audit를 사용한다. 특정 경로 요청은 범위를 유지한다. OpenCode DB 이벤트 계획은 최소 비활성 14일이다. 조회/계획은 삭제 승인이 아니며 기존 명시 승인 명령을 사용한다.\n',1)
+          p.write_text(s,encoding='utf-8')
+          p=root/'docs/INSTALL_KR.md';s=p.read_text(encoding='utf-8')
+          s=s.replace('# l1-cleanup v0.13.6 설치 및 과거 버전 주의사항 (2026-10-27)','# l1-cleanup v0.13.8 설치 및 과거 버전 주의사항 (2026-12-12)').replace('기준 입력: v0.13.3.','기준 입력: v0.13.7.').replace('0.12.x~0.13.4를 지원하고','0.12.x~0.13.8을 지원하고')
+          s=s.replace('OpenCode DB 자동 삭제, 이벤트 행 삭제, 예약 VACUUM 기능은 없습니다.','OpenCode DB 자동 삭제 및 예약 VACUUM은 제공하지 않습니다. 이벤트 행 정리는 별도 14일 비활성 세션 계획과 명시 승인·백업·종료·무결성 검증이 필요합니다.')
+          p.write_text(s,encoding='utf-8')
+          (root/'docs/RELEASE_NOTES_v0_13_8_1212.md').write_text('# l1-cleanup v0.13.8 (2026-12-12)\n\n- 일반 audit/policy-audit 통합 진단: OpenCode, VS Code, 스킬 임시 산출물 및 기존 승인 계획 연결.\n- OpenCode DB 이벤트 14일 최소 보존, 기존 명시 승인·백업·무결성·활성 세션 보호 유지.\n- Windows 파일시스템 식별·격리 경로·SQLite 호환성 개선. 신규 스킬 경로는 기존 계획과 사용자 홈·활동 검사·경계 검증 후 격리. 활동 검사는 비원자적 사전 확인.\n- 기존 예약 삭제 범위 불변. 추정·격리·실제 확보량 구분.\n- Run 48909352510: Linux 167 PASS, Windows 164 PASS/3 SKIP. 실제 업무 호스트 E2E와 삭제 실효성은 설치 후 확인. 설계 R1과 코드 독립 리뷰는 구분.\n',encoding='utf-8')
+          for row in old['files']:
+              rel=row['path']
+              if rel.startswith(('scripts/','tests/','config/')) or rel in ('install.sh','install.ps1'):
+                  assert h((root/rel).read_bytes())==row['sha256'],rel
+          old['version']='0.13.8';old['source_baseline']='v0.13.7';old.pop('deployment_status',None)
+          rows=[]
+          for p in sorted(root.rglob('*')):
+              if not p.is_file() or p.name in ('PACKAGE_MANIFEST.json','PACKAGE_CONTENTS.sha256'):continue
+              rel=p.relative_to(root).as_posix()
+              row=next((dict(x) for x in old['files'] if x['path']==rel),{})
+              row.update(path=rel,bytes=p.stat().st_size,sha256=h(p.read_bytes()));rows.append(row)
+          old['files']=rows
+          (root/'PACKAGE_MANIFEST.json').write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          sums=root/'PACKAGE_CONTENTS.sha256'
+          sums.write_text(''.join(h(p.read_bytes())+'  '+p.relative_to(root).as_posix()+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=sums),encoding='utf-8')
+          out=Path('release/l1-cleanup_v0_13_8_1212.zip');out.parent.mkdir()
+          prefix='l1-cleanup_v0_13_8/'
+          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,prefix+p.relative_to(root).as_posix())
+          with zipfile.ZipFile(out) as z:
+              safe(z)
+              assert not any(n.endswith(('.zip','.pem','.key','.pfx','.p12')) or '/__pycache__/' in n for n in z.namelist())
+              for row in old['files']:
+                  b=z.read(prefix+row['path']);assert len(b)==row['bytes'] and h(b)==row['sha256']
+              for line in z.read(prefix+'PACKAGE_CONTENTS.sha256').decode().splitlines():
+                  digest,p=line.split('  ',1);assert h(z.read(prefix+p))==digest
+              assert z.read(prefix+'VERSION').decode().strip()=='0.13.8'
+              z.extractall('verified')
+          print('RELEASE_ZIP',out.stat().st_size,h(out.read_bytes()))
+          PY
+      - name: Linux regression and isolated upgrade smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD/verified/l1-cleanup_v0_13_8"
+          python -m pip install --disable-pip-version-check -q pytest
+          PYTHONPATH="$root/scripts" python -m pytest -q "$root/tests"
+          export HOME="$RUNNER_TEMP/cleanup-install-home"
+          export XDG_CONFIG_HOME="$HOME/.config"
+          canon="$HOME/l1sw-private-skills/l1-cleanup"
+          mkdir -p "$canon/data/config" "$canon/output"
+          printf '0.13.7\n' > "$canon/VERSION"
+          printf 'preserve\n' > "$canon/data/config/marker"
+          printf 'preserve\n' > "$canon/output/marker"
+          bash "$root/install.sh"
+          test "$(cat "$canon/VERSION")" = 0.13.8
+          test "$(cat "$canon/data/config/marker")" = preserve
+          test "$(cat "$canon/output/marker")" = preserve
+          test -f "$HOME/.claude/skills/l1-cleanup/SKILL.md"
+          test -f "$HOME/.config/opencode/skills/l1-cleanup/SKILL.md"
+          echo LINUX_UPGRADE_SMOKE=PASS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l1-cleanup-v0138-release-verified
+          path: release/l1-cleanup_v0_13_8_1212.zip
+          retention-days: 7
+  windows:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: l1-cleanup-v0138-release-verified
+          path: release
+      - name: Windows regression and isolated upgrade smoke
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $env:PYTHONUTF8 = '1'
-          $base = Get-ChildItem -Path evidence -Recurse -Filter source.zip
-          if (@($base).Count -ne 1) { throw 'BASELINE_ZIP_MISSING' }
-          python -c "import hashlib,zipfile,sys; p=sys.argv[1]; assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2'; z=zipfile.ZipFile(p); assert z.testzip() is None; z.extractall('baseline-package')" $base.FullName
-          if ($LASTEXITCODE -ne 0) { throw 'BASELINE_INTEGRITY_FAILED' }
-          python -m pip install --disable-pip-version-check -q pytest
-          if ($LASTEXITCODE -ne 0) { throw 'PYTEST_INSTALL_FAILED' }
-          $baseline = Join-Path (Get-Location) 'baseline-package\l1-cleanup_v0_13_7'
-          $env:PYTHONPATH = Join-Path $baseline 'scripts'
-          Push-Location $baseline
-          try { python -m pytest -q tests; Write-Host "WINDOWS_BASELINE_EXIT=$LASTEXITCODE" } finally { Pop-Location }
-          $zip = Get-ChildItem -Path evidence -Recurse -Filter l1-cleanup_v0_13_8_1212_development.zip
-          if (@($zip).Count -ne 1) { throw 'ZIP_MISSING_OR_AMBIGUOUS' }
-          python -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; z.extractall('verified-package')" $zip.FullName
+          python -c "import zipfile; z=zipfile.ZipFile('release/l1-cleanup_v0_13_8_1212.zip'); assert z.testzip() is None; z.extractall('verified')"
           if ($LASTEXITCODE -ne 0) { throw 'ZIP_CHECK_FAILED' }
-          $root = Join-Path (Get-Location) 'verified-package\l1-cleanup_v0_13_8_development'
+          $root = Join-Path (Get-Location) 'verified\l1-cleanup_v0_13_8'
           $env:PYTHONPATH = Join-Path $root 'scripts'
           python -m pip install --disable-pip-version-check -q pytest
           if ($LASTEXITCODE -ne 0) { throw 'PYTEST_INSTALL_FAILED' }
-          python -m compileall -q (Join-Path $root 'scripts')
-          if ($LASTEXITCODE -ne 0) { throw 'COMPILE_FAILED' }
-          Push-Location $root
-          try {
-            python -m pytest -q tests
-            if ($LASTEXITCODE -ne 0) { throw 'WINDOWS_REGRESSION_FAILED' }
-          } finally { Pop-Location }
+          python -m pytest -q (Join-Path $root 'tests')
+          if ($LASTEXITCODE -ne 0) { throw 'WINDOWS_REGRESSION_FAILED' }
+          $env:L1_SMOKE_HOME = Join-Path $env:RUNNER_TEMP 'cleanup-install-home'
+          $env:L1_SMOKE_INSTALL = Join-Path $root 'install.ps1'
+          $env:USERPROFILE = $env:L1_SMOKE_HOME
+          $env:HOME = $env:L1_SMOKE_HOME
+          pwsh -NoProfile -NonInteractive -Command '
+            $ErrorActionPreference="Stop"
+            if ($HOME -ne $env:L1_SMOKE_HOME) { throw "ISOLATED_HOME_NOT_ACTIVE" }
+            $c=Join-Path $HOME "l1sw-private-skills\l1-cleanup"
+            New-Item -ItemType Directory -Force (Join-Path $c "data\config"),(Join-Path $c "output") | Out-Null
+            Set-Content (Join-Path $c "VERSION") "0.13.7"
+            Set-Content (Join-Path $c "data\config\marker") "preserve"
+            Set-Content (Join-Path $c "output\marker") "preserve"
+            & $env:L1_SMOKE_INSTALL
+            if ((Get-Content (Join-Path $c "VERSION") -Raw).Trim() -ne "0.13.8") { throw "VERSION_WRONG" }
+            if ((Get-Content (Join-Path $c "data\config\marker") -Raw).Trim() -ne "preserve") { throw "DATA_LOST" }
+            if ((Get-Content (Join-Path $c "output\marker") -Raw).Trim() -ne "preserve") { throw "OUTPUT_LOST" }
+            Write-Host WINDOWS_UPGRADE_SMOKE=PASS
+          '
+          if ($LASTEXITCODE -ne 0) { throw 'WINDOWS_INSTALL_FAILED' }
+  publish:
+    needs: [package, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: wonhwipark/L1Work
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: l1-cleanup-v0138-release-verified
+          path: verified-release
+      - name: Assemble complete skill index
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p aggregate prior
+          gh release view public-skills-20261210 --json tagName,isDraft,isPrerelease,assets,body > prior/release.json
+          gh release download public-skills-20261210 --dir prior
+          python - <<'PY'
+          import hashlib,json,shutil
+          from pathlib import Path
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          old_tag='public-skills-20261210';tag='public-skills-20261212'
+          old_name='l1-cleanup_v0_13_7_1120.zip';new_name='l1-cleanup_v0_13_8_1212.zip'
+          old_hash='a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2'
+          prior=Path('prior');out=Path('aggregate')
+          meta=json.loads((prior/'release.json').read_text())
+          assert meta['tagName']==old_tag and not meta['isDraft'] and not meta['isPrerelease']
+          assets={a['name']:a for a in meta['assets']}
+          assert len([x for x in assets if x.endswith('.zip')])==17 and old_name in assets
+          assert h((prior/old_name).read_bytes())==old_hash
+          assert h((prior/'skill-index.json').read_bytes())=='abc63b67ad9fb56fc83ecead2ed18ebf408535032fbeb62715fa4642369e030f'
+          for line in (prior/'SHA256SUMS').read_text().splitlines():
+              if not line.strip():continue
+              digest,name=line.split(maxsplit=1);name=name.strip().lstrip('*')
+              assert Path(name).name==name and h((prior/name).read_bytes())==digest,name
+          for name in assets:
+              assert Path(name).name==name
+              if name not in (old_name,'skill-index.json','SHA256SUMS','SKILL_UPDATER_INSTALL.md'):shutil.copyfile(prior/name,out/name)
+          shutil.copyfile(Path('verified-release')/new_name,out/new_name)
+          digest=h((out/new_name).read_bytes());size=(out/new_name).stat().st_size
+          idx=json.loads((prior/'skill-index.json').read_text());count={'name':0,'hash':0,'version':0}
+          def change(v,cleanup=False):
+              if isinstance(v,dict):
+                  local=cleanup or any(isinstance(x,str) and (old_name in x or x=='l1-cleanup' or x==old_hash) for x in v.values())
+                  return {k.replace(old_name,new_name):change(x,local or k=='l1-cleanup') for k,x in v.items()}
+              if isinstance(v,list):return [change(x,cleanup) for x in v]
+              if isinstance(v,str):
+                  if old_name in v:count['name']+=1;v=v.replace(old_name,new_name)
+                  if old_hash in v:count['hash']+=1;v=v.replace(old_hash,digest)
+                  if cleanup and v=='0.13.7':count['version']+=1;v='0.13.8'
+                  return v.replace(old_tag,tag)
+              if cleanup and v==216672:return size
+              return v
+          js=json.dumps(change(idx),ensure_ascii=False,indent=2)+'\n'
+          assert count['name']>=1 and count['hash']>=1 and count['version']>=1,count
+          assert old_name not in js and old_hash not in js
+          (out/'skill-index.json').write_text(js,encoding='utf-8')
+          guide=(prior/'SKILL_UPDATER_INSTALL.md').read_text(encoding='utf-8').replace(old_tag,tag).replace(old_name,new_name).replace(old_hash,digest)
+          (out/'SKILL_UPDATER_INSTALL.md').write_text(guide,encoding='utf-8')
+          lines=[]
+          for line in (prior/'SHA256SUMS').read_text().splitlines():
+              if not line.strip():continue
+              _,name=line.split(maxsplit=1);name=name.strip().lstrip('*')
+              name=new_name if name==old_name else name
+              lines.append(h((out/name).read_bytes())+'  '+name)
+          (out/'SHA256SUMS').write_text('\n'.join(lines)+'\n')
+          assert {p.name for p in out.iterdir()}==(set(assets)-{old_name})|{new_name}
+          for name in assets:
+              if name not in (old_name,'skill-index.json','SHA256SUMS','SKILL_UPDATER_INSTALL.md'):assert (prior/name).read_bytes()==(out/name).read_bytes()
+          body=meta['body'].replace(old_tag,tag).replace(old_name,new_name).replace(old_hash,digest).replace('| l1-cleanup | 0.13.7 |','| l1-cleanup | 0.13.8 |')
+          body='## 2026-12-12 업데이트\n\nl1-cleanup v0.13.8만 갱신했습니다. 다른 16종 ZIP은 이전 공개 Release와 동일 바이트입니다. 실제 업무 호스트 E2E는 설치 후 검증하며 운영 설치 및 삭제는 아직 수행하지 않았습니다.\n\n'+body
+          Path('release-notes.md').write_text(body,encoding='utf-8')
+          print('AGGREGATE_OK',size,digest,count)
+          PY
+      - name: Publish approved release and verify public bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=public-skills-20261212
+          if gh release view "$tag" >/dev/null 2>&1; then echo 'RELEASE_ALREADY_EXISTS'; exit 1; fi
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Public skills — 2026-12-12 (Cleanup v0.13.8)" --notes-file release-notes.md
+          gh release upload "$tag" aggregate/*
+          mkdir remote-draft
+          gh release download "$tag" --dir remote-draft
+          python - <<'PY'
+          from pathlib import Path
+          a=Path('aggregate');b=Path('remote-draft')
+          assert {p.name for p in a.iterdir()}=={p.name for p in b.iterdir()}
+          for p in a.iterdir():assert p.read_bytes()==(b/p.name).read_bytes(),p.name
+          print('DRAFT_REMOTE_BYTES=PASS')
+          PY
+          gh release edit "$tag" --draft=false --prerelease=false --latest
+          mkdir remote-public
+          for f in aggregate/*; do
+            n="$(basename "$f")"
+            curl --fail --silent --show-error --location --retry 3 "https://github.com/wonhwipark/L1Work/releases/download/$tag/$n" -o "remote-public/$n"
+            cmp "$f" "remote-public/$n"
+          done
+          echo PUBLIC_RELEASE_READBACK=PASS
+          sha256sum remote-public/l1-cleanup_v0_13_8_1212.zip
