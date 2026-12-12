@@ -120,6 +120,132 @@ jobs:
           s=p.read_text()
           s=one(s,"    call('opencode_db',db)","    call('opencode_db',db)\n    def db_plan():\n        import opencode_db_event_prune as ev\n        return ev.plan(None,idle_days=14)\n    call('opencode_db_plan',db_plan)")
           p.write_text(s)
+          # Integrate established provider plans, never turn name-only hints into deletion targets.
+          p=root/'scripts'/'environment_audit.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"    for entry in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):\n        try: registered.append(('Skills',base._expand_registered_path(entry)))\n        except Exception as exc: policy_error=type(exc).__name__)",'''    for raw in ((policy or {}).get('skill_runtime_cleanup') or {}).get('roots',[]):
+                  try: registered.append(('Skills',base._expand_registered_path(raw)))
+                  except Exception as exc: policy_error=type(exc).__name__
+              for entry in (policy or {}).get('registered_skill_paths',[]):
+                  try:
+                      if entry.get('enabled',True) and entry.get('path'):
+                          registered.append(('Skills',base._expand_registered_path(entry['path'])))
+                  except Exception as exc: policy_error=type(exc).__name__''')
+          a=one(a,"h/'l1sw-private-skills', h/'l1sw-skills',","h/'l1sw-private-skills', h/'l1-private-skills', h/'l1sw-skills',")
+          a=one(a,"def inspect_root(category, root, *, days=30, max_entries=100000, now=None):","def inspect_root(category, root, *, days=30, max_entries=100000, now=None, covered=(), seen_files=None):")
+          a=one(a,"    stack=[root]\n    while stack:","    canonical=root.resolve(strict=True)\n    seen_files=set() if seen_files is None else seen_files\n    covered={os.path.normcase(os.path.abspath(x)) for x in covered}\n    result['allocated_bytes_known']=0; result['allocated_bytes_unknown_files']=0\n    stack=[root]\n    while stack:")
+          a=one(a,"        try:\n            with os.scandir(d) as it:","        try:\n            ds=d.lstat()\n            if linklike(ds) or ds.st_dev!=rs.st_dev or (d!=root and os.path.ismount(d)):\n                issue(d,'DIRECTORY_IDENTITY_CHANGED'); continue\n            d.resolve(strict=True).relative_to(canonical)\n            with os.scandir(d) as it:")
+          a=one(a,"                    rel=p.relative_to(root); parts=[x.lower() for x in rel.parts]; name=parts[-1]","                    if os.path.normcase(os.path.abspath(p)) in covered:\n                        result['excluded'].append({'path':str(p),'reason':'COVERED_BY_EXISTING_PROVIDER'}); continue\n                    try: p.resolve(strict=True).relative_to(canonical)\n                    except (OSError,ValueError): issue(p,'CANONICAL_ROOT_ESCAPE'); continue\n                    rel=p.relative_to(root); parts=[x.lower() for x in rel.parts]; name=parts[-1]")
+          a=one(a,"                    result['logical_bytes']+=st.st_size","                    identity=(st.st_dev,st.st_ino) if st.st_ino else ('path',os.path.normcase(str(p)))\n                    if identity in seen_files: continue\n                    seen_files.add(identity)\n                    result['logical_bytes']+=st.st_size\n                    blocks=getattr(st,'st_blocks',None)\n                    if blocks is None: result['allocated_bytes_unknown_files']+=1\n                    else: result['allocated_bytes_known']+=blocks*512")
+          a=one(a,"        except OSError: issue(d,'ENUMERATION_ERROR')","        except (OSError,ValueError): issue(d,'ENUMERATION_ERROR')")
+          # Prefer the more specific root and avoid counting it again under an ancestor.
+          a=one(a,"    seen=set(); reports=[]\n    for category, p in roots:\n        key=(category,os.path.normcase(os.path.abspath(p)))\n        if key in seen: continue\n        seen.add(key); reports.append(inspect_root(category,p,days=days,max_entries=max_entries))","    seen=set(); reports=[]; seen_files=set()\n    ordered=sorted(roots,key=lambda item:len(Path(item[1]).absolute().parts),reverse=True)\n    completed_roots=[]\n    for category,p in ordered:\n        key=os.path.normcase(os.path.abspath(p))\n        if key in seen: continue\n        seen.add(key)\n        report=inspect_root(category,p,days=days,max_entries=max_entries,covered=completed_roots,seen_files=seen_files)\n        reports.append(report)\n        if report['status']=='COMPLETE': completed_roots.append(Path(p).absolute())")
+          a=one(a,"logical bytes per root; overlapping roots and hardlinks may double count; no reclaim estimate or deletion plan","logical and known allocated bytes; overlapping completed roots and repeated file identities excluded; review hints are not deletion plans")
+          # Fix the stale artifact root restriction by extending the existing engine, with strict boundaries.
+          p.write_text(a,encoding='utf-8')
+          p=root/'scripts'/'skill_artifact_cleanup.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:","    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or _linklike(st):")
+          a=one(a,"def root_path(path, expected):",'''def _linklike(st):
+              return stat.S_ISLNK(st.st_mode) or bool(getattr(st,'st_file_attributes',0)&0x400)
+          
+          
+          def _validate_root(path):
+              p=Path(path).expanduser().absolute()
+              for a in (p,*p.parents):
+                  st=a.lstat()
+                  if _linklike(st): raise ValueError('ROOT_LINK_OR_REPARSE')
+              if not p.is_dir(): raise ValueError('ROOT_MISSING_OR_SYMLINK')
+              return p
+          
+          
+          def _skill_root_path(path):
+              p=_validate_root(path)
+              name=p.name.lower()
+              if name in {'l1sw-private-skills','l1-private-skills','l1sw-skills'}:
+                  return p
+              if name=='skills' and p.parent.name.lower() in {'.claude','.agents','opencode','.opencode'}:
+                  return p
+              raise ValueError('UNRECOGNIZED_SKILLS_ROOT')
+          
+          
+          def root_path(path, expected):''')
+          a=one(a,"    p=Path(path).expanduser().absolute()\n    if p.name.lower() != expected.lower():","    p=_validate_root(path)\n    if p.name.lower() != expected.lower():")
+          a=one(a,"    current=path\n    while True:\n        if current.is_symlink(): raise ValueError('PATH_COMPONENT_IS_SYMLINK')\n        if current==root: break\n        current=current.parent","    root=_validate_root(root); dev=root.lstat().st_dev\n    current=path\n    while True:\n        st=current.lstat()\n        if _linklike(st): raise ValueError('PATH_COMPONENT_IS_SYMLINK_OR_REPARSE')\n        if st.st_dev!=dev or (current!=root and current.is_mount()): raise ValueError('MOUNT_BOUNDARY')\n        if current==root: break\n        current=current.parent\n    path.resolve(strict=True).relative_to(root.resolve(strict=True))")
+          a=one(a,"def walk_regular(root, *, max_files=MAX_FILES):\n    stack=[root]; count=0","def walk_regular(root, *, max_files=MAX_FILES):\n    root=_validate_root(root); dev=root.lstat().st_dev\n    stack=[root]; count=0")
+          a=one(a,"        try:\n            with os.scandir(base) as it: entries=sorted(it,key=lambda x:x.name)","        try:\n            _reject_symlink_ancestors(base,root)\n            with os.scandir(base) as it: entries=sorted(it,key=lambda x:x.name)")
+          a=one(a,"        except (OSError, PermissionError):\n            continue","        except (OSError, ValueError):\n            continue")
+          a=one(a,"                if e.is_symlink(): continue\n                if e.is_dir(follow_symlinks=False):","                st=e.stat(follow_symlinks=False); child=Path(e.path)\n                if _linklike(st) or st.st_dev!=dev or (stat.S_ISDIR(st.st_mode) and child.is_mount()): continue\n                if e.is_dir(follow_symlinks=False):")
+          a=one(a,"    parts=rel.parts\n    if not parts or path.name in PROTECTED_NAMES: return None","    parts=rel.parts\n    lower=[x.lower() for x in parts]\n    if not parts or path.name.lower() in {x.lower() for x in PROTECTED_NAMES}: return None\n    if any(x in {'workspace','workspaces','knowledge','evidence','backup','backups','rollback','quarantine','auth','credentials','secrets','l1-cleanup'} or 'backup' in x or 'quarantine' in x for x in lower): return None\n    if any(x in path.name.lower() for x in ('secret','token','credential','password','receipt','manifest','lock')): return None\n    if path.suffix.lower() in {'.db','.sqlite','.sqlite3','.json','.jsonl','.py','.ps1','.sh','.md','.yaml','.yml','.toml','.zip','.bak'} or path.name.lower().endswith(('-wal','-shm')): return None")
+          a=one(a,"        scope=parts[1:-1]\n        if any(x in PROTECTED_DIRS for x in scope): return None","        scope=lower[1:-1]\n        if any(x in PROTECTED_DIRS for x in scope): return None")
+          a=one(a,"        sr=root_path(skills_root, 'skills')\n        if sr.parent.name.lower() != '.claude': raise ValueError('SKILLS_PARENT_MUST_BE_CLAUDE')","        sr=_skill_root_path(skills_root)")
+          a=one(a,"            root_path(r,'skills' if mode=='skills' else '.opencode')\n            if mode=='skills' and Path(r).parent.name!='.claude': raise ValueError('SKILLS_PARENT_MUST_BE_CLAUDE')","            if mode=='skills': _skill_root_path(r)\n            elif mode=='opencode': root_path(r,'.opencode')\n            else: raise ValueError('INVALID_ROOT_MODE')")
+          a=one(a,"if match is None or match['fingerprint']!=x['fingerprint'] or match['kind']!=x['kind']:","if match is None or match['fingerprint']!=x['fingerprint'] or match['kind']!=x['kind'] or match['path']!=x.get('path'):")
+          a=one(a,"        q=Path(dest).expanduser().absolute() if dest else Path.home()/'.l1-cleanup'/'quarantine'","        if not re.fullmatch(r'[a-f0-9]{32}',plan.get('plan_id','')): raise ValueError('INVALID_PLAN_ID')\n        q=Path(dest).expanduser().absolute() if dest else Path.home()/'.l1-cleanup'/'quarantine'")
+          a=one(a,"            if a.is_symlink(): raise ValueError('QUARANTINE_SYMLINK_BLOCKED')","            if a.exists() and _linklike(a.lstat()) or a.is_symlink(): raise ValueError('QUARANTINE_SYMLINK_BLOCKED')")
+          a=one(a,"        base=root_path(root,'skills' if mode=='skills' else '.opencode')\n        if mode=='skills' and base.parent.name.lower()!='.claude': raise ValueError('INVALID_SKILLS_PARENT')","        base=_skill_root_path(root) if mode=='skills' else root_path(root,'.opencode')")
+          a=one(a,"            root_path(root,'skills' if root.name.lower()=='skills' else '.opencode')","            if root.name.lower()=='.opencode': root_path(root,'.opencode')\n            else: _skill_root_path(root)")
+          # New roots are still read-only until active-file guard is proven and explicitly connected.
+          # Old legacy artifact engine remains available. Do not expand automatic/scheduled deletion.
+          a=one(a,"        # Full read-only re-evaluation of every candidate eligibility; do not allow","        if roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude':\n            raise ValueError('NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')\n        # Full read-only re-evaluation of every candidate eligibility; do not allow")
+          p.write_text(a,encoding='utf-8')
+          # Additional OpenCode retention enforcement at execute boundary, including forged cutoff.
+          p=root/'scripts'/'opencode_db_event_prune.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"if type(days) is not int or not 1 <= days <= 3650:","if type(days) is not int or not 14 <= days <= 3650:")
+          a=one(a,"        p = dbm.resolve_db_path(spec.get('database'))","        created=spec.get('created_at_epoch_ms'); cutoff=spec.get('cutoff_ms')\n        if type(created) is not int or type(cutoff) is not int or created>int(time.time()*1000) or cutoff>created-days*DAY_MS or cutoff>int(time.time()*1000)-days*DAY_MS:\n            return dict(out,reason='INVALID_PLAN_CUTOFF')\n        p = dbm.resolve_db_path(spec.get('database'))")
+          a=one(a,"    max_t = con.execute('SELECT MAX(time_updated) FROM session').fetchone()[0]","    if con.execute(\"SELECT 1 FROM session WHERE typeof(time_updated) != 'integer' OR time_updated < 946684800000 OR time_updated > 4102444800000 LIMIT 1\").fetchone():\n        raise ValueError('UNSUPPORTED_SESSION_TIME')\n    max_t = con.execute('SELECT MAX(time_updated) FROM session').fetchone()[0]")
+          a=one(a,"        result['database'] = str(p)","        if _fixed_cutoff_ms is not None and (type(_fixed_cutoff_ms) is not int or _fixed_cutoff_ms>int(time.time()*1000)-idle_days*DAY_MS):\n            return dict(result,reason='INVALID_FIXED_CUTOFF')\n        result['database'] = str(p)")
+          p.write_text(a,encoding='utf-8')
+          # Tests: candidate protection and new root read-only gate; old engine approval/restore unchanged.
+          (root/'tests'/'test_v0138_review_boundaries.py').write_text('''import json, os, time, tempfile
+          from pathlib import Path
+          import unittest
+          import skill_artifact_cleanup as sa
+          import environment_audit as ea
+          
+          class ReviewBoundaryTests(unittest.TestCase):
+              def setUp(self):
+                  self.t=tempfile.TemporaryDirectory()
+                  self.addCleanup(self.t.cleanup)
+                  self.home=Path(self.t.name)
+                  self.root=self.home/'l1sw-private-skills'
+                  self.tmp=self.root/'sample'/'tmp'
+                  self.tmp.mkdir(parents=True)
+                  (self.tmp.parent/'SKILL.md').write_text('name: sample')
+                  self.old=self.tmp/'old.tmp'
+                  self.old.write_text('temp')
+                  old=time.time()-45*86400
+                  os.utime(self.old,(old,old))
+                  self.keep=self.tmp/'notes.md'
+                  self.keep.write_text('protected')
+              def test_known_root_inventory_and_guard(self):
+                  plan=sa.inventory(skills_root=self.root)
+                  self.assertEqual([x['rel'] for x in plan['candidates']],['sample/tmp/old.tmp'])
+                  fp=sa.report(plan,self.home/'reports')
+                  result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
+                  self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')
+                  self.assertTrue(self.old.exists() and self.keep.exists())
+              def test_nested_roots_deduplicated(self):
+                  report=ea.inventory([('Skills',self.root),('Skills',self.tmp)])
+                  self.assertEqual(sum(x['logical_bytes'] for x in report['roots']),sum(p.stat().st_size for p in self.root.rglob('*') if p.is_file()))
+              def test_no_escape_or_link_count(self):
+                  outside=self.home/'outside.tmp'
+                  outside.write_text('x'*12345)
+                  try: (self.tmp/'escape.tmp').symlink_to(outside)
+                  except (OSError,NotImplementedError): self.skipTest('symlink unavailable')
+                  result=ea.inspect_root('Skills',self.root)
+                  self.assertFalse(any('escape.tmp' in x['path'] for x in result['findings']))
+                  self.assertLess(result['logical_bytes'],12345)
+              def test_forged_path_not_accepted(self):
+                  legacy=self.home/'.claude'/'skills'
+                  legacy.parent.mkdir()
+                  self.root.rename(legacy)
+                  plan=sa.inventory(skills_root=legacy)
+                  plan['candidates'][0]['path']=str(self.home/'forged.tmp')
+                  p=sa.report(plan,self.home/'report')
+                  self.assertEqual(sa.quarantine(p,confirm=sa.CONFIRM,dest=self.home/'q')['reason'],'STALE_OR_FORGED_PLAN')
+          ''',encoding='utf-8')
           # Do not label this as stable: remaining M1-M5 requirements and host gates are open.
           (root/'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md').write_text(
               'r0002 partial integration; 14-day DB event policy and interactive audit candidate. '
@@ -146,5 +272,8 @@ jobs:
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/l1_cleanup.py
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/opencode_db_event_prune.py
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/environment_audit.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/skill_artifact_cleanup.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_v0138_review_boundaries.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
             ${{ runner.temp }}/cleanup-v0138/*tests.txt
           retention-days: 7
