@@ -333,6 +333,43 @@ jobs:
           python scripts/l1_cleanup.py audit --mode fast --root "$HOME/l1sw-private-skills/sample" --output-dir "$work/cli-explicit" > "$work/cli-explicit.txt"
           test ! -f "$work/cli-explicit/environment_audit.json"
           echo 'MANUAL_CLI_ROUTING_AND_READ_ONLY=PASS'
+      - name: Reconcile retention documentation and installer safety
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
+          def replace_once(s,a,b):
+              assert s.count(a)==1,a
+              return s.replace(a,b,1)
+          p=root/'SKILL.md'
+          s=p.read_text(encoding='utf-8')
+          assert s.count('--idle-days 7')==2
+          s=s.replace('--idle-days 7','--idle-days 14')
+          s=replace_once(s,'최근 7일 이내 변경 세션','최근 14일 이내 변경 세션')
+          s=replace_once(s,'7일 대상이 거의 없으면 **임의 삭제 금지**; --idle-days 1','7일 대상이 거의 없으면 **임의 삭제 금지**; --idle-days 1') if False else s
+          old='7일 대상이 거의 없으면 **임의 삭제 금지**; '
+          assert s.count(old)==1
+          start=s.index(old); end=s.index('필요시 OpenCode',start)
+          s=s[:start]+'14일 기준의 대상이 거의 없어도 **임의 삭제 금지**. 14일 미만 보존 정책은 지원하지 않는다. '+s[end:]
+          s=replace_once(s,'Version: 0.13.7 (per-skill/OpenCode artifact audit + opt-in quarantine; all v0.13.5 behaviors retained)','Version: 0.13.8-development (not for installation; prior production version 0.13.7)')
+          p.write_text(s,encoding='utf-8')
+          p=root/'install.sh'
+          s=p.read_text(encoding='utf-8')
+          line='CANON="$HOME/l1sw-private-skills/l1-cleanup"'
+          s=replace_once(s,line,'if [ "$(tr -d "\\r\\n " < "$PKG_DIR/VERSION")" != "0.13.8" ]; then echo "INSTALL_BLOCKED: unapproved package version" >&2; exit 4; fi\n'+line)
+          s=replace_once(s,'0.13.5|0.13.6) ;;','0.13.5|0.13.6|0.13.7|0.13.8) ;;')
+          p.write_text(s,encoding='utf-8')
+          p=root/'install.ps1'
+          s=p.read_text(encoding='utf-8')
+          line="$Canon = Join-Path $HOME 'l1sw-private-skills\\l1-cleanup'"
+          s=replace_once(s,line,"if ((Get-Content -LiteralPath (Join-Path $PkgDir 'VERSION') -Raw).Trim() -ne '0.13.8') { throw 'INSTALL_BLOCKED: unapproved package version' }\n"+line)
+          s=replace_once(s,"'0.13.5','0.13.6'","'0.13.5','0.13.6','0.13.7','0.13.8'")
+          p.write_text(s,encoding='utf-8')
+          print('RETENTION_DOC_AND_INSTALLER_GUARD=PASS')
+          PY
       - name: Build non-installable development ZIP after tests
         shell: bash
         run: |
@@ -400,3 +437,31 @@ jobs:
             ${{ runner.temp }}/cleanup-v0138/*tests.txt
             ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
           retention-days: 7
+  windows-package-test:
+    needs: integration
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: l1-cleanup-v0138-development-not-for-deployment
+          path: evidence
+      - name: Verify exact development ZIP and run Windows regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Get-ChildItem -Path evidence -Recurse -Filter l1-cleanup_v0_13_8_1212_development.zip
+          if (@($zip).Count -ne 1) { throw 'ZIP_MISSING_OR_AMBIGUOUS' }
+          python -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; z.extractall('verified-package')" $zip.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP_CHECK_FAILED' }
+          $root = Join-Path (Get-Location) 'verified-package\l1-cleanup_v0_13_8_development'
+          $env:PYTHONPATH = Join-Path $root 'scripts'
+          python -m pip install --disable-pip-version-check -q pytest
+          if ($LASTEXITCODE -ne 0) { throw 'PYTEST_INSTALL_FAILED' }
+          python -m compileall -q (Join-Path $root 'scripts')
+          if ($LASTEXITCODE -ne 0) { throw 'COMPILE_FAILED' }
+          Push-Location $root
+          try {
+            python -m pytest -q tests
+            if ($LASTEXITCODE -ne 0) { throw 'WINDOWS_REGRESSION_FAILED' }
+          } finally { Pop-Location }
