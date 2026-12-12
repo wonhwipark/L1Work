@@ -302,6 +302,74 @@ jobs:
               'No production installation or deletion. No stable release.\n')
           print('PATCH_APPLIED=PARTIAL_DEVELOPMENT')
           PY
+      - name: Correct Windows filesystem identity and platform-specific regression fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
+          def one(s,a,b):
+              assert s.count(a)==1,a
+              return s.replace(a,b,1)
+          # Windows DirEntry.stat does not provide reliable dev/inode/nlink.
+          # Obtain no-follow metadata using os.lstat on Windows, retaining Linux behavior.
+          for name in ('environment_audit.py','folder_diagnostic.py','ide_cleanup.py','l1_cleanup.py','skill_artifact_cleanup.py'):
+              p=root/'scripts'/name
+              s=p.read_text(encoding='utf-8')
+              s,n=re.subn(r'\b(e|entry)\.stat\(follow_symlinks=False\)',lambda m:"(os.lstat("+m[1]+".path) if os.name == 'nt' else "+m[0]+")",s)
+              assert n>0,name
+              p.write_text(s,encoding='utf-8')
+              print('WINDOWS_LSTAT',name,n)
+          p=root/'scripts'/'l1_cleanup.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,'                    if st.st_dev!=dev or _mounted(p,mounts): return False,"nested mount or foreign filesystem",None\n                    if stat.S_ISLNK(st.st_mode) or _is_reparse(st): return False,"nested symlink/junction",None','                    if stat.S_ISLNK(st.st_mode) or _is_reparse(st): return False,"nested symlink/junction",None\n                    if st.st_dev!=dev or _mounted(p,mounts): return False,"nested mount or foreign filesystem",None')
+          p.write_text(s,encoding='utf-8')
+          # No test is dropped. Correct Windows-invalid filename, HOME handling,
+          # fixture-only SQLite handle lifetimes, and birthtime simulation.
+          p=root/'tests'/'test_environment_audit_v0138.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,"self.put('tmp/<x>.tmp')","self.put('tmp/&x.tmp')")
+          s=one(s,"self.assertIn('&lt;x&gt;',s);self.assertNotIn('<x>',s)","self.assertIn('&amp;x.tmp',s);self.assertNotIn('/&x.tmp',s)")
+          p.write_text(s,encoding='utf-8')
+          for name in ('test_ide_cleanup_v0132.py','test_roo_task_audit_v0133.py'):
+              p=root/'tests'/name
+              s=p.read_text(encoding='utf-8')
+              s=s.replace("monkeypatch.setenv('HOME',str(h))","monkeypatch.setenv('USERPROFILE' if os.name=='nt' else 'HOME',str(h))")
+              if name=='test_roo_task_audit_v0133.py':
+                  s=one(s,'            self.st_ctime=ctime','            self.st_ctime=ctime\n            self.st_birthtime=ctime')
+                  s=s.replace('.read_text()',".read_text(encoding='utf-8')")
+              p.write_text(s,encoding='utf-8')
+          for name in ('test_opencode_db_events_v0135.py','test_opencode_db_v0134.py'):
+              p=root/'tests'/name
+              s=p.read_text(encoding='utf-8')
+              s=one(s,'import sqlite3','import sqlite3\nfrom contextlib import closing')
+              s,n=re.subn(r'with sqlite3\.connect\(([^()\n]*)\) as (\w+):',lambda m:'with closing(sqlite3.connect('+m[1]+')) as '+m[2]+', '+m[2]+':',s)
+              assert n>=3,name
+              p.write_text(s,encoding='utf-8')
+          p=root/'tests'/'test_safety.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,"    v=home/'.cache'/'JetBrains'/'CLion2026.2'/'cache'","    if m.IS_WINDOWS:\n        monkeypatch.setenv('LOCALAPPDATA',str(home/'AppData'/'Local'))\n        v=home/'AppData'/'Local'/'JetBrains'/'CLion2026.2'/'cache'\n    else:\n        v=home/'.cache'/'JetBrains'/'CLion2026.2'/'cache'")
+          p.write_text(s,encoding='utf-8')
+          # dbstat is optional in SQLite builds. Keep PARTIAL for missing dbstat;
+          # never infer missing core page/freelist metadata or allow timed-out scans.
+          p=root/'scripts'/'opencode_db_maintenance.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,"'diagnostic_complete': True}","'diagnostic_complete': True, 'core_metadata_verified': False, 'dbstat_state':'NOT_RUN'}")
+          s=one(s,"            try:\n                rows = _run_bounded(con, 'SELECT name, SUM(pgsize) FROM dbstat","            res['core_metadata_verified'] = bool(page_size > 0 and pages > 0 and 0 <= freelist <= pages)\n            try:\n                rows = _run_bounded(con, 'SELECT name, SUM(pgsize) FROM dbstat")
+          s=one(s,"                res['table_size_source'] = 'dbstat (includes index names; approximate physical pages)'","                res['table_size_source'] = 'dbstat (includes index names; approximate physical pages)'\n                res['dbstat_state']='PASS'")
+          s=one(s,"                res['warnings'].append('DBSTAT_UNAVAILABLE_OR_TIMED_OUT: ' + str(e)[:120])","                res['dbstat_state']='UNSUPPORTED' if ('no such table: dbstat' in str(e).lower() or 'no such module: dbstat' in str(e).lower()) else 'FAILED'\n                res['warnings'].append('DBSTAT_UNAVAILABLE_OR_TIMED_OUT: ' + str(e)[:120])")
+          s=one(s,"def compact(db_path=None,","def _core_vacuum_diagnostic_ok(data):\n    return data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('core_metadata_verified') is True and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested'))\n\n\ndef compact(db_path=None,")
+          s=one(s,"        if before['status'] != 'PASS': return dict(result, reason='DB_INSPECTION_FAILED')","        if not _core_vacuum_diagnostic_ok(before): return dict(result, reason='DB_INSPECTION_FAILED')\n        result['diagnostic_status']=before['status']; result['dbstat_state']=before.get('dbstat_state')")
+          s=one(s,"        result['status'] = 'PASS' if final['status']=='PASS' else 'VERIFY_FAILED'","        result['status'] = 'PASS' if _core_vacuum_diagnostic_ok(final) else 'VERIFY_FAILED'\n        result['final_diagnostic_status']=final['status']")
+          p.write_text(s,encoding='utf-8')
+          p=root/'tests'/'test_opencode_db_v0134.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,"        self.assertEqual(got['status'], 'PASS')","        with closing(sqlite3.connect(self.db)) as db:\n            try:\n                db.execute('SELECT name FROM dbstat LIMIT 1').fetchone()\n                dbstat_available=True\n            except sqlite3.OperationalError as exc:\n                self.assertIn('dbstat',str(exc)); dbstat_available=False\n        self.assertEqual(got['status'], 'PASS' if dbstat_available else 'PARTIAL')\n        self.assertTrue(got['core_metadata_verified'])\n        self.assertEqual(got['dbstat_state'],'PASS' if dbstat_available else 'UNSUPPORTED')")
+          p.write_text(s,encoding='utf-8')
+          print('WINDOWS_PORTABILITY_PATCH_APPLIED')
+          PY
       - name: Run development tests
         shell: bash
         run: |
@@ -349,7 +417,6 @@ jobs:
           assert s.count('--idle-days 7')==2
           s=s.replace('--idle-days 7','--idle-days 14')
           s=replace_once(s,'최근 7일 이내 변경 세션','최근 14일 이내 변경 세션')
-          s=replace_once(s,'7일 대상이 거의 없으면 **임의 삭제 금지**; --idle-days 1','7일 대상이 거의 없으면 **임의 삭제 금지**; --idle-days 1') if False else s
           old='7일 대상이 거의 없으면 **임의 삭제 금지**; '
           assert s.count(old)==1
           start=s.index(old); end=s.index('필요시 OpenCode',start)
@@ -436,6 +503,7 @@ jobs:
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
             ${{ runner.temp }}/cleanup-v0138/*tests.txt
             ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
+            ${{ runner.temp }}/cleanup-v0138/source.zip
           retention-days: 7
   windows-package-test:
     needs: integration
@@ -450,6 +518,17 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $env:PYTHONUTF8 = '1'
+          $base = Get-ChildItem -Path evidence -Recurse -Filter source.zip
+          if (@($base).Count -ne 1) { throw 'BASELINE_ZIP_MISSING' }
+          python -c "import hashlib,zipfile,sys; p=sys.argv[1]; assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2'; z=zipfile.ZipFile(p); assert z.testzip() is None; z.extractall('baseline-package')" $base.FullName
+          if ($LASTEXITCODE -ne 0) { throw 'BASELINE_INTEGRITY_FAILED' }
+          python -m pip install --disable-pip-version-check -q pytest
+          if ($LASTEXITCODE -ne 0) { throw 'PYTEST_INSTALL_FAILED' }
+          $baseline = Join-Path (Get-Location) 'baseline-package\l1-cleanup_v0_13_7'
+          $env:PYTHONPATH = Join-Path $baseline 'scripts'
+          Push-Location $baseline
+          try { python -m pytest -q tests; Write-Host "WINDOWS_BASELINE_EXIT=$LASTEXITCODE" } finally { Pop-Location }
           $zip = Get-ChildItem -Path evidence -Recurse -Filter l1-cleanup_v0_13_8_1212_development.zip
           if (@($zip).Count -ne 1) { throw 'ZIP_MISSING_OR_AMBIGUOUS' }
           python -c "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; z.extractall('verified-package')" $zip.FullName
