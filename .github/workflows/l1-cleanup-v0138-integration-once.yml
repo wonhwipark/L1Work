@@ -310,6 +310,29 @@ jobs:
           python -m compileall -q scripts
           PYTHONPATH="$PWD/scripts" python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
           PYTHONPATH="$PWD/scripts" python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
+      - name: Exercise actual manual CLI with isolated synthetic home
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/cleanup-v0138"
+          export HOME="$work/synthetic-home"
+          export XDG_CONFIG_HOME="$HOME/.config"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          export XDG_CACHE_HOME="$HOME/.cache"
+          export XDG_STATE_HOME="$HOME/.local/state"
+          mkdir -p "$HOME/l1sw-private-skills/sample/tmp" "$HOME/.config/Code/Cache" "$HOME/.opencode/logs"
+          printf 'name: sample\n' > "$HOME/l1sw-private-skills/sample/SKILL.md"
+          printf 'temporary\n' > "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
+          touch -d '45 days ago' "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
+          cd "$work/base/l1-cleanup_v0_13_7"
+          python scripts/l1_cleanup.py audit --mode fast --output-dir "$work/cli-audit" > "$work/cli-audit.txt"
+          test -f "$work/cli-audit/environment_audit.json"
+          test -f "$work/cli-audit/opencode_db_event_plan.json"
+          grep -q environment_audit.html "$work/cli-audit/cleanup_report.html"
+          test -f "$HOME/l1sw-private-skills/sample/tmp/old.tmp"
+          python scripts/l1_cleanup.py audit --mode fast --root "$HOME/l1sw-private-skills/sample" --output-dir "$work/cli-explicit" > "$work/cli-explicit.txt"
+          test ! -f "$work/cli-explicit/environment_audit.json"
+          echo 'MANUAL_CLI_ROUTING_AND_READ_ONLY=PASS'
       - name: Build non-installable development ZIP after tests
         shell: bash
         run: |
@@ -325,23 +348,7 @@ jobs:
           (root/'VERSION').write_text('0.13.8-development\n')
           skill=root/'SKILL.md'
           txt=skill.read_text(encoding='utf-8')
-          txt=re.sub(r'(?m)^version:\s*0\.13\.7\s*
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: l1-cleanup-v0138-development-not-for-deployment
-          path: |
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/DEVELOPMENT_NOT_FOR_DEPLOYMENT.md
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/l1_cleanup.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/opencode_db_event_prune.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/environment_audit.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/skill_artifact_cleanup.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_v0138_review_boundaries.py
-            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
-            ${{ runner.temp }}/cleanup-v0138/*tests.txt
-            ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
-          retention-days: 7
-, 'version: 0.13.8-development',txt,count=1)
+          txt=re.sub(r'(?m)^version:\s*0\.13\.7\s*$', 'version: 0.13.8-development',txt,count=1)
           txt += '\n\n## v0.13.8 development-only integration\nGeneral interactive audit and policy-audit additionally produce environment_audit.html, OpenCode 14-day idle event plan and skill artifact plans. No automatic scheduled deletion change. New root execution remains blocked until activity guard verification. This archive is not approved for installation or deployment.\n'
           skill.write_text(txt,encoding='utf-8')
           manifest_file=root/'PACKAGE_MANIFEST.json'
@@ -391,4 +398,5 @@ jobs:
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_v0138_review_boundaries.py
             ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
             ${{ runner.temp }}/cleanup-v0138/*tests.txt
+            ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
           retention-days: 7
