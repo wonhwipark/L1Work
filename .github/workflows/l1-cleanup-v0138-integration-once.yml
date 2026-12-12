@@ -97,6 +97,16 @@ jobs:
               s=one(s,'not 1 <= idle_days <= 3650','not 14 <= idle_days <= 3650')
               return s
           edit('scripts/opencode_db_event_prune.py',db)
+          # Update legacy fixtures to the new minimum, while retaining every original
+          # assertion and adding negative coverage for the previously permitted interval.
+          p=root/'scripts'/'opencode_db_event_prune.py'
+          p.write_text(p.read_text().replace('INVALID_IDLE_DAYS_1_TO_3650','INVALID_IDLE_DAYS_14_TO_3650'))
+          p=root/'tests'/'test_opencode_db_events_v0135.py'
+          t=p.read_text()
+          t=one(t,'self.old = now - 12*m.DAY_MS','self.old = now - 16*m.DAY_MS')
+          t=one(t,'def make_plan(self, days=7):','def make_plan(self, days=14):')
+          t=one(t,'    def test_no_old_sessions(self):', '    def test_less_than_14_days_is_blocked(self):\n        for days in (1,7,13):\n            self.assertEqual(m.plan(self.db,idle_days=days)["status"],"BLOCKED")\n\n    def test_12_day_session_is_preserved(self):\n        with sqlite3.connect(self.db) as con:\n            con.execute("UPDATE session SET time_updated=? WHERE id=\'old\'",(int(time.time()*1000)-12*m.DAY_MS,))\n        self.assertEqual(m.plan(self.db)["status"],"NO_TARGET")\n\n    def test_no_old_sessions(self):')
+          p.write_text(t)
           def cli(s):
               s=one(s,'default=7,help="session inactivity days, minimum 1; default 7"','default=14,help="session inactivity days, minimum 14; default 14"')
               s=one(s,'    rep,out=audit_with_policy(policy)\n    print("POLICY_AUDIT: PASS")','    rep,out=audit_with_policy(policy)\n    from environment_audit import run_from_existing\n    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)\n    print("ENVIRONMENT_AUDIT:",env_report["status"])\n    print("POLICY_AUDIT:", "PARTIAL" if env_report["status"]=="PARTIAL" else "PASS")')
