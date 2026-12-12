@@ -1,0 +1,140 @@
+name: l1-cleanup v0.13.8 integration gate
+on:
+  push:
+    paths:
+      - '.github/workflows/l1-cleanup-v0138-integration-once.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: l1-cleanup-v0138-integration
+  cancel-in-progress: false
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and verify pinned original and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cleanup-v0138"
+          curl --fail --location --silent --show-error 'https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/l1-cleanup_v0_13_7_1120.zip' -o "$RUNNER_TEMP/cleanup-v0138/source.zip"
+          python - <<'PY'
+          import os, zipfile, hashlib, pathlib, json, base64, re, stat
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
+          src=work/'source.zip'
+          assert src.stat().st_size==216672
+          assert hashlib.sha256(src.read_bytes()).hexdigest()=='a1a2daf42bb079bd7531ce73376f014dff9a2b4218bbd73c99a64be50d90f2f2'
+          def extract(z,dst):
+              assert z.testzip() is None
+              seen=set()
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename and ':' not in i.filename
+                  assert not stat.S_ISLNK(i.external_attr>>16)
+                  assert i.filename not in seen
+                  seen.add(i.filename)
+              z.extractall(dst)
+          with zipfile.ZipFile(src) as z: extract(z,work/'base')
+          root=work/'base'/'l1-cleanup_v0_13_7'
+          manifest=json.loads((root/'PACKAGE_MANIFEST.json').read_text())
+          for row in manifest['files']:
+              p=root/row['path']
+              assert p.stat().st_size==row['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256'],row['path']
+          for line in (root/'PACKAGE_CONTENTS.sha256').read_text().splitlines():
+              h,p=line.split('  ',1)
+              assert hashlib.sha256((root/p).read_bytes()).hexdigest()==h,p
+          handoff=Path('handoffs/L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md').read_text()
+          candidate=base64.b64decode(''.join(re.search(r'```base64\s+([\s\S]+?)```',handoff).group(1).split()),validate=True)
+          assert len(candidate)==5561 and hashlib.sha256(candidate).hexdigest()=='dd3cdbfd41981a5e4958b10f3668189bd838f64dbf79b291e7539473464027a8'
+          import io
+          with zipfile.ZipFile(io.BytesIO(candidate)) as z:
+              assert set(z.namelist())=={'environment_audit.py','test_environment_audit.py'}
+              extract(z,work/'candidate')
+          print('SOURCE_AND_CANDIDATE_INTEGRITY=PASS')
+          PY
+      - name: Baseline regression and source map
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cleanup-v0138/base/l1-cleanup_v0_13_7"
+          python -m pip install --disable-pip-version-check -q pytest
+          python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/baseline-tests.txt"
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          for f in ['scripts/l1_cleanup.py','scripts/ide_cleanup.py','scripts/skill_artifact_cleanup.py','scripts/opencode_db_event_prune.py']:
+              t=ast.parse(Path(f).read_text())
+              print(f,[(n.name,n.lineno) for n in t.body if isinstance(n,ast.FunctionDef) and any(x in n.name for x in ['audit','registered','inventory','plan','execute','quarantine','purge','discover'])])
+          PY
+      - name: Integrate 14 day policy and interactive audit candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, shutil, re
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
+          root=work/'base'/'l1-cleanup_v0_13_7'
+          def edit(path,fn):
+              p=root/path
+              s=p.read_text(encoding='utf-8')
+              new=fn(s)
+              assert new!=s,path
+              p.write_text(new,encoding='utf-8')
+          def one(s,old,new):
+              assert s.count(old)==1,old
+              return s.replace(old,new,1)
+          # Keep the original event transaction/backup protections. Enforce at the plan boundary,
+          # including execution re-planning, so a legacy 7-day plan cannot be executed.
+          def db(s):
+              s=one(s,'idle_days=7, timeout=120, _fixed_cutoff_ms=None','idle_days=14, timeout=120, _fixed_cutoff_ms=None')
+              s=one(s,'not 1 <= idle_days <= 3650','not 14 <= idle_days <= 3650')
+              return s
+          edit('scripts/opencode_db_event_prune.py',db)
+          def cli(s):
+              s=one(s,'default=7,help="session inactivity days, minimum 1; default 7"','default=14,help="session inactivity days, minimum 14; default 14"')
+              s=one(s,'    rep,out=audit_with_policy(policy)\n    print("POLICY_AUDIT: PASS")','    rep,out=audit_with_policy(policy)\n    from environment_audit import run_from_existing\n    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)\n    print("ENVIRONMENT_AUDIT:",env_report["status"])\n    print("POLICY_AUDIT:", "PARTIAL" if env_report["status"]=="PARTIAL" else "PASS")')
+              s=one(s,'        rep=write_reports(rows,out,args.mode,selected,decision,time.time()-start)\n        print(f"OS:', '        rep=write_reports(rows,out,args.mode,selected,decision,time.time()-start)\n        if not args.root and not args.log_root:\n            from environment_audit import run_from_existing\n            env_report=run_from_existing(sys.modules[__name__],out)\n            print("ENVIRONMENT_AUDIT:",env_report["status"],out/"environment_audit.html")\n        print(f"OS:')
+              return s
+          edit('scripts/l1_cleanup.py',cli)
+          shutil.copyfile(work/'candidate'/'environment_audit.py',root/'scripts'/'environment_audit.py')
+          shutil.copyfile(work/'candidate'/'test_environment_audit.py',root/'tests'/'test_environment_audit_v0138.py')
+          # Candidate inventory remains read-only. Route DB through original planner with 14-day cutoff.
+          p=root/'scripts'/'environment_audit.py'
+          s=p.read_text()
+          s=one(s,"    call('opencode_db',db)","    call('opencode_db',db)\n    def db_plan():\n        import opencode_db_event_prune as ev\n        return ev.plan(None,idle_days=14)\n    call('opencode_db_plan',db_plan)")
+          p.write_text(s)
+          # Do not label this as stable: remaining M1-M5 requirements and host gates are open.
+          (root/'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md').write_text(
+              'r0002 partial integration; 14-day DB event policy and interactive audit candidate. '
+              'Remaining gates: full provider deduplication, safe inventory-to-plan conversion, '
+              'physical free-byte measurement, OS boundary/TOCTOU verification and actual host trials. '
+              'No production installation or deletion. No stable release.\n')
+          print('PATCH_APPLIED=PARTIAL_DEVELOPMENT')
+          PY
+      - name: Run development tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cleanup-v0138/base/l1-cleanup_v0_13_7"
+          python -m compileall -q scripts
+          python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
+          python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
+      - name: Preserve isolated development evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l1-cleanup-v0138-development-not-for-deployment
+          path: |
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/DEVELOPMENT_NOT_FOR_DEPLOYMENT.md
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/l1_cleanup.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/opencode_db_event_prune.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/environment_audit.py
+            ${{ runner.temp }}/cleanup-v0138/*tests.txt
+          retention-days: 7
