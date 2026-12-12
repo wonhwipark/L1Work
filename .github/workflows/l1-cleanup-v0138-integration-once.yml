@@ -246,6 +246,54 @@ jobs:
                   p=sa.report(plan,self.home/'report')
                   self.assertEqual(sa.quarantine(p,confirm=sa.CONFIRM,dest=self.home/'q')['reason'],'STALE_OR_FORGED_PLAN')
           ''',encoding='utf-8')
+          # Persist existing DB and artifact plans as separate private, explicit-approval inputs.
+          p=root/'scripts'/'environment_audit.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"    def db_plan():\n        import opencode_db_event_prune as ev\n        return ev.plan(None,idle_days=14)","    def db_plan():\n        import opencode_db_event_prune as ev\n        import opencode_db_maintenance as dbm\n        plan=ev.plan(None,idle_days=14)\n        dbm._private_write(out/'opencode_db_event_plan.json',plan,json_data=True)\n        dbm._private_write(out/'opencode_db_event_plan.html',ev.plan_html(plan))\n        return {k:plan.get(k) for k in ('status','reason','idle_days','target_sessions','target_rows','estimated_payload_bytes','estimated_min_free_with_same_volume_backup_bytes','estimated_min_free_with_external_backup_bytes','replay_loss')} | {'plan_file':'opencode_db_event_plan.json'}")
+          a=one(a,"        sr=Path.home()/'.claude/skills'; oc=Path.home()/'.opencode'\n        if not sr.exists() and not oc.exists():return {'status':'NOT_FOUND'}\n        plan=sa.inventory(skills_root=sr if sr.exists() else None,opencode_root=oc if oc.exists() else None)\n        sa.report(plan,out/'legacy_skill_artifacts')\n        return {'status':'PLAN_CREATED','candidate_count':len(plan.get('candidates',[])), 'potential_bytes':plan.get('potential_bytes')}","        oc=Path.home()/'.opencode'\n        paths=[]; seen=set()\n        for cat,sr in roots_for(Path.home(),os.environ,os.name=='nt')+registered:\n            if cat!='Skills' or not sr.is_dir(): continue\n            try: sr=sa._skill_root_path(sr)\n            except (OSError,ValueError): continue\n            key=os.path.normcase(str(sr))\n            if key not in seen: paths.append((sr,None));seen.add(key)\n        if oc.is_dir(): paths.append((None,oc))\n        if not paths:return {'status':'NOT_FOUND'}\n        plans=[]\n        for sr,ocroot in paths:\n            plan=sa.inventory(skills_root=sr,opencode_root=ocroot)\n            fn=sa.report(plan,out/'legacy_skill_artifacts')\n            plans.append({'plan_file':str(fn.relative_to(out)),'candidate_count':len(plan['candidates']),'potential_bytes':plan['potential_bytes'],'execution_status':'EXISTING_APPROVAL_REQUIRED' if sr is None or sr.parent.name.lower()=='.claude' else 'BLOCKED_NEW_ROOT_ACTIVITY_GATE'})\n        return {'status':'PLAN_CREATED','plans':plans}")
+          # Add visible version/cache hints only; never infer safe deletion from version names.
+          a=one(a,"                        continue\n                    if not stat.S_ISREG(st.st_mode):",'''                        if category=='VS Code' and not protected and len(parts)>1 and parts[-2] in {'bin','servers','extensions'}:
+                                      result['findings'].append({'path':str(p),'kind':'installed_version_hint','classification':'REVIEW_REQUIRED','bytes':None,'reason':'verify active version, compatibility and rollback before any cleanup'})
+                                  continue
+                              if not stat.S_ISREG(st.st_mode):''')
+          a=one(a,"                    elif category=='VS Code' and ('extensions' in parts or 'bin' in parts or 'servers' in parts):","                    elif category=='VS Code' and known_cache:\n                        result['review_bytes']+=st.st_size\n                        result['findings'].append({'path':str(p),'kind':'ide_cache_hint','classification':'REVIEW_REQUIRED','bytes':st.st_size,'reason':'verify IDE activity and existing approved cache policy'})\n                    elif category=='VS Code' and ('extensions' in parts or 'bin' in parts or 'servers' in parts):")
+          p.write_text(a,encoding='utf-8')
+          # Add report links to existing manual audit page, while leaving scheduled-clean unchanged.
+          p=root/'scripts'/'l1_cleanup.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)","    env_report=run_from_existing(sys.modules[__name__],out,policy=policy)\n    _link_environment_report(out)")
+          a=one(a,"            env_report=run_from_existing(sys.modules[__name__],out)","            env_report=run_from_existing(sys.modules[__name__],out)\n            _link_environment_report(out)")
+          a=one(a,"def policy_audit(args):",'''def _link_environment_report(out):
+              page=Path(out)/'cleanup_report.html'
+              if not page.is_file(): return
+              s=page.read_text(encoding='utf-8')
+              link='<p><a href="environment_audit.html">OpenCode / VS Code / Skills 환경 통합 감사</a></p>'
+              if '</body>' in s: s=s.replace('</body>',link+'</body>',1)
+              else: s+=link
+              page.write_text(s,encoding='utf-8')
+          
+          
+          def policy_audit(args):''')
+          p.write_text(a,encoding='utf-8')
+          # Add volume observation to the existing successful DB and artifact paths. Do not attribute
+          # all volume changes to cleanup; actual contribution is UNKNOWN on uncontrolled volumes.
+          p=root/'scripts'/'opencode_db_event_prune.py'
+          a=p.read_text(encoding='utf-8')
+          if 'import shutil' not in a and 'import os, shutil' not in a:
+              a='import shutil\n'+a if not a.startswith('#!') and 'from __future__' not in a else a
+          if 'import shutil' not in a:
+              a=a.replace('import os\n','import os\nimport shutil\n',1)
+          # shutil is imported in the original module or inserted above; use a local helper to avoid import assumptions.
+          a=one(a,"        out['approved'] = True\n        out['before_bytes']","        out['approved'] = True\n        import shutil as _volume_shutil\n        try: free_before=_volume_shutil.disk_usage(p.parent).free\n        except OSError: free_before=None\n        out['before_bytes']")
+          a=one(a,"        out['status'] = 'PASS'\n        out['replay_history_preserved'] = False","        try: free_after=_volume_shutil.disk_usage(p.parent).free\n        except OSError: free_after=None\n        out['EST_RECLAIM']=spec.get('estimated_payload_bytes')\n        out['QUARANTINED_BYTES']=0\n        out['MEASURED_FREED']='UNKNOWN'\n        out['observed_volume_free_before']=free_before\n        out['observed_volume_free_after']=free_after\n        out['observed_volume_free_delta']=None if free_before is None or free_after is None else free_after-free_before\n        out['measurement_scope']='after backup; concurrent filesystem changes not isolated'\n        out['status'] = 'PASS'\n        out['replay_history_preserved'] = False")
+          p.write_text(a,encoding='utf-8')
+          p=root/'scripts'/'skill_artifact_cleanup.py'
+          a=p.read_text(encoding='utf-8')
+          a=one(a,"        batch.mkdir(mode=0o700)\n        rec=","        try: free_before=shutil.disk_usage(q).free\n        except OSError: free_before=None\n        batch.mkdir(mode=0o700)\n        rec=")
+          a=one(a,"        return {'status':'COMPLETED','moved':len(rec['rows']),'bytes':sum(x['size'] for x in rec['rows']),'manifest':str(man)}","        try: free_after=shutil.disk_usage(q).free\n        except OSError: free_after=None\n        return {'status':'COMPLETED','moved':len(rec['rows']),'bytes':sum(x['size'] for x in rec['rows']),'manifest':str(man),'EST_RECLAIM':plan.get('potential_bytes'),'QUARANTINED_BYTES':sum(x['size'] for x in rec['rows']),'MEASURED_FREED':0,'observed_volume_free_delta':None if free_before is None or free_after is None else free_after-free_before,'measurement_scope':'same-volume move; no file-content storage credited as reclaimed'}")
+          a=one(a,"        for x in rec['rows']:\n            Path(x['quarantine']).unlink(); n+=1","        try: free_before=shutil.disk_usage(m.parent).free\n        except OSError: free_before=None\n        for x in rec['rows']:\n            Path(x['quarantine']).unlink(); n+=1")
+          a=one(a,"        return {'status':'PURGED','deleted':n}","        try: free_after=shutil.disk_usage(m.parent).free\n        except OSError: free_after=None\n        return {'status':'PURGED','deleted':n,'EST_RECLAIM':sum(x['size'] for x in rec['rows']),'QUARANTINED_BYTES':0,'MEASURED_FREED':'UNKNOWN','observed_volume_free_delta':None if free_before is None or free_after is None else free_after-free_before,'measurement_scope':'purge complete; concurrent filesystem writes not isolated'}")
+          p.write_text(a,encoding='utf-8')
           # Do not label this as stable: remaining M1-M5 requirements and host gates are open.
           (root/'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md').write_text(
               'r0002 partial integration; 14-day DB event policy and interactive audit candidate. '
@@ -262,6 +310,73 @@ jobs:
           python -m compileall -q scripts
           PYTHONPATH="$PWD/scripts" python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
           PYTHONPATH="$PWD/scripts" python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
+      - name: Build non-installable development ZIP after tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, zipfile, hashlib, json, shutil, re
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'
+          root=work/'base'/'l1-cleanup_v0_13_7'
+          for p in list(root.rglob('__pycache__'))+list(root.rglob('.pytest_cache')):
+              if p.is_dir(): shutil.rmtree(p)
+          # Mark the complete archive as development, not a stable installed version.
+          (root/'VERSION').write_text('0.13.8-development\n')
+          skill=root/'SKILL.md'
+          txt=skill.read_text(encoding='utf-8')
+          txt=re.sub(r'(?m)^version:\s*0\.13\.7\s*
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l1-cleanup-v0138-development-not-for-deployment
+          path: |
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/DEVELOPMENT_NOT_FOR_DEPLOYMENT.md
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/l1_cleanup.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/opencode_db_event_prune.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/environment_audit.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/scripts/skill_artifact_cleanup.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_v0138_review_boundaries.py
+            ${{ runner.temp }}/cleanup-v0138/base/l1-cleanup_v0_13_7/tests/test_opencode_db_events_v0135.py
+            ${{ runner.temp }}/cleanup-v0138/*tests.txt
+            ${{ runner.temp }}/cleanup-v0138/l1-cleanup_v0_13_8_1212_development.zip
+          retention-days: 7
+, 'version: 0.13.8-development',txt,count=1)
+          txt += '\n\n## v0.13.8 development-only integration\nGeneral interactive audit and policy-audit additionally produce environment_audit.html, OpenCode 14-day idle event plan and skill artifact plans. No automatic scheduled deletion change. New root execution remains blocked until activity guard verification. This archive is not approved for installation or deployment.\n'
+          skill.write_text(txt,encoding='utf-8')
+          manifest_file=root/'PACKAGE_MANIFEST.json'
+          manifest=json.loads(manifest_file.read_text())
+          manifest['version']='0.13.8-development'
+          manifest['deployment_status']='DEVELOPMENT_NOT_FOR_DEPLOYMENT'
+          old_rows={x['path']:x for x in manifest['files']}
+          rows=[]
+          for p in sorted(root.rglob('*')):
+              if not p.is_file() or p.name in ('PACKAGE_MANIFEST.json','PACKAGE_CONTENTS.sha256'): continue
+              rel=p.relative_to(root).as_posix()
+              row=dict(old_rows.get(rel,{}))
+              row.update(path=rel,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size)
+              rows.append(row)
+          manifest['files']=rows
+          manifest_file.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          sums=root/'PACKAGE_CONTENTS.sha256'
+          sums.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix()+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=sums),encoding='utf-8')
+          out=work/'l1-cleanup_v0_13_8_1212_development.zip'
+          prefix='l1-cleanup_v0_13_8_development/'
+          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,prefix+p.relative_to(root).as_posix())
+          with zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==len(set(z.namelist()))
+              m=json.loads(z.read(prefix+'PACKAGE_MANIFEST.json'))
+              for row in m['files']:
+                  b=z.read(prefix+row['path'])
+                  assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']
+              for line in z.read(prefix+'PACKAGE_CONTENTS.sha256').decode().splitlines():
+                  h,p=line.split('  ',1)
+                  assert hashlib.sha256(z.read(prefix+p)).hexdigest()==h
+          print('DEVELOPMENT_ZIP',out.name,out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
+          PY
       - name: Preserve isolated development evidence only
         if: always()
         uses: actions/upload-artifact@v4
