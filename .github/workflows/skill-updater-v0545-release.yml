@@ -1,0 +1,59 @@
+name: Publish Skill Updater v0.5.45
+on:
+  push:
+    branches: ['release/skill-updater-v0.5.45-20261212']
+    paths: ['.github/workflows/skill-updater-v0545-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: l1work-public-skill-updater-v0545
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: wonhwipark/L1Work
+      PREVIOUS_TAG: public-skills-20261212
+      RELEASE_TAG: public-skills-20261212-updater-v0.5.45
+      RELEASE_TARGET: 36fed74436fe0de693cac253e620b6038e27a473
+      ASSET: skill-updater_v0_5_45_1212.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and validate complete release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$PREVIOUS_TAG"
+          gh api "repos/$GH_REPO/releases/tags/$PREVIOUS_TAG" > previous-release.json
+          gh release download "$PREVIOUS_TAG" --dir previous
+          python3 .github/release-v0545/publish.py prepare previous ".github/release-v0545/$ASSET" previous-release.json aggregate release-notes.md
+      - name: Upload draft and validate remote assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft > existing-draft; then
+            test "$(cat existing-draft)" = true
+          else
+            gh release create "$RELEASE_TAG" --draft --target "$RELEASE_TARGET" --title "Public skills — Skill Updater v0.5.45" --notes-file release-notes.md
+          fi
+          gh release upload "$RELEASE_TAG" --clobber aggregate/*
+          gh release download "$RELEASE_TAG" --dir remote-draft
+          python3 .github/release-v0545/publish.py verify aggregate remote-draft
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$PREVIOUS_TAG"
+          gh release edit "$RELEASE_TAG" --draft=false --prerelease=false --latest
+      - name: Verify public download and latest manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="https://github.com/$GH_REPO/releases/latest/download"
+          mkdir -p public-verification
+          for name in "$ASSET" skill-index.json SHA256SUMS; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 30 "$endpoint/$name" -o "public-verification/$name"
+            cmp "aggregate/$name" "public-verification/$name"
+          done
+          echo "Public release verified: https://github.com/$GH_REPO/releases/tag/$RELEASE_TAG"
