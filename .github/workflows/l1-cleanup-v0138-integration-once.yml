@@ -124,8 +124,8 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/cleanup-v0138/base/l1-cleanup_v0_13_7"
           python -m compileall -q scripts
-          python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
-          python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
+          PYTHONPATH="$PWD/scripts" python -m pytest -q tests/test_environment_audit_v0138.py | tee "$RUNNER_TEMP/cleanup-v0138/new-tests.txt"
+          PYTHONPATH="$PWD/scripts" python -m pytest -q tests | tee "$RUNNER_TEMP/cleanup-v0138/integration-tests.txt"
       - name: Preserve isolated development evidence only
         if: always()
         uses: actions/upload-artifact@v4
