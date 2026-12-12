@@ -1,0 +1,89 @@
+name: l1-cleanup v0.13.8 draft asset delivery
+on:
+  push:
+    paths:
+      - '.github/workflows/l1-cleanup-v0138-draft-once.yml'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: l1-cleanup-v0138-draft-delivery
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: wonhwipark/L1Work
+      TAG: l1-cleanup-v0.13.8-development-20261212
+      ZIP_NAME: l1-cleanup_v0_13_8_1212_development.zip
+      PIN: 6d4ab56039ffe9fa6eb24e9cb70a4bdb2f742986
+      EXPECTED_SHA: 8bde24aa33c96067e0f3e1d8f32a85b357a3333f0fd630d9ed40ca5fbac9bc9d
+    steps:
+      - name: Verify exact successful CI run and artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/"$GH_REPO"/actions/runs/48909352510 > run.json
+          jq -e --arg pin "$PIN" '.head_sha==$pin and .status=="completed" and .conclusion=="success"' run.json
+          gh api repos/"$GH_REPO"/actions/artifacts/16588646059 > artifact.json
+          jq -e --arg pin "$PIN" '.workflow_run.id==48909352510 and .workflow_run.head_sha==$pin and .expired==false and .digest=="sha256:9d8ee4fd11b515cf445e4b8f8f1a9a1e5c00282c0b679972890cf0a30edf7a0f"' artifact.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: l1-cleanup-v0138-development-not-for-deployment
+          run-id: 48909352510
+          github-token: ${{ github.token }}
+          repository: wonhwipark/L1Work
+          path: evidence
+      - name: Verify pinned ZIP and non-installable status
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, pathlib, zipfile, hashlib, json, stat
+          p, = pathlib.Path('evidence').rglob(os.environ['ZIP_NAME'])
+          assert p.stat().st_size==230841
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==os.environ['EXPECTED_SHA']
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              names=z.namelist()
+              assert len(names)==len(set(n.casefold() for n in names))
+              for i in z.infolist():
+                  q=pathlib.PurePosixPath(i.filename)
+                  assert not q.is_absolute() and '..' not in q.parts and '\\' not in i.filename and ':' not in i.filename and not stat.S_ISLNK(i.external_attr>>16)
+              prefix='l1-cleanup_v0_13_8_development/'
+              assert z.read(prefix+'VERSION').decode().strip()=='0.13.8-development'
+              assert prefix+'DEVELOPMENT_NOT_FOR_DEPLOYMENT.md' in names
+              m=json.loads(z.read(prefix+'PACKAGE_MANIFEST.json'))
+              assert m['deployment_status']=='DEVELOPMENT_NOT_FOR_DEPLOYMENT'
+              for row in m['files']:
+                  b=z.read(prefix+row['path'])
+                  assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']
+              for line in z.read(prefix+'PACKAGE_CONTENTS.sha256').decode().splitlines():
+                  h,n=line.split('  ',1)
+                  assert hashlib.sha256(z.read(prefix+n)).hexdigest()==h
+          pathlib.Path('asset-path.txt').write_text(str(p))
+          print('PINNED_DEVELOPMENT_ZIP=PASS')
+          PY
+      - name: Attach ZIP to private draft only and verify readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset="$(cat asset-path.txt)"
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > releases.json
+          count="$(jq --arg tag "$TAG" '[.[][]|select(.tag_name==$tag)]|length' releases.json)"
+          test "$count" -le 1
+          if [ "$count" = 0 ]; then
+            gh release create "$TAG" "$asset" --draft --prerelease --target "$PIN" --title "L1 Cleanup v0.13.8 development (NOT FOR DEPLOYMENT)" --notes "Non-public draft for the requested package delivery. Installation remains blocked. Linux CI: 167 PASS. Windows CI: 164 PASS, 3 SKIP. Actual user-host validation, remaining safety and effectiveness gates, and final production release are not complete. v0.13.7 remains the stable release."
+          fi
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > after.json
+          jq -e --arg tag "$TAG" '[.[][]|select(.tag_name==$tag)]|length==1' after.json
+          jq --arg tag "$TAG" '.[][]|select(.tag_name==$tag)' after.json > draft.json
+          jq -e --arg pin "$PIN" '.draft==true and .prerelease==true and .target_commitish==$pin' draft.json
+          jq -e --arg name "$ZIP_NAME" --arg sha "sha256:$EXPECTED_SHA" '[.assets[]|select(.name==$name and .size==230841 and .digest==$sha and .state=="uploaded")]|length==1' draft.json
+          aid="$(jq -r --arg name "$ZIP_NAME" '.assets[]|select(.name==$name)|.id' draft.json)"
+          gh api "repos/$GH_REPO/releases/assets/$aid" -H 'Accept: application/octet-stream' > readback.zip
+          printf '%s  %s\n' "$EXPECTED_SHA" readback.zip | sha256sum -c -
+          jq '{id,tag_name,draft,prerelease,html_url,assets:[.assets[]|{id,name,size,digest}]}' draft.json
+          echo 'DRAFT_UPLOAD_AND_BYTES_READBACK=PASS'
