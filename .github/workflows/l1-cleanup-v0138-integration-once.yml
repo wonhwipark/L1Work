@@ -370,6 +370,121 @@ jobs:
           p.write_text(s,encoding='utf-8')
           print('WINDOWS_PORTABILITY_PATCH_APPLIED')
           PY
+      - name: Reconcile canonical aliases and guarded artifact execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,re
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'cleanup-v0138'/'base'/'l1-cleanup_v0_13_7'
+          def one(s,a,b):
+              assert s.count(a)==1,a
+              return s.replace(a,b,1)
+          p=root/'scripts'/'l1_cleanup.py'
+          s=p.read_text(encoding='utf-8')
+          s=one(s,'        if path == base or not is_under(path,base): return False\n        rel=path.relative_to(base)','        # Protection comparisons must recognize Windows short/long path aliases.\n        path=path.resolve(); base=base.resolve()\n        if path == base or not is_under(path,base): return False\n        rel=path.relative_to(base)')
+          s=one(s,'def _inspect_quarantine(qdir: Path, retention_days=14):','''def _q_existing_path(path):
+              p=Path(path).absolute()
+              if '..' in p.parts: raise ValueError('quarantine path traversal')
+              for component in (p,*p.parents):
+                  st=component.lstat()
+                  if stat.S_ISLNK(st.st_mode) or _is_reparse(st):
+                      raise ValueError('symlink/reparse quarantine ancestry')
+              return p.resolve(strict=True)
+          
+          
+          def _inspect_quarantine(qdir: Path, retention_days=14):''')
+          s=one(s,"        size=_q_physical_size(q)\n        base['size_bytes']=size","        q=_q_existing_path(q)\n        base['path']=str(q)\n        size=_q_physical_size(q)\n        base['size_bytes']=size")
+          s=one(s,"        mp=Path(raw).absolute()\n        base['manifest']=str(mp); base['run_id']=marker.get('run_id')","        mp=_q_existing_path(raw)\n        base['manifest']=str(mp); base['run_id']=marker.get('run_id')")
+          s=one(s,"        output=(canonical_root()/'output').absolute()\n        if mp.name!='quarantine_manifest.json'","        output=_q_existing_path(canonical_root()/'output')\n        if mp.name!='quarantine_manifest.json'")
+          s=one(s,"        if str(q) not in {str(Path(x).absolute()) for x in m.get('quarantine_roots',[])}:","        if q not in {_q_existing_path(x) for x in m.get('quarantine_roots',[]) if Path(x).exists()}:")
+          s=one(s,"            if str(Path(str(it.get('quarantine_root',''))).absolute())!=str(q): continue","            raw_root=Path(str(it.get('quarantine_root',''))).absolute()\n            if not raw_root.exists() or _q_existing_path(raw_root)!=q: continue")
+          s=one(s,"                if dst.parent!=q or dst.name==QUARANTINE_MARKER:","                if _q_existing_path(dst.parent)!=q or dst.name==QUARANTINE_MARKER:")
+          s=one(s,"    rows=[_inspect_quarantine(x,days) for x in _q_discovery_dirs(policy,scan_roots)]","    rows=[]; seen=set()\n    for x in _q_discovery_dirs(policy,scan_roots):\n        item=_inspect_quarantine(x,days)\n        key=os.path.normcase(item['path'])\n        if key not in seen: rows.append(item); seen.add(key)")
+          p.write_text(s,encoding='utf-8')
+          p=root/'tests'/'test_os_safety_v0123.py';s=p.read_text(encoding='utf-8')
+          s=one(s,"    original=m._filesystem_mounts\n    monkeypatch.setattr(m,'_filesystem_mounts',lambda: original() | {str(nested)})","    if m.IS_WINDOWS:\n        original_mount=os.path.ismount\n        monkeypatch.setattr(os.path,'ismount',lambda p: Path(p)==nested or original_mount(p))\n    else:\n        original=m._filesystem_mounts\n        monkeypatch.setattr(m,'_filesystem_mounts',lambda: original() | {str(nested)})")
+          p.write_text(s,encoding='utf-8')
+          p=root/'scripts'/'opencode_db_maintenance.py';s=p.read_text(encoding='utf-8')
+          s=one(s,"    return data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('core_metadata_verified') is True and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested'))","    return data.get('core_metadata_verified') is True and (data.get('status')=='PASS' or (data.get('status')=='PARTIAL' and data.get('dbstat_state')=='UNSUPPORTED' and not data.get('deep_requested')))")
+          p.write_text(s,encoding='utf-8')
+          p=root/'scripts'/'skill_artifact_cleanup.py';s=p.read_text(encoding='utf-8')
+          s=one(s,"def quarantine(plan_file, *, confirm='', dest=None):",'''def _artifact_use_state(path):
+              """Point-in-time file-use preflight; UNKNOWN is never idle.
+              Linux reuses /proc inspection. Windows checks the OS sharing contract
+              for this exact regular file. Closing the probe is not an atomic guarantee.
+              """
+              if sys.platform.startswith('linux'):
+                  try:
+                      from process_guard import inspect_process_use
+                      return inspect_process_use(path)
+                  except Exception:
+                      return 'UNKNOWN','LINUX_ACTIVITY_CHECK_FAILED'
+              if os.name != 'nt': return 'UNKNOWN','UNSUPPORTED_OS'
+              try:
+                  import ctypes
+                  from ctypes import wintypes
+                  k=ctypes.WinDLL('kernel32',use_last_error=True)
+                  open_file=k.CreateFileW
+                  open_file.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+                  open_file.restype=wintypes.HANDLE
+                  close_file=k.CloseHandle; close_file.argtypes=[wintypes.HANDLE]; close_file.restype=wintypes.BOOL
+                  h=open_file(str(path),0x80000000,0,None,3,0x00200000,None)
+                  if h in (None,ctypes.c_void_p(-1).value):
+                      err=ctypes.get_last_error()
+                      return ('ACTIVE','WINDOWS_SHARING_OR_LOCK_VIOLATION') if err in (32,33) else ('UNKNOWN','WINDOWS_EXCLUSIVE_PROBE_FAILED')
+                  if not close_file(h): return 'UNKNOWN','WINDOWS_HANDLE_CLOSE_FAILED'
+                  return 'IDLE','WINDOWS_EXCLUSIVE_FILE_PROBE'
+              except Exception:
+                  return 'UNKNOWN','WINDOWS_ACTIVITY_CHECK_FAILED'
+          
+          
+          def _new_root_activity_gate(root, source):
+              root=_validate_root(root)
+              try: root.resolve(strict=True).relative_to(Path.home().resolve(strict=True))
+              except (OSError,ValueError): raise ValueError('NEW_ROOT_OUTSIDE_CURRENT_USER_HOME')
+              _reject_symlink_ancestors(source,root)
+              st=stat_plain(source)
+              if os.name!='nt' and (os.geteuid()==0 or st.st_uid!=os.geteuid() or root.lstat().st_uid!=os.geteuid()):
+                  raise ValueError('NEW_ROOT_OWNER_OR_PRIVILEGE_UNVERIFIED')
+              state,reason=_artifact_use_state(source)
+              if state!='IDLE': raise ValueError('NEW_ROOT_ACTIVITY_'+state+':'+reason)
+          
+          
+          def quarantine(plan_file, *, confirm='', dest=None):''')
+          s=one(s,"        if roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude':\n            raise ValueError('NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')","        new_skill_root=roots.get('skills') and Path(roots['skills']).parent.name.lower()!='.claude'")
+          s=one(s,"                raise ValueError('STALE_OR_FORGED_PLAN')\n        if not re.fullmatch","                raise ValueError('STALE_OR_FORGED_PLAN')\n            if new_skill_root and x['mode']=='skills': _new_root_activity_gate(Path(roots['skills']),Path(x['path']))\n        if not re.fullmatch")
+          s=one(s,"            _reject_symlink_ancestors(source,root)\n            st=stat_plain(source)","            _reject_symlink_ancestors(source,root)\n            if new_skill_root and x['mode']=='skills': _new_root_activity_gate(root,source)\n            st=stat_plain(source)")
+          s=one(s,"    roots=rec.get('roots')\n    if not isinstance(roots,dict)","    _validate_root(batch)\n    _reject_symlink_ancestors(m,batch)\n    roots=rec.get('roots')\n    if not isinstance(roots,dict)")
+          s=one(s,"            if q.is_symlink() or not q.is_file() or Path(rec['quarantine_root']) not in q.parents:","            _reject_symlink_ancestors(q,Path(rec['quarantine_root']))\n            stat_plain(q)\n            if q.is_symlink() or not q.is_file() or Path(rec['quarantine_root']) not in q.parents:")
+          s=one(s,"            q=Path(x['quarantine'])\n            if Path(rec['quarantine_root']) not in q.parents","            q=Path(x['quarantine'])\n            _reject_symlink_ancestors(q,Path(rec['quarantine_root']))\n            stat_plain(q)\n            if Path(rec['quarantine_root']) not in q.parents")
+          p.write_text(s,encoding='utf-8')
+          p=root/'scripts'/'environment_audit.py';s=p.read_text(encoding='utf-8')
+          s=one(s,"'BLOCKED_NEW_ROOT_ACTIVITY_GATE'","'STRICT_PER_FILE_ACTIVITY_CHECK_REQUIRED_AT_EXECUTION'")
+          p.write_text(s,encoding='utf-8')
+          p=root/'tests'/'test_v0138_review_boundaries.py';s=p.read_text(encoding='utf-8')
+          s=one(s,'import unittest','import unittest\nfrom unittest.mock import patch')
+          s=one(s,"        result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')\n        self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_GATE_NOT_VERIFIED')\n        self.assertTrue(self.old.exists() and self.keep.exists())",'''        with patch.object(Path,'home',return_value=self.home), patch.object(sa.os,'geteuid',return_value=self.old.stat().st_uid or 1000,create=True), patch.object(sa,'_artifact_use_state',return_value=('UNKNOWN','fixture')):
+                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
+                      self.assertEqual(result['status'],'BLOCKED')
+                      self.assertTrue(self.old.exists() and self.keep.exists())
+                  with patch.object(sa,'_new_root_activity_gate',side_effect=ValueError('NEW_ROOT_ACTIVITY_ACTIVE:fixture')):
+                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
+                      self.assertEqual(result['reason'],'NEW_ROOT_ACTIVITY_ACTIVE:fixture')
+                  with patch.object(sa,'_new_root_activity_gate') as check:
+                      result=sa.quarantine(fp,confirm=sa.CONFIRM,dest=self.home/'q')
+                      self.assertEqual(result['status'],'COMPLETED',result)
+                      self.assertEqual(check.call_count,2)
+                      self.assertFalse(self.old.exists()); self.assertTrue(self.keep.exists())
+                      self.assertEqual(sa.restore(result['manifest'],confirm=sa.RESTORE_CONFIRM)['status'],'RESTORED')
+              def test_real_held_file_is_not_idle(self):
+                  with self.old.open('rb'):
+                      state,reason=sa._artifact_use_state(self.old)
+                      self.assertIn(state,('ACTIVE','UNKNOWN'),reason)''')
+          p.write_text(s,encoding='utf-8')
+          print('FINAL_BOUNDARY_PATCH=APPLIED')
+          PY
       - name: Run development tests
         shell: bash
         run: |
@@ -453,7 +568,7 @@ jobs:
           skill=root/'SKILL.md'
           txt=skill.read_text(encoding='utf-8')
           txt=re.sub(r'(?m)^version:\s*0\.13\.7\s*$', 'version: 0.13.8-development',txt,count=1)
-          txt += '\n\n## v0.13.8 development-only integration\nGeneral interactive audit and policy-audit additionally produce environment_audit.html, OpenCode 14-day idle event plan and skill artifact plans. No automatic scheduled deletion change. New root execution remains blocked until activity guard verification. This archive is not approved for installation or deployment.\n'
+          txt += '\n\n## v0.13.8 development-only integration\nGeneral interactive audit and policy-audit additionally produce environment_audit.html, OpenCode 14-day idle event plan and skill artifact plans. No automatic scheduled deletion change. New root execution requires an explicit existing plan, a current-user-home root, per-file activity checks (UNKNOWN or ACTIVE block), and same-volume quarantine. These checks are point-in-time and not an atomic guarantee; production-host verification remains open. This archive is not approved for installation or deployment.\n'
           skill.write_text(txt,encoding='utf-8')
           manifest_file=root/'PACKAGE_MANIFEST.json'
           manifest=json.loads(manifest_file.read_text())
