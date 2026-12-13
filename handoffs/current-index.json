@@ -146,6 +146,15 @@
       ],
       "status": "업무 GPT 개정 인계 / 현장 G0·게시·활성본 NOT_RUN",
       "next_action": "게시와 실제 로드 경로 읽기 전용 G0"
+    },
+    {
+      "id": "part-operation-agent",
+      "title": "Operations Agent · 공개 설계",
+      "primary": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0006_20261213_KST.md",
+      "primary_label": "공개용 r0006",
+      "related": [],
+      "status": "공개 설계 파생본 / 현장 G0~G5 NOT_RUN",
+      "next_action": "승인된 내부 정본으로 읽기 전용 G0 조사"
     }
   ]
 }
