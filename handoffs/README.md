@@ -16,6 +16,7 @@
 | Project Control Center | [구축 r0001](L1_PROJECT_CONTROL_CENTER_WORK_GPT_HANDOFF_r0001_20261128_KST.md) | 2026-11-28 10:39 | 인계 / 업무 적용 미확인 | 권한·환경 G0 조사 |
 | L1Hub · CoWork 셋업 | [통합 셋업 r0011](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md) · [Windows OpenCode 위임 r0002](L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md) | 2026-12-12 14:52 | r0011 인계 및 R1 지적 반영 r0002 게시 / 현장 NOT_RUN | r0011 G0 선행, r0002 권한·잠금·세션 보호 검증 |
 | Issue Analyzer · L1Hub 연동 | [승인 스킬 갱신 반영 인계 r0003](L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0003_20261212_KST.md) · [이전 r0002](L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0002_20261210_KST.md) · [이전 r0001](L1_ISSUE_ANALYZER_L1HUB_WINDOWS_VIEWER_INTEGRATION_HANDOFF_r0001_20261209_KST.md) | 2026-12-12 14:07 | 업무 GPT 개정 인계 / 현장 G0·게시·활성본 NOT_RUN | 게시와 실제 로드 경로 읽기 전용 G0 |
+| Operations Agent · 공개 설계 | [공개용 r0006](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0006_20261213_KST.md) | 2026-12-13 23:14 | 공개 설계 파생본 / 현장 G0~G5 NOT_RUN | 승인된 내부 정본으로 읽기 전용 G0 조사 |
 
 ## 신규·변경 인계서 (정본 미분류)
 
