@@ -150,11 +150,16 @@
     {
       "id": "part-operation-agent",
       "title": "Operations Agent · 공개 설계",
-      "primary": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0006_20261213_KST.md",
-      "primary_label": "공개용 r0006",
-      "related": [],
-      "status": "공개 설계 파생본 / 현장 G0~G5 NOT_RUN",
-      "next_action": "승인된 내부 정본으로 읽기 전용 G0 조사"
+      "primary": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0007_20261214_KST.md",
+      "primary_label": "공개 설계 r0007 · R1 요청",
+      "related": [
+        {
+          "file": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0006_20261213_KST.md",
+          "label": "이전 공개 r0006"
+        }
+      ],
+      "status": "공개 r0007 설계 후보 / 정식 R1 제출·보호 승인 대기 / 현장 NOT_RUN",
+      "next_action": "R1 결과·영수증 확인 후 판정; 승인 내부 정본으로 최소 G0"
     }
   ]
 }
