@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0007_20261214_KST.md",
+      "title": "Development Team Operations Agent — public architecture handoff r0007",
+      "published_on": "2026-12-14"
+    },
+    {
       "filename": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0006_20261213_KST.md",
       "title": "Development Team Operations Agent — public architecture handoff r0006",
       "published_on": "2026-12-13"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_ISSUE_ANALYSIS_RECOVERY_KNOWLEDGE_DESIGN_HANDOFF_r0002_20261211_KST.md",
       "title": "L1 이슈 분석·Recovery·Knowledge Updater 통합 설계 인계서",
-      "published_on": "2026-12-11"
-    },
-    {
-      "filename": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0004_20261211_KST.md",
-      "title": "Development team operations — generic handoff (public edition)",
       "published_on": "2026-12-11"
     }
   ]
