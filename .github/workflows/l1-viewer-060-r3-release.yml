@@ -1,59 +1,16 @@
-name: Publish L1 Viewer 0.6.0 preview 3
+name: Finish publishing L1 Viewer 0.6.0 preview 3
 on:
   push:
     branches: ['release/l1-viewer-v0.6.0-preview.3']
     paths: ['.github/workflows/l1-viewer-060-r3-release.yml']
 permissions:
+  actions: read
   contents: write
 concurrency:
   group: l1work-viewer-060-preview-3
   cancel-in-progress: false
 jobs:
-  regression:
-    if: github.repository == 'wonhwipark/L1Work' && github.ref == 'refs/heads/release/l1-viewer-v0.6.0-preview.3'
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 7
-    steps:
-      - name: Read fixed public ZIPs and verify SHA-256
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          read_fixed_zip() {
-            gh api "repos/wonhwipark/L1Work/contents/$1?ref=$2" --jq .content | base64 -d > "$3.zip"
-            echo "$4  $3.zip" | sha256sum -c -
-            unzip -tq "$3.zip"
-            unzip -q "$3.zip" -d "$3"
-          }
-          read_fixed_zip ".github/release-viewer-060-r3/L1_Viewer_060_r3_Review.zip" "$GITHUB_SHA" viewer 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7
-          read_fixed_zip l1-fix-workflow_v1_6_76_1209_development.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb workflow acde3660b41419cf52c26e5f086220df328d044fc7e2ffc22ffd86042065bb37
-          read_fixed_zip work-ledger-kernel_v0_7_47_1124.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb kernel 5c1f73a09b2cd8c4ec93134f387ed7f80cec799b534f2d044978b66e6c38b20c
-      - name: Rebuild both HTML files and exercise the public Workflow and Kernel
-        shell: bash
-        run: |
-          set -euo pipefail
-          export PYTHONPATH="$PWD/kernel:$PWD/workflow/l1-fix-workflow"
-          cd viewer
-          sha256sum dist/index.html dist/pilot.html > ../dist.sha
-          node build.mjs
-          sha256sum --check ../dist.sha
-          node tests.cjs
-          node roadmap.cjs
-          python3 -B integration/test_public.py
-          python3 -B integration/synthetic.py > ../fixture.json
-      - name: Test navigation and read-only panel in four Chrome widths
-        shell: bash
-        run: |
-          set -euo pipefail
-          export CHROME_BIN="$(command -v google-chrome)"
-          "$CHROME_BIN" --version
-          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.52.0
-          node viewer/integration/browser.cjs < fixture.json
   publish:
-    needs: regression
     if: github.repository == 'wonhwipark/L1Work' && github.ref == 'refs/heads/release/l1-viewer-v0.6.0-preview.3'
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -65,50 +22,27 @@ jobs:
       HASH: 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7
       STABLE: public-skills-20261212-updater-v0.5.45
     steps:
-      - name: Check source, stable channel and unused tag
+      PIN: ab49e06d67259e02d97a87bc1ea918afcb179d48
+      DRAFT: '482453202'
+    steps:
+      - name: Verify completed regression and exact draft without re-uploading
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/contents/.github/release-viewer-060-r3/$FILE?ref=$GITHUB_SHA" --jq .content | base64 -d > "$FILE"
-          test "$(stat -c%s "$FILE")" = 169501
+          gh api "repos/$GH_REPO/actions/runs/49421161706/jobs" > results.json
+          jq -e --arg pin "$PIN" '.jobs | any(.id==152121643490 and .name=="regression" and .head_sha==$pin and .conclusion=="success")' results.json
+          gh api "repos/$GH_REPO/releases/$DRAFT" > draft.json
+          jq -e --arg pin "$PIN" --arg tag "$TAG" --arg file "$FILE" --arg hash "sha256:$HASH" '
+            .id==482453202 and .draft and .prerelease and .tag_name==$tag and .target_commitish==$pin and
+            (.assets | length)==1 and .assets[0].id==882317108 and .assets[0].name==$file and
+            .assets[0].size==169501 and .assets[0].digest==$hash and .assets[0].state=="uploaded"' draft.json
+          gh api "repos/$GH_REPO/contents/.github/release-viewer-060-r3/$FILE?ref=$PIN" --jq .content | base64 -d > "$FILE"
           echo "$HASH  $FILE" | sha256sum -c -
-          unzip -tq "$FILE"
-          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
-          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' > release-tags
-          gh api --paginate "repos/$GH_REPO/tags?per_page=100" --jq '.[].name' >> release-tags
-          if grep -Fxq "$TAG" release-tags; then echo 'Tag or release exists. Stopping without replacement.'; exit 1; fi
-      - name: Upload the exact ZIP to a draft and check bytes before publishing
-        shell: bash
-        run: |
-          set -euo pipefail
-          cat > notes.md <<'NOTES'
-          **Work의 진행 상황과 원장을 함께 확인하는 시안 3** · `development_not_for_deployment`
-
-          [L1_Viewer_060_r3_Review.zip 다운로드](https://github.com/wonhwipark/L1Work/releases/download/l1-viewer-v0.6.0-preview.3/L1_Viewer_060_r3_Review.zip) · 169,501 bytes
-
-          압축을 풀고 **`dist/index.html`** 을 브라우저에서 여세요.
-
-          - **SOC-1234 → 진행 요약 → 원장 대조**에서 막힌 점, 다음 조치, 이력 21건과 근거 51건을 확인합니다. 가설과 실행 영수증을 구분합니다.
-          - **예시 데이터 → 대량 201건**에서 마지막 실패와 목록 복귀, Knowledge 144개 절차의 중복 제거를 확인합니다.
-          - **`dist/pilot.html`** 과 **`integration/viewer_read.py`** 는 기존 인증 조회를 연결할 때 쓰는 별도 사본입니다. 개정·실행 또는 권한을 확인하지 못하면 대조를 보류합니다. 연결 조건은 `INTEGRATION.md`, 시험과 복귀 방법은 `VALIDATION.md`에 있습니다.
-
-          공개 Workflow 1.6.76 개발본과 Kernel 0.7.47에 합성 자료를 적용했습니다. Node 41개, Python 10개, Chrome 4개 화면 폭의 게시 전 시험을 통과했습니다. 실제 Linux 활성본·사용자 인증·실단말·독립 리뷰·운영 전환은 미확인입니다. 기존 안정판과 [시안 2](https://github.com/wonhwipark/L1Work/releases/tag/l1-viewer-v0.6.0-preview.2)는 유지합니다.
-
-          **ZIP SHA-256**
-
-          `2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7`
-          NOTES
-          gh release create "$TAG" "$FILE" --draft --prerelease --target "$GITHUB_SHA" --title "L1 Workspace Viewer v0.6.0 시안 3 · Workflow·Ledger 원장 대조" --notes-file notes.md
-          gh api --paginate "repos/$GH_REPO/releases?per_page=100" | jq -se --arg tag "$TAG" --arg src "$GITHUB_SHA" --arg file "$FILE" '
-            [ .[][] | select(.tag_name == $tag) ] | select(length == 1) | .[0] |
-            select(.draft and .prerelease and .target_commitish == $src and
-                   (.assets | length) == 1 and .assets[0].name == $file and
-                   .assets[0].size == 169501 and .assets[0].state == "uploaded")' > draft.json
-          id=$(jq -er .id draft.json)
           gh release download "$TAG" --dir draft --pattern "$FILE"
           cmp "$FILE" "draft/$FILE"
+          unzip -tq "draft/$FILE"
           test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
-          gh api --method PATCH "repos/$GH_REPO/releases/$id" -F draft=false -F prerelease=true -f make_latest=false > public.json
+          gh api --method PATCH "repos/$GH_REPO/releases/$DRAFT" -F draft=false -F prerelease=true -f make_latest=false > public.json
           jq -e --arg tag "$TAG" '(.draft == false) and .prerelease and .tag_name == $tag' public.json
       - name: Verify anonymous download and stable release
         shell: bash
