@@ -21,7 +21,6 @@ jobs:
       FILE: L1_Viewer_060_r3_Review.zip
       HASH: 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7
       STABLE: public-skills-20261212-updater-v0.5.45
-    steps:
       PIN: ab49e06d67259e02d97a87bc1ea918afcb179d48
       DRAFT: '482453202'
     steps:
