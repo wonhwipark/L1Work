@@ -34,6 +34,8 @@ jobs:
           if grep -Fxq "$TAG" names; then exit 1; fi
           for f in "$W" "$K"; do
             gh api "repos/$GH_REPO/contents/.github/release-workflow-ledger-1215/$f?ref=$PIN" --jq .content | base64 -d > "$f"
+            gh api "repos/$GH_REPO/contents/.github/release-workflow-ledger-1215/$f?ref=$GITHUB_SHA" --jq .content | base64 -d > "$f.current"
+            cmp "$f" "$f.current"
             unzip -tq "$f"
           done
           echo "d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31  $W" | sha256sum -c -
@@ -67,7 +69,7 @@ jobs:
           fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8  work-ledger-kernel_v0_7_48_1215.zip
           ```
           EOF
-          jq -n --rawfile body notes.md --arg target "$PIN" --arg tag "$TAG" '{name:"L1 Fix Workflow v1.6.77 · Work Ledger Kernel v0.7.48",body:$body,tag_name:$tag,target_commitish:$target,draft:true,prerelease:true,make_latest:"false"}' > payload.json
+          jq -n --rawfile body notes.md --arg target "$GITHUB_SHA" --arg tag "$TAG" '{name:"L1 Fix Workflow v1.6.77 · Work Ledger Kernel v0.7.48",body:$body,tag_name:$tag,target_commitish:$target,draft:true,prerelease:true,make_latest:"false"}' > payload.json
           gh api --method POST "repos/$GH_REPO/releases" --input payload.json > created.json
           id=$(jq -er '.id' created.json)
           echo "$id" > release-id
@@ -78,7 +80,7 @@ jobs:
             gh api "repos/$GH_REPO/releases/$id" > staged.json
             if jq -e '(.assets|length)==2 and all(.assets[];.state=="uploaded")' staged.json; then break; fi
           done
-          jq -e --arg pin "$PIN" --arg tag "$TAG" --arg w "$W" --arg k "$K" '
+          jq -e --arg pin "$GITHUB_SHA" --arg tag "$TAG" --arg w "$W" --arg k "$K" '
             .draft and .prerelease and .target_commitish==$pin and .tag_name==$tag and (.assets|length)==2 and
             any(.assets[];.name==$w and .size==782444 and .digest=="sha256:d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31") and
             any(.assets[];.name==$k and .size==347159 and .digest=="sha256:fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8")' staged.json
