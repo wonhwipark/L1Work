@@ -1,0 +1,123 @@
+name: Verify and publish Viewer 0.6.0 preview 4
+on:
+  push:
+    branches: ['release/l1-viewer-v0.6.0-preview.4']
+    paths: ['.github/workflows/l1-viewer-060-r4-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: l1work-viewer-r4
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_REPO: wonhwipark/L1Work
+      TAG: l1-viewer-v0.6.0-preview.4
+      STABLE: public-skills-20261212-updater-v0.5.45
+      ZIP: L1_Viewer_060_r4_Review.zip
+      DOC: L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md
+    steps:
+      - name: Verify source and unpack pinned release inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fixed() {
+            gh api "repos/$GH_REPO/contents/$1?ref=$2" --jq .content | base64 -d > "$3"
+            echo "$4  $3" | sha256sum -c -
+          }
+          fixed ".github/release-viewer-060-r4/$ZIP" "$GITHUB_SHA" "$ZIP" 436d1d89552ea1103854e235beac2cacf076ca44fddd0b75975b5637c9a8e481
+          fixed ".github/release-viewer-060-r4/$DOC" "$GITHUB_SHA" "$DOC" a1c578ffa2b5dd16725851d1537493bcdc83cfa85bf6cff8552a0e7ae75b7a7b
+          PIN=4a6d5f6a0c376bbcc79f2c1431c9220b5532fb27
+          P=.github/release-workflow-ledger-1215
+          fixed "$P/l1-fix-workflow_v1_6_77_1215.zip" "$PIN" workflow.zip d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31
+          fixed "$P/work-ledger-kernel_v0_7_48_1215.zip" "$PIN" kernel.zip fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8
+          unzip -tq "$ZIP"
+          unzip -q "$ZIP" -d viewer
+          unzip -q workflow.zip -d workflow
+          unzip -q kernel.zip -d kernel
+          cmp "$DOC" "viewer/$DOC"
+      - name: Check HTML reproducibility and test the read paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/kernel:$PWD/workflow/l1-fix-workflow:$PWD/viewer/integration"
+          cd viewer
+          sha256sum dist/*.html > ../dist.sha
+          node build.mjs
+          sha256sum -c ../dist.sha
+          node tests.cjs
+          node roadmap.cjs
+          python3 -B -m unittest -v test_workspace
+      - name: Check 201 Work records and browser navigation at 1366, 390 and 320 pixels
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/kernel:$PWD/workflow/l1-fix-workflow:$PWD/viewer/integration"
+          export CHROME_BIN="$(command -v google-chrome)"
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.52.0
+          python3 -B viewer/integration/test_http.py > server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/index.html > /dev/null
+          node viewer/integration/browser_workspace.cjs
+      - name: Upload to a draft and verify both assets before publishing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' > names
+          gh api --paginate "repos/$GH_REPO/tags?per_page=100" --jq '.[].name' >> names
+          if grep -Fxq "$TAG" names; then exit 1; fi
+          cat > notes.md <<'EOF'
+          [Viewer r4 ZIP](https://github.com/wonhwipark/L1Work/releases/download/l1-viewer-v0.6.0-preview.4/L1_Viewer_060_r4_Review.zip) · [업무 GPT 통합 인계서](https://github.com/wonhwipark/L1Work/releases/download/l1-viewer-v0.6.0-preview.4/L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
+
+          기존 인증 조회에 연결할 Work 메인 화면을 추가했습니다. Workflow 1.6.77과 Ledger 0.7.48로 목록, 진행 요약, Ledger 이력, 검증 근거 및 LLM 분석을 조회합니다. 페이지 이동과 검색 복귀, 부분 조회, 권한 변경을 처리합니다. 오프라인 예시는 `dist/demo.html`에서 열 수 있습니다.
+
+          Node 41개와 Python 5개 시험, Chrome 3개 화면 폭의 인증 API 연결 시험을 통과했습니다. 개발 검증용 Pre-release이며 실제 Linux 활성본 연동과 독립 리뷰는 미실행입니다. 기존 인증 서비스에 연결하는 절차는 통합 인계서와 ZIP의 `INTEGRATION.md`에 있습니다.
+
+          **SHA-256**
+
+          ```text
+          436d1d89552ea1103854e235beac2cacf076ca44fddd0b75975b5637c9a8e481  L1_Viewer_060_r4_Review.zip
+          a1c578ffa2b5dd16725851d1537493bcdc83cfa85bf6cff8552a0e7ae75b7a7b  L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md
+          ```
+          EOF
+          jq -n --rawfile body notes.md --arg target "$GITHUB_SHA" --arg tag "$TAG" '{name:"L1 Workspace Viewer v0.6.0 r4 · Work 조회 연동",body:$body,tag_name:$tag,target_commitish:$target,draft:true,prerelease:true,make_latest:"false"}' > payload.json
+          gh api --method POST "repos/$GH_REPO/releases" --input payload.json > created.json
+          id=$(jq -er '.id' created.json)
+          echo "$id" > release-id
+          gh release upload "$TAG" "$ZIP" "$DOC"
+          for delay in 0 2 4 6 8; do
+            sleep "$delay"
+            gh api "repos/$GH_REPO/releases/$id" > draft.json
+            if jq -e '(.assets|length)==2 and all(.assets[];.state=="uploaded")' draft.json; then break; fi
+          done
+          jq -e --arg pin "$GITHUB_SHA" --arg tag "$TAG" --arg z "$ZIP" --arg m "$DOC" '
+            .draft and .prerelease and .target_commitish==$pin and .tag_name==$tag and (.assets|length)==2 and
+            any(.assets[];.name==$z and .size==206133 and .digest=="sha256:436d1d89552ea1103854e235beac2cacf076ca44fddd0b75975b5637c9a8e481") and
+            any(.assets[];.name==$m and .size==3527 and .digest=="sha256:a1c578ffa2b5dd16725851d1537493bcdc83cfa85bf6cff8552a0e7ae75b7a7b")' draft.json
+          gh release download "$TAG" --dir draft
+          cmp "$ZIP" "draft/$ZIP"
+          cmp "$DOC" "draft/$DOC"
+          gh api --method PATCH "repos/$GH_REPO/releases/$id" -F draft=false -F prerelease=true -f make_latest=false | jq -e '.draft==false and .prerelease==true'
+      - name: Compare public downloads and confirm the stable release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p public
+          for file in "$ZIP" "$DOC"; do
+            curl -fsSL --retry 5 --retry-all-errors --max-time 40 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "public/$file"
+            cmp "$file" "public/$file"
+            sha256sum "public/$file"
+          done
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          echo "PUBLIC_ASSET_BYTE_COMPARE=PASS"
