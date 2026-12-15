@@ -50,11 +50,16 @@
     {
       "id": "viewer-workflow-ledger",
       "title": "Viewer · Workflow · Ledger",
-      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md",
-      "primary_label": "Viewer r4 통합 인계 r0001",
-      "related": [],
-      "status": "개발 검증본 게시 / Linux 연동 미실행",
-      "next_action": "별도 사본에서 인증 경로 연결 및 Work 1건 대조"
+      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
+      "primary_label": "설치 오케스트레이션 r0002",
+      "related": [
+        {
+          "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md",
+          "label": "패키지 출처 r0001"
+        }
+      ],
+      "status": "오케스트레이션 인계 / Linux 설치 NOT_RUN",
+      "next_action": "P1 읽기 전용 G0 회신 확인"
     },
     {
       "id": "viewer-skill-management",
