@@ -24,6 +24,7 @@ jobs:
             gh api "repos/wonhwipark/L1Work/contents/$1?ref=$2" --jq .content | base64 -d > package.zip
             echo "$3  package.zip"|sha256sum -c -
             unzip -tq package.zip
+            mkdir -p "$4"
             unzip -qo package.zip -d "$4"
           }
           read_zip .github/release-workflow-ledger-1215/work-ledger-kernel_v0_7_48_1215.zip "$GITHUB_SHA" b8958194696052e3d3f560c708da3c4808075f093085140228d737799096bde4 candidate/work-ledger-kernel
