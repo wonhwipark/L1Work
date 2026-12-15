@@ -1,0 +1,87 @@
+name: Set Workflow and Ledger development delivery to regular Release
+on:
+  push:
+    branches: ['release/l1-workflow-1677-ledger-0748-20261215']
+    paths: ['.github/workflows/workflow-ledger-1215-regular-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: l1work-workflow-ledger-1215-regular
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: wonhwipark/L1Work
+      TAG: l1-workflow-v1.6.77-ledger-v0.7.48-preview.1
+      RID: '483024358'
+      PIN: 4a6d5f6a0c376bbcc79f2c1431c9220b5532fb27
+      STABLE: public-skills-20261212-updater-v0.5.45
+    steps:
+      - name: Check published tag and download exact existing ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/$RID" > prior.json
+          jq -e --arg tag "$TAG" --arg pin "$PIN" '
+            .tag_name==$tag and .target_commitish==$pin and .draft==false and .prerelease==true and (.assets|length)==2
+          ' prior.json
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$PIN"
+          cat > sums <<'SUMS'
+          d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31  l1-fix-workflow_v1_6_77_1215.zip
+          fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8  work-ledger-kernel_v0_7_48_1215.zip
+          SUMS
+          while read -r sum file; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 30 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "$file"
+          done < sums
+          sha256sum -c sums
+      - name: Change Release type and verify both public ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          **Viewer 연동용 개발 검증본 · 일반 GitHub Release** · `development_not_for_deployment`
+
+          | 스킬 | 파일 | 바이트 |
+          |---|---|---:|
+          | Workflow 1.6.77 | [l1-fix-workflow_v1_6_77_1215.zip](https://github.com/wonhwipark/L1Work/releases/download/l1-workflow-v1.6.77-ledger-v0.7.48-preview.1/l1-fix-workflow_v1_6_77_1215.zip) | 782444 |
+          | Ledger Kernel 0.7.48 | [work-ledger-kernel_v0_7_48_1215.zip](https://github.com/wonhwipark/L1Work/releases/download/l1-workflow-v1.6.77-ledger-v0.7.48-preview.1/work-ledger-kernel_v0_7_48_1215.zip) | 347159 |
+
+          - Ledger는 개정이 없는 기존 Work도 읽기 시점에 식별하며 목록의 전체 건수, 다음 위치, 부분 조회 여부를 제공합니다. 새 근거의 실행 ID를 보존합니다.
+          - Workflow는 200건 이후의 목록, 이전 이력과 최신 유효 근거를 조회합니다. 비공개·다른 실행·무효 근거를 구분하고 TL 요약과 사용자 요약에 검증 결과를 연결합니다.
+          - [Viewer r3](https://github.com/wonhwipark/L1Work/releases/tag/l1-viewer-v0.6.0-preview.3)는 그대로 두고 별도 사본에서 `read_for_viewer`를 연결합니다. 두 패키지의 스킬 루트에 있는 `docs/VIEWER_READ_1215.md`에 등록 방법과 복귀 절차가 있습니다. 사용자 권한과 실행 귀속은 기존 인증 서비스가 확인해야 합니다.
+
+          **시험 범위**
+
+          [고정 ZIP 검증 기록](https://github.com/wonhwipark/L1Work/actions/runs/49516301560) · 관련 회귀 및 합성 연동 시험 79개 통과. 전체 pytest 결과는 Ledger 283개 통과, Workflow 591개 통과·34개 실패·11개 건너뜀입니다. 같은 환경에서 기존 Workflow 1.6.76과 Kernel 0.7.47을 함께 시험했고, 기존과 비교해 새로 실패한 시험은 없습니다. 기존 Workflow의 실패 34개는 남아 있어 운영 전환을 보류합니다.
+
+          구형 r3 시험 하나는 이전의 51번째 근거 누락을 기대합니다. 신규 통합 테스트에서 이 근거가 요약에 포함되는지 확인했습니다. 실제 Linux 활성본·인증·독립 리뷰·운영 전환은 미실행입니다. 기존 안정판과 자동 갱신 목록을 유지합니다.
+
+          **알려진 Ledger 선택 번호 문제**
+
+          이 ZIP의 Ledger 0.7.48은 페이지 이동 후 표시한 번호와 저장된 선택 번호가 달라질 수 있습니다. 별도 수정 패치는 이 ZIP에 포함되지 않았습니다. 이력과 수정 후 검증 범위는 [Workspace CURRENT](https://github.com/wonhwipark/CoWork-Skill-Collab/blob/main/collab/projects/L1-WORKSPACE-RAG-20261111-001/CURRENT.md)를 참조하세요. 이 개발 검증본은 Skill Updater 자동 배포 목록에 포함되지 않습니다.
+
+          **SHA-256**
+
+          ```text
+          d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31  l1-fix-workflow_v1_6_77_1215.zip
+          fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8  work-ledger-kernel_v0_7_48_1215.zip
+          ```
+          NOTES
+          jq -n --rawfile body notes.md '{body: $body, prerelease: false, make_latest: "false"}' > update.json
+          gh api --method PATCH "repos/$GH_REPO/releases/$RID" --input update.json > updated.json
+          jq -e --arg tag "$TAG" '(.draft==false) and (.prerelease==false) and (.tag_name==$tag)' updated.json
+          jq -S '[.assets[]|{id,name,size,digest}]|sort_by(.id)' prior.json > before-assets.json
+          jq -S '[.assets[]|{id,name,size,digest}]|sort_by(.id)' updated.json > after-assets.json
+          cmp before-assets.json after-assets.json
+          mkdir -p after
+          while read -r sum file; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 30 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "after/$file"
+            cmp "$file" "after/$file"
+          done < sums
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          echo "REGULAR_RELEASE=PASS ASSETS_UNCHANGED=PASS STABLE_LATEST=PASS"
