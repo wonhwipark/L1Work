@@ -2,6 +2,7 @@
 
 ## 공개 스킬 배포 및 인계서 게시
 
+- 스킬 배포 요청을 받으면 필수 검증을 완료한 최종 ZIP을 정식 GitHub Release에 바로 게시합니다. 프리뷰는 별도의 검토 요청에 사용합니다. Skill Updater 배포 시 승인된 ZIP과 전체 `skill-index.json`·`SHA256SUMS`를 함께 게시하고 원격 재다운로드로 확인합니다.
 - 신규 승인 ZIP은 [GitHub Releases](https://github.com/wonhwipark/L1Work/releases)에 첨부하고 릴리스 노트에 스킬명·버전·파일명·다운로드 링크·SHA-256을 기록합니다. 공개 승인 및 해시 확인을 마친 패키지를 게시합니다.
 - [공개 안정본 17종](https://github.com/wonhwipark/L1Work/releases/tag/public-skills-20261210)은 Releases에서 받습니다. 같은 ZIP의 루트 사본과 후속 버전이 확인된 구버전은 루트에서 정리했습니다. 구버전 참조 링크는 해당 ZIP이 있는 Git 커밋으로 연결합니다.
 - Skill Updater v0.5.44의 기본 `auto/latest`는 루트 ZIP을 우선 탐색하므로, 최신 공개 안정본을 받으려면 [사내 설치 안내](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261210/SKILL_UPDATER_INSTALL.md)에 따라 `source.mode: release`, `source.allow_root_zip_discovery: false`를 확인합니다. 승인 대상 전체가 최신 Release의 `skill-index.json`에 포함되는지 대조하고 다운로드·SHA-256 검증을 마친 뒤 호스트 설정에 적용합니다.
