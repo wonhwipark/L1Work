@@ -48,6 +48,15 @@
       "next_action": "회귀·활성본 검증"
     },
     {
+      "id": "viewer-workflow-ledger",
+      "title": "Viewer · Workflow · Ledger",
+      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md",
+      "primary_label": "Viewer r4 통합 인계 r0001",
+      "related": [],
+      "status": "개발 검증본 게시 / Linux 연동 미실행",
+      "next_action": "별도 사본에서 인증 경로 연결 및 Work 1건 대조"
+    },
+    {
       "id": "viewer-skill-management",
       "title": "Viewer Skill Management",
       "primary": "L1_VIEWER_OPERATIONS_SKILL_MANAGEMENT_DETAILED_DESIGN_r0002_20261128_KST.md",
