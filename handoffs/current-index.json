@@ -182,16 +182,20 @@
     {
       "id": "clpr-workspace-history",
       "title": "CL·PR · Workspace 이슈 히스토리",
-      "primary": "L1_CLPR_WORKSPACE_ISSUE_HISTORY_INTAKE_HANDOFF_r0002_20261214_KST.md",
-      "primary_label": "R1 반영 인계 r0002",
+      "primary": "L1_CLPR_WORKSPACE_ISSUE_HISTORY_INTAKE_HANDOFF_r0003_20261216_KST.md",
+      "primary_label": "오케스트레이션 r0003",
       "related": [
+        {
+          "file": "L1_CLPR_WORKSPACE_ISSUE_HISTORY_INTAKE_HANDOFF_r0002_20261214_KST.md",
+          "label": "R1 반영 설계 r0002"
+        },
         {
           "file": "L1_CLPR_ISSUE_ANALYSIS_IMPLEMENTATION_AND_REGRESSION_ONESHOT_r0001_20261114.md",
           "label": "기존 구현 지침"
         }
       ],
-      "status": "R1 반영 인계 / 현장 G0·E3 미실시",
-      "next_action": "기존 Work 1건으로 조회·직렬화 읽기 전용 G0"
+      "status": "오케스트레이션 인계 / Preview-only, 쓰기 BLOCKED / 현장 NOT_RUN",
+      "next_action": "P1 읽기 전용 G0 회신 확인"
     }
   ]
 }
