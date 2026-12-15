@@ -27,8 +27,8 @@ jobs:
             mkdir -p "$4"
             unzip -qo package.zip -d "$4"
           }
-          read_zip .github/release-workflow-ledger-1215/work-ledger-kernel_v0_7_48_1215.zip "$GITHUB_SHA" b8958194696052e3d3f560c708da3c4808075f093085140228d737799096bde4 candidate/work-ledger-kernel
-          read_zip .github/release-workflow-ledger-1215/l1-fix-workflow_v1_6_77_1215.zip "$GITHUB_SHA" 49a47eaa8c18771ebcddca86f1d20b27e7e5a4f2f46830ded544d9b7cef10014 candidate
+          read_zip .github/release-workflow-ledger-1215/work-ledger-kernel_v0_7_48_1215.zip "$GITHUB_SHA" fd644dcafa9cfc0a5e75794eff6d8c2c3efe2bd9a5afd32e97ec08ffe8bd0ca8 candidate/work-ledger-kernel
+          read_zip .github/release-workflow-ledger-1215/l1-fix-workflow_v1_6_77_1215.zip "$GITHUB_SHA" d20b6406675fde5c101521b8748796ad86cc2cd64031e489e0b84160ccf7db31 candidate
           read_zip work-ledger-kernel_v0_7_47_1124.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb 5c1f73a09b2cd8c4ec93134f387ed7f80cec799b534f2d044978b66e6c38b20c original/work-ledger-kernel
           read_zip l1-fix-workflow_v1_6_76_1209_development.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb acde3660b41419cf52c26e5f086220df328d044fc7e2ffc22ffd86042065bb37 original
           read_zip .github/release-viewer-060-r3/L1_Viewer_060_r3_Review.zip ab49e06d67259e02d97a87bc1ea918afcb179d48 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7 viewer
