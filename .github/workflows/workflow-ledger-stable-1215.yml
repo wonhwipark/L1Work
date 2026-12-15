@@ -1,0 +1,150 @@
+name: Publish Workflow 1.6.78 and Ledger Kernel 0.7.49
+on:
+  push:
+    branches: ['release/l1-workflow-ledger-stable-20261215']
+    paths: ['.github/workflows/workflow-ledger-stable-1215.yml']
+
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+
+env:
+  GH_REPO: wonhwipark/L1Work
+  PREVIOUS_TAG: public-skills-20261212-updater-v0.5.45
+  RELEASE_TAG: public-skills-20261215-workflow-ledger
+  PUBLISH_DIR: .github/release-workflow-ledger-stable-1215
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned input ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download l1-workflow-v1.6.77-ledger-v0.7.48-preview.1 --pattern '*.zip' --dir source
+          read_zip() {
+            gh api "repos/$GH_REPO/contents/$1?ref=$2" --jq .content | base64 -d > test-input.zip
+            echo "$3  test-input.zip" | sha256sum -c -
+            unzip -tq test-input.zip
+            mkdir -p "$4"
+            unzip -qo test-input.zip -d "$4"
+          }
+          read_zip work-ledger-kernel_v0_7_47_1124.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb 5c1f73a09b2cd8c4ec93134f387ed7f80cec799b534f2d044978b66e6c38b20c original/work-ledger-kernel
+          read_zip l1-fix-workflow_v1_6_76_1209_development.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb acde3660b41419cf52c26e5f086220df328d044fc7e2ffc22ffd86042065bb37 original
+          read_zip .github/release-viewer-060-r3/L1_Viewer_060_r3_Review.zip ab49e06d67259e02d97a87bc1ea918afcb179d48 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7 viewer
+      - name: Build and test final ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$PUBLISH_DIR/publish.py" pack source "$PUBLISH_DIR/selection.patch" staged packages
+          sha256sum packages/*.zip > packages/packages.sha256
+          mkdir -p candidate/work-ledger-kernel
+          unzip -oq packages/work-ledger-kernel_v0_7_49_1215.zip -d candidate/work-ledger-kernel
+          unzip -oq packages/l1-fix-workflow_v1_6_78_1215.zip -d candidate
+          chmod +x {original,candidate}/work-ledger-kernel/{work-ledger-kernel,integrations/claude-code/work-ledger-hook.sh}
+          export PYTHONPATH="$PWD/candidate/work-ledger-kernel:$PWD/candidate/l1-fix-workflow:$PWD/viewer/integration:$PWD/candidate/work-ledger-kernel/tests:$PWD/candidate/l1-fix-workflow/tests"
+          python3 -B -m unittest test_viewer_read_v0748 test_read_contract_v1677 test_completed_issue_analysis test_unified_discovery_v1610 test_user_centric_brief_v1632 test_viewer_write_route_v1675 test_mobile_work_inventory_v1629 viewer_r3_integration
+          python3 -m venv qa
+          . qa/bin/activate
+          python -m pip install -q 'pytest==8.4.2'
+          export PYTHONDONTWRITEBYTECODE=1
+          export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=user.email GIT_CONFIG_VALUE_0=test@example.invalid GIT_CONFIG_KEY_1=user.name GIT_CONFIG_VALUE_1=Fixture
+          for pair in original candidate; do
+            export PYTHONPATH="$PWD/$pair/work-ledger-kernel:$PWD/$pair/l1-fix-workflow"
+            for skill in work-ledger-kernel l1-fix-workflow; do
+              (cd "$pair/$skill"; python -m pytest -p no:cacheprovider --disable-warnings --tb=no -q tests --junitxml="../$skill.xml" > "../$skill.log" 2>&1 || test "$?" = 1)
+              tail -n 1 "$pair/$skill.log"
+            done
+          done
+          python - <<'PY'
+          from xml.etree import ElementTree
+          for skill in ("work-ledger-kernel", "l1-fix-workflow"):
+              def report(directory):
+                  cases = ElementTree.parse(f"{directory}/{skill}.xml").findall(".//testcase")
+                  failed = {f"{c.get('classname')}.{c.get('name')}" for c in cases
+                            if c.find("failure") is not None or c.find("error") is not None}
+                  skipped = sum(c.find("skipped") is not None for c in cases)
+                  return len(cases), failed, skipped
+              before, old_failures, old_skips = report("original")
+              after, new_failures, new_skips = report("candidate")
+              print(skill, "new failures", sorted(new_failures - old_failures))
+              assert after > before > 200 and new_failures <= old_failures and new_skips <= old_skips
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-workflow-ledger
+          path: packages/*
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-workflow-ledger
+          path: packages
+      - name: Build, verify and publish stable Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c packages/packages.sha256
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$PREVIOUS_TAG"
+          gh api "repos/$GH_REPO/releases/tags/$PREVIOUS_TAG" > prior.json
+          gh release download "$PREVIOUS_TAG" --dir prior
+          python3 "$PUBLISH_DIR/publish.py" aggregate prior prior.json packages aggregate release-notes.md
+          gh release create "$RELEASE_TAG" --draft --target "${{ github.event.before }}" --title "Public skills — Workflow 1.6.78 and Ledger Kernel 0.7.49" --notes-file release-notes.md
+          gh release upload "$RELEASE_TAG" aggregate/*
+          gh release download "$RELEASE_TAG" --dir remote-draft
+          python3 "$PUBLISH_DIR/publish.py" verify aggregate remote-draft
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$PREVIOUS_TAG"
+          gh release edit "$RELEASE_TAG" --draft=false --prerelease=false --latest
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$RELEASE_TAG"
+      - name: Check public downloads with Skill Updater 0.5.45
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="https://github.com/$GH_REPO/releases/latest/download"
+          for file in skill-index.json SHA256SUMS l1-fix-workflow_v1_6_78_1215.zip work-ledger-kernel_v0_7_49_1215.zip; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 30 "$endpoint/$file" -o "public-$file"
+            cmp "aggregate/$file" "public-$file"
+          done
+          unzip -oq aggregate/skill-updater_v0_5_45_1212.zip -d updater
+          export PYTHONPATH="$PWD/updater/skill-updater_v0_5_45_1212/scripts"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from skill_updater import _load_release_manifest, Decision, download_archive, safe_extract, validate_package_identity
+
+          config = {"source": {"repository": "wonhwipark/L1Work", "mode": "release"},
+                    "download_dir": str(Path("updater-download").resolve()),
+                    "network": {"tls_verify": True, "allow_insecure_tls_fallback": False}}
+          manifest, release = _load_release_manifest(config)
+          assert release["tag_name"] == "public-skills-20261215-workflow-ledger"
+          for name, version in (("l1-fix-workflow", "1.6.78"), ("work-ledger-kernel", "0.7.49")):
+              record = manifest["skills"][name]
+              assert record["version"] == version
+              decision = Decision(name, None, version, "missing", asset=record["asset"], sha256=record["sha256"])
+              archive = download_archive(config, decision, release)
+              root = safe_extract(archive, Path("updater-extract") / name)
+              _, _, warnings = validate_package_identity(root, archive, name, version)
+              assert not warnings, warnings
+              print(f"Skill Updater download, SHA-256 and ZIP identity PASS: {name} {version}")
+          PY

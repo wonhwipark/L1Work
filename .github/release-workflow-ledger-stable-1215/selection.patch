@@ -1,0 +1,50 @@
+--- a/work_ledger_kernel/kernel.py
++++ b/work_ledger_kernel/kernel.py
+@@ -1445,7 +1445,7 @@
+             out["user_summary"] = ("목록이 변경되었습니다. 처음부터 다시 조회하세요." if out["read_status"]=="changed" else
+                 "일부 기록을 읽지 못했습니다. 전체 건수 미확인.") + "\n" + out["user_summary"]
+         if snapshot and out["ok"] and not out["partial"]:
+-            out["selection_snapshot"]=ux.make_selection_snapshot(items,host_id=host_id)
++            out["selection_snapshot"] = ux.make_selection_snapshot(items, host_id=host_id, start=offset + 1)
+         return out
+ 
+     def work_select(self, number: int, host_id: Optional[str]=None, session_id: Optional[str]=None) -> dict:
+--- a/work_ledger_kernel/work_ux.py
++++ b/work_ledger_kernel/work_ux.py
+@@ -511,8 +511,11 @@
+                 "read_status": "changed" if changed else "unavailable" if not ok else
+                                "partial" if failed else "ok"}
+ 
+-    def make_selection_snapshot(self, items: list[dict], *, host_id: Optional[str] = None) -> dict:
+-        snap_items = [{"number": i + 1, "work_id": x["work_id"], "title": x.get("title") or x["work_id"]} for i, x in enumerate(items)]
++    def make_selection_snapshot(self, items: list[dict], *, host_id: Optional[str] = None, start: int = 1) -> dict:
++        snap_items = [
++            {"number": number, "work_id": item["work_id"], "title": item.get("title") or item["work_id"]}
++            for number, item in enumerate(items, start)
++        ]
+         snap = {"selection_id": f"SEL-{uuid.uuid4().hex[:10]}", "created_at": utc_now(), "items": snap_items}
+         with self.storage.bindings_lock():
+             state = self._load_host_state(host_id)
+--- a/tests/test_viewer_read_v0748.py
++++ b/tests/test_viewer_read_v0748.py
+@@ -69,6 +69,20 @@
+         self.assertFalse(stale['ok'])
+         self.assertEqual(stale['items'],[])
+         self.assertEqual(stale['read_status'],'changed')
++    def test_page_selection_uses_displayed_number(self):
++        for index in range(2, 4):
++            self.k.new(f"DEMO-{index:03d}", "BUG", f"Work {index}")
++
++        for offset in (0, 1):
++            with self.subTest(offset=offset):
++                page = self.k.work_list(limit=1, offset=offset, snapshot=True, host_id="test-host")
++                work_id = page["items"][0]["work_id"]
++                number = offset + 1
++                self.assertIn(f"| {number} | {work_id} |", page["user_summary"])
++                self.assertEqual(page["selection_snapshot"]["items"][0]["number"], number)
++                selected = self.k.work_select(number, host_id="test-host")
++                self.assertEqual(selected["work_id"], work_id)
++
+     def test_invalid_run_rejected_before_registration(self):
+         with self.assertRaises(KernelError) as err:
+             self.k.record_evidence(self.id,Path('missing'),'issue_analysis','analyze','demo','1','r1','sample',run_id='../bad')
