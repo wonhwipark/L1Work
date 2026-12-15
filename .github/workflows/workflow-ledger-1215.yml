@@ -1,0 +1,79 @@
+name: Verify Workflow 1.6.77 and Ledger 0.7.48
+on:
+  push:
+    branches: ['release/l1-workflow-1677-ledger-0748-20261215']
+    paths: ['.github/workflows/workflow-ledger-1215.yml']
+concurrency:
+  group: l1work-workflow-ledger-1215
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read fixed public packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read_zip() {
+            gh api "repos/wonhwipark/L1Work/contents/$1?ref=$2" --jq .content | base64 -d > package.zip
+            echo "$3  package.zip"|sha256sum -c -
+            unzip -tq package.zip
+            unzip -qo package.zip -d "$4"
+          }
+          read_zip .github/release-workflow-ledger-1215/work-ledger-kernel_v0_7_48_1215.zip "$GITHUB_SHA" b8958194696052e3d3f560c708da3c4808075f093085140228d737799096bde4 candidate/work-ledger-kernel
+          read_zip .github/release-workflow-ledger-1215/l1-fix-workflow_v1_6_77_1215.zip "$GITHUB_SHA" 49a47eaa8c18771ebcddca86f1d20b27e7e5a4f2f46830ded544d9b7cef10014 candidate
+          read_zip work-ledger-kernel_v0_7_47_1124.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb 5c1f73a09b2cd8c4ec93134f387ed7f80cec799b534f2d044978b66e6c38b20c original/work-ledger-kernel
+          read_zip l1-fix-workflow_v1_6_76_1209_development.zip 3101555f924f0849f4bdfcfe8a373af4dfb3b6bb acde3660b41419cf52c26e5f086220df328d044fc7e2ffc22ffd86042065bb37 original
+          read_zip .github/release-viewer-060-r3/L1_Viewer_060_r3_Review.zip ab49e06d67259e02d97a87bc1ea918afcb179d48 2cf8fd88c6c97a8ea727e55b09527453f8fad7a015e466c70381a2d69a0b9cb7 viewer
+      - name: Verify manifests and run 79 integration and regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, hashlib, pathlib
+          for root in pathlib.Path("candidate").iterdir():
+              manifest=json.loads((root/"MANIFEST_SHA256.json").read_bytes())
+              assert set(manifest)=={str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and p.name!="MANIFEST_SHA256.json"}
+              assert all(hashlib.sha256((root/path).read_bytes()).hexdigest()==digest for path,digest in manifest.items())
+              print(root.name,len(manifest),"hashes PASS")
+          PY
+          export PYTHONPATH="$PWD/candidate/work-ledger-kernel:$PWD/candidate/l1-fix-workflow:$PWD/viewer/integration:$PWD/candidate/work-ledger-kernel/tests:$PWD/candidate/l1-fix-workflow/tests"
+          python3 -B -m unittest test_viewer_read_v0748 test_read_contract_v1677 test_completed_issue_analysis test_unified_discovery_v1610 test_user_centric_brief_v1632 test_viewer_write_route_v1675 test_mobile_work_inventory_v1629 viewer_r3_integration
+      - name: Compare full pytest results with the paired original ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv qa
+          . qa/bin/activate
+          python -m pip install -q 'pytest==8.4.2'
+          export PYTHONDONTWRITEBYTECODE=1
+          export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=user.email GIT_CONFIG_VALUE_0=test@example.invalid GIT_CONFIG_KEY_1=user.name GIT_CONFIG_VALUE_1=Fixture
+          chmod +x original/work-ledger-kernel/{work-ledger-kernel,integrations/claude-code/work-ledger-hook.sh}
+          for pair in original candidate; do
+            export PYTHONPATH="$PWD/$pair/work-ledger-kernel:$PWD/$pair/l1-fix-workflow"
+            for skill in work-ledger-kernel l1-fix-workflow; do
+              (cd "$pair/$skill"; python -m pytest -p no:cacheprovider --disable-warnings --tb=no -q tests --junitxml="../$skill.xml" > ../"$skill".log 2>&1 || test "$?" = 1)
+              tail -n 1 "$pair/$skill.log"
+            done
+          done
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          for skill in ["work-ledger-kernel","l1-fix-workflow"]:
+              def read(p):
+                  tree=ET.parse(p+"/"+skill+".xml")
+                  cases=tree.findall(".//testcase")
+                  bad={x.get("classname")+"."+x.get("name") for x in cases if x.find("failure") is not None or x.find("error") is not None}
+                  skip=sum(x.find('skipped') is not None for x in cases)
+                  print(p,skill,len(cases),"failed",len(bad),"skipped",skip)
+                  return bad, len(cases),skip
+              old,a,na=read("original")
+              new,b,nb=read("candidate")
+              print("new failures",sorted(new-old))
+              assert b>a>200 and not new-old and nb<=na
+          PY
