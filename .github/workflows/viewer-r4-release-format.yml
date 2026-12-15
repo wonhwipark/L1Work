@@ -1,0 +1,73 @@
+name: Publish Viewer r4 as a regular Release
+on:
+  push:
+    branches: ['release/l1-viewer-v0.6.0-preview.4']
+    paths: ['.github/workflows/viewer-r4-release-format.yml']
+permissions:
+  contents: write
+concurrency:
+  group: l1work-viewer-r4-release-format
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: wonhwipark/L1Work
+      TAG: l1-viewer-v0.6.0-preview.4
+      RID: '483058715'
+      PIN: 5c7d7d308dec59fc8ec82104901c6a255fa61ffd
+      STABLE: public-skills-20261212-updater-v0.5.45
+    steps:
+      - name: Verify the published release and its existing downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/$RID" > prior.json
+          jq -e --arg tag "$TAG" --arg pin "$PIN" '
+            .tag_name==$tag and .target_commitish==$pin and .draft==false and .prerelease==true and
+            (.assets|length)==2
+          ' prior.json
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$PIN"
+          cat > sums <<'SUMS'
+          436d1d89552ea1103854e235beac2cacf076ca44fddd0b75975b5637c9a8e481  L1_Viewer_060_r4_Review.zip
+          a1c578ffa2b5dd16725851d1537493bcdc83cfa85bf6cff8552a0e7ae75b7a7b  L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md
+          SUMS
+          while read -r sum file; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 30 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "$file"
+          done < sums
+          sha256sum -c sums
+      - name: Set regular Release and preserve the stable update channel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          [Viewer r4 ZIP](https://github.com/wonhwipark/L1Work/releases/download/l1-viewer-v0.6.0-preview.4/L1_Viewer_060_r4_Review.zip) · [업무 GPT 통합 인계서](https://github.com/wonhwipark/L1Work/blob/main/handoffs/L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
+
+          기존 인증 조회에 연결할 Work 메인 화면을 추가했습니다. Workflow 1.6.77과 Ledger 0.7.48로 목록, 진행 요약, Ledger 이력, 검증 근거 및 LLM 분석을 조회합니다. 페이지 이동과 검색 복귀, 부분 조회, 권한 변경을 처리합니다. 오프라인 예시는 `dist/demo.html`에서 열 수 있습니다.
+
+          Node 41개와 Python 5개 시험, Chrome 3개 화면 폭의 인증 API 연결 시험을 통과했습니다. 일반 GitHub Release로 제공하는 개발 검증본입니다. 실제 Linux 활성본 연동과 독립 리뷰는 미실행입니다. 기존 Skill Updater 안정판은 유지합니다. 기존 인증 서비스에 연결하는 절차는 통합 인계서와 ZIP의 `INTEGRATION.md`에 있습니다.
+
+          **SHA-256**
+
+          ```text
+          436d1d89552ea1103854e235beac2cacf076ca44fddd0b75975b5637c9a8e481  L1_Viewer_060_r4_Review.zip
+          a1c578ffa2b5dd16725851d1537493bcdc83cfa85bf6cff8552a0e7ae75b7a7b  L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md
+          ```
+          NOTES
+          jq -n --rawfile body notes.md '{body: $body, prerelease: false, make_latest: "false"}' > update.json
+          gh api --method PATCH "repos/$GH_REPO/releases/$RID" --input update.json > updated.json
+          jq -e --arg tag "$TAG" '(.draft==false) and (.prerelease==false) and (.tag_name==$tag)' updated.json
+          jq -S '[.assets[]|{id,name,size,digest}]|sort_by(.id)' prior.json > before-assets.json
+          jq -S '[.assets[]|{id,name,size,digest}]|sort_by(.id)' updated.json > after-assets.json
+          cmp before-assets.json after-assets.json
+          mkdir -p after
+          while read -r sum file; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 30 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "after/$file"
+            cmp "$file" "after/$file"
+          done < sums
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$STABLE"
+          echo "REGULAR_RELEASE=PASS ASSETS_UNCHANGED=PASS STABLE_LATEST=PASS"
