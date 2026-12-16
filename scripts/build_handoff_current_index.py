@@ -62,8 +62,8 @@ def build():
             links.append("[" + safe(r["label"]) + "](" + name + ")")
         dates = [run("log", "-1", "--format=%ct", "--", "handoffs/" + doc).strip() for doc in documents]
         updated = datetime.fromtimestamp(max(int(d) for d in dates), timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M") if all(dates) else "미확인"
-        rows.append("| " + safe(p["title"]) + " | " + " · ".join(links) + " | "
-                    + updated + " | " + safe(p["status"]) + " | " + safe(p["next_action"]) + " |")
+        rows.append((updated, key, safe(p["title"]), links,
+                     safe(p["status"]), safe(p["next_action"])))
     changed = run("diff", "--name-only", baseline, "HEAD", "--", "handoffs/").splitlines()
     pending = sorted({Path(p).name for p in changed
                       if p.startswith("handoffs/") and p.endswith(".md")
@@ -71,20 +71,48 @@ def build():
                       and (ROOT / p).is_file()})
     for name in pending:
         document(name)
-    lines = [START, "# 인계서 최신 정본 인덱스", "",
-             "> 최신 정본은 명시적으로 검토·등록합니다. 새 인계서 게시와 업무 GPT 실제 적용·운영은 구분합니다. 업데이트 날짜는 등록된 정본·보완 문서의 마지막 Git 커밋 일시 중 최신값(KST)입니다.", "",
-             "| 관리 영역 | 최신 정본 및 보완 문서 | 마지막 문서 업데이트 (KST) | 현재 확인 상태 | 다음 조치 |",
-             "|---|---|---|---|---|", *rows, "",
-             "## 신규·변경 인계서 (정본 미분류)", ""]
-    if pending:
-        lines += ["새로 게시되었지만 정본으로 승격되지 않았습니다. 대체·보완 관계를 검토한 뒤 "
-                  "handoffs/current-index.json에 등록하세요.", ""]
-        lines += ["- [" + name + "](" + name + ") — 정본 미분류 / 실제 적용 미확인"
-                  for name in pending]
-    else:
-        lines += ["현재 정본 인덱스 생성 기준 이후 신규·변경 미분류 문서는 없습니다. "
-                  "새 문서는 정본 자동 승격 대신 이곳에 표시됩니다."]
-    lines += ["", "기존 인계서와 검증 기록은 아래의 작성 당시 이력을 보존합니다.", END]
+    groups = [
+        ("Viewer와 화면 관리", ("viewer-workflow-ledger", "viewer-skill-management",
+                            "viewer-joblist", "viewer-analyzer")),
+        ("분석과 지식", ("issue-analyzer-rca", "issue-analyzer-l1hub", "clpr-workspace-history",
+                      "recovery", "updater", "source-map")),
+        ("협업과 운영", ("l1hub-cowork", "job-mcp", "part-operation-agent", "control-center")),
+    ]
+    known = {k for _, keys in groups for k in keys}
+    groups.append(("기타", sorted(ids - known)))
+    by_id = {r[1]: r for r in rows}
+    primary = {p["id"]: p["primary"] for p in projects}
+    recent = sorted((r for r in rows if r[0] != "미확인"), reverse=True)[:3]
+    lines = [START, "# L1 업무 인계", "",
+             f"**최신 인계서 {len(rows)}개** · 등록 검토 대기 {len(pending)}개 · 한국 시간 기준", "",
+             "[Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)", "",
+             "## 최근 변경", ""]
+    for date, key, title, links, status, action in recent:
+        lines.append(f"- **{date[5:10].replace('-', '/')}**　[{title}]({primary[key]}) · {action}")
+    lines += ["", "> 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.", ""]
+    for heading, keys in groups:
+        entries = [by_id[k] for k in keys if k in by_id]
+        if not entries:
+            continue
+        lines += ["## " + heading, "", "| 업무 | 최신 인계서 |", "|---|---|"]
+        for _, _, title, links, _, _ in entries:
+            lines.append(f"| {title} | {links[0]} |")
+        if "viewer-workflow-ledger" in keys and "viewer-workflow-ledger" in primary:
+            filename = primary["viewer-workflow-ledger"]
+            lines += ["", f"**[Windows 인계서 원본 다운로드](https://github.com/wonhwipark/L1Work/raw/refs/heads/main/handoffs/{filename})** · [HTML과 ZIP](#viewer-다운로드)"]
+        lines += ["", "<details>", f"<summary>{heading} · 진행 상태와 다음 조치, 관련 문서</summary>", ""]
+        for date, _, title, links, status, action in entries:
+            lines += [f"**{title}** · {date}", "", f"- 상태　{status}", f"- 다음 조치　{action}"]
+            if links[1:]:
+                lines.append("- 관련 문서　" + " · ".join(links[1:]))
+            lines.append("")
+        lines += ["</details>", ""]
+    lines += ["## 등록 검토", "", "<details>",
+              f"<summary>미분류 문서 {len(pending)}개 보기</summary>", "",
+              "정본 미분류 / 실제 적용 미확인 · 검토 후 [인덱스](current-index.json)에 등록하세요.", ""]
+    for name in pending:
+        lines.append("- [" + name[:-3].replace("_", " ") + "](" + name + ")")
+    lines += ["", "</details>", "", END]
     original = README.read_text(encoding="utf-8")
     if original.count(START) != original.count(END) or original.count(START) > 1:
         raise ValueError("Invalid index markers")

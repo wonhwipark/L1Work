@@ -60,6 +60,15 @@ class HandoffIndexTests(unittest.TestCase):
         self.assertIn("정본 미분류 / 실제 적용 미확인", text)
         self.assertIn("[r0001](EXAMPLE_HANDOFF_r0001.md)", text)
 
+    def test_compact_index_keeps_status_and_related_links(self):
+        self.data["projects"][0]["related"] = [{"file":"EXAMPLE_HANDOFF_r0001.md","label":"참조"}]
+        self.save()
+        page = self.render()
+        self.assertIn("| Test project | [r0001]", page)
+        self.assertIn("[참조](EXAMPLE_HANDOFF_r0001.md)", page)
+        self.assertIn("다음 조치　검증", page)
+        self.assertEqual(page.count("<details>"), page.count("</details>"))
+
     def test_missing_file_rejected(self):
         self.data["projects"][0]["primary"] = "../missing.md"
         self.save()
