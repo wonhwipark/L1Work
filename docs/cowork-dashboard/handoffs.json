@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md",
+      "title": "L1 Workspace HTML 0.6.2 · Windows Claude Code 적용 인계서",
+      "published_on": "2026-12-16"
+    },
+    {
       "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
       "title": "Viewer r4 · Workflow 1.6.77 · Ledger 0.7.48 — Linux 설치 오케스트레이션 인계",
       "published_on": "2026-12-16"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_CLPR_WORKSPACE_ISSUE_HISTORY_INTAKE_HANDOFF_r0003_20261216_KST.md",
       "title": "반영된 CL·PR 목록의 Workspace 이슈 히스토리 편입 — 오케스트레이션 인계",
-      "published_on": "2026-12-16"
-    },
-    {
-      "filename": "COWORK_CLAUDE_HANDOFF_PUBLISH_PERMISSION_CHECK_r0001_20261216_KST.md",
-      "title": "CoWork 대화형 Claude Code — L1Work 인계서 게시 권한 검증",
       "published_on": "2026-12-16"
     }
   ]
