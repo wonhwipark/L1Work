@@ -58,6 +58,10 @@
       "primary_label": "HTML 0.6.2 · Windows 적용 r0004",
       "related": [
         {
+          "file": "L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md",
+          "label": "Linux Updater 설치 검증 r0005 (개발 후보)"
+        },
+        {
           "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
           "label": "이전 r4 설치 r0002"
         },
@@ -66,8 +70,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "인계서·HTML·ZIP 게시 / 실제 호스트 적용 미확인",
-      "next_action": "기존 Viewer 보존 후 별도 경로 적용·화면 점검"
+      "status": "HTML 0.6.2·Windows r0004 유지 / Updater v0.6.3 개발 후보·정식배포 보류",
+      "next_action": "r0005 P1 실제 Updater·Linux 인증 G0 및 격리 설치 검증"
     },
     {
       "id": "viewer-skill-management",
