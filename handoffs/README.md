@@ -7,8 +7,8 @@
 
 ## 최근 변경
 
+- **12/17**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · r0005 P1 실제 Updater·Linux 인증 G0 및 격리 설치 검증
 - **12/17**　[Source Map](L1_SOURCE_MAP_1500_UPDATER_INTEGRATED_HANDOFF_r0003_20261127_KST.md) · 보완 r0001 §7 계약 변경 4건 GPT 판정 후 G0-1 실행본 확인
-- **12/16**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · 기존 Viewer 보존 후 별도 경로 적용·화면 점검
 - **12/16**　[L1Hub · CoWork 셋업](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md) · 진입 브리프로 시작, §9.2 G0 7항목 조회
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
@@ -27,11 +27,11 @@
 <details>
 <summary>Viewer와 화면 관리 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**Viewer · Workflow · Ledger** · 2026-12-16 20:47
+**Viewer · Workflow · Ledger** · 2026-12-17 08:03
 
-- 상태　인계서·HTML·ZIP 게시 / 실제 호스트 적용 미확인
-- 다음 조치　기존 Viewer 보존 후 별도 경로 적용·화면 점검
-- 관련 문서　[이전 r4 설치 r0002](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md) · [패키지 출처 r0001](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
+- 상태　HTML 0.6.2·Windows r0004 유지 / Updater v0.6.3 개발 후보·정식배포 보류
+- 다음 조치　r0005 P1 실제 Updater·Linux 인증 G0 및 격리 설치 검증
+- 관련 문서　[Linux Updater 설치 검증 r0005 (개발 후보)](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md) · [이전 r4 설치 r0002](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md) · [패키지 출처 r0001](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
 
 **Viewer Skill Management** · 2026-11-30 11:53
 

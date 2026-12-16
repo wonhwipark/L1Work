@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md",
+      "title": "Viewer · Skill Updater Linux 설치·갱신 인계 r0005 (검증 후보)",
+      "published_on": "2026-12-17"
+    },
+    {
       "filename": "L1_SOURCE_MAP_MANAGEMENT_SLTE_SCOPE_BASE_MSC_HANDOFF_r0001_20261217_KST.md",
       "title": "L1 Source Map 관리 — 운영 4조건 반영 보완 인계",
       "published_on": "2026-12-17"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md",
       "title": "L1 Workspace HTML 0.6.2 · Windows Claude Code 적용 인계서",
-      "published_on": "2026-12-16"
-    },
-    {
-      "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
-      "title": "Viewer r4 · Workflow 1.6.77 · Ledger 0.7.48 — Linux 설치 오케스트레이션 인계",
       "published_on": "2026-12-16"
     }
   ]
