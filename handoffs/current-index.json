@@ -23,6 +23,10 @@
       "primary_label": "통합 r0003",
       "related": [
         {
+          "file": "L1_SOURCE_MAP_MANAGEMENT_SLTE_SCOPE_BASE_MSC_HANDOFF_r0001_20261217_KST.md",
+          "label": "운영 4조건 보완 r0001"
+        },
+        {
           "file": "L1_SOURCE_MAP_EXTRACTION_PILOT_HANDOFF_r0005_20261130_KST.md",
           "label": "추출 파일럿 r0005"
         },
@@ -36,7 +40,7 @@
         }
       ],
       "status": "리뷰 반영 인계 / 현장 전환 대기",
-      "next_action": "G0-1 실행본 확인 후 전환 수락"
+      "next_action": "보완 r0001 §7 계약 변경 4건 GPT 판정 후 G0-1 실행본 확인"
     },
     {
       "id": "viewer-analyzer",
