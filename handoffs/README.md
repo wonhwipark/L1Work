@@ -53,6 +53,8 @@
 
 신규 공개 인계서와 보완 문서는 이 폴더에 둡니다. [정본 인덱스 설정](current-index.json)에 문서·상태·다음 조치를 등록하고, 기존 문서와의 대체·보완 관계를 확인합니다. 공개·초안·현장 적용 상태는 각 문서의 확인 기록을 따릅니다.
 
+- **L1 Workspace HTML 0.6.2** · [Windows Claude Code 인계서 r0004](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · [단독 HTML](L1_Workspace_HTML_062_1216.html) · [통합 ZIP](l1-workspace-html_v0_6_2_1216.zip)
+  - 원본 MD에는 HTML이 내장되어 있습니다. GitHub에서 **Download raw file**로 저장하세요. Windows 적용 시 기존 Viewer는 그대로 보존합니다.
 - 공개 참고 자료 [MCP · Job-list 분석·복구 프롬프트 템플릿](../ho/MCP_JobList_Integrated_Analysis_Recovery_Prompt_r0002_PUBLIC_20261113.md)
 
 

@@ -50,16 +50,20 @@
     {
       "id": "viewer-workflow-ledger",
       "title": "Viewer · Workflow · Ledger",
-      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
-      "primary_label": "설치 오케스트레이션 r0002",
+      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md",
+      "primary_label": "HTML 0.6.2 · Windows 적용 r0004",
       "related": [
+        {
+          "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md",
+          "label": "이전 r4 설치 r0002"
+        },
         {
           "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md",
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "오케스트레이션 인계 / Linux 설치 NOT_RUN",
-      "next_action": "P1 읽기 전용 G0 회신 확인"
+      "status": "인계서·HTML·ZIP 게시 / 실제 호스트 적용 미확인",
+      "next_action": "기존 Viewer 보존 후 별도 경로 적용·화면 점검"
     },
     {
       "id": "viewer-skill-management",
