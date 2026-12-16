@@ -94,9 +94,9 @@ def build():
         entries = [by_id[k] for k in keys if k in by_id]
         if not entries:
             continue
-        lines += ["## " + heading, "", "| 업무 | 최신 인계서 |", "|---|---|"]
-        for _, _, title, links, _, _ in entries:
-            lines.append(f"| {title} | {links[0]} |")
+        lines += ["## " + heading, "", "| 업무 | 최신 인계서 | 파일명 |", "|---|---|---|"]
+        for _, key, title, links, _, _ in entries:
+            lines.append(f"| {title} | {links[0]} | `{primary[key]}` |")
         if "viewer-workflow-ledger" in keys and "viewer-workflow-ledger" in primary:
             filename = primary["viewer-workflow-ledger"]
             lines += ["", f"**[Windows 인계서 원본 다운로드](https://github.com/wonhwipark/L1Work/raw/refs/heads/main/handoffs/{filename})** · [HTML과 ZIP](#viewer-다운로드)"]
