@@ -27,7 +27,7 @@
 <details>
 <summary>Viewer와 화면 관리 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**Viewer · Workflow · Ledger** · 2026-12-17 08:19
+**Viewer · Workflow · Ledger** · 2026-12-17 20:29
 
 - 상태　HTML 0.6.2·Windows r0004 유지 / Viewer 0.6.4 격리 설치 PASS · 서비스 전환 별도
 - 다음 조치　r0006 정식 자산 확인 후 Viewer 대상 등록 여부 점검
