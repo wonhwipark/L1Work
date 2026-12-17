@@ -54,9 +54,13 @@
     {
       "id": "viewer-workflow-ledger",
       "title": "Viewer · Workflow · Ledger",
-      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md",
-      "primary_label": "Viewer · HTML 0.7.0 통합 적용 r0006",
+      "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md",
+      "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
+        {
+          "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md",
+          "label": "이전 0.7.0 통합 r0006"
+        },
         {
           "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md",
           "label": "이전 Windows HTML 0.6.2 적용 r0004"
@@ -78,8 +82,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "0.7.0 정식 Release 게시 및 공개 해시 검증 완료 · 사내 설치와 활성화 별도",
-      "next_action": "r0006에서 HTML 또는 Linux 경로를 선택하고 승인된 호스트의 대상 등록·운영 필드 확인"
+      "status": "정식 Release · 사내 연결 및 활성화 미실행",
+      "next_action": "r0007 §2 인증 경로·게시 도구·조회본 권한 확인"
     },
     {
       "id": "viewer-skill-management",
