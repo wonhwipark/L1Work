@@ -1,0 +1,24 @@
+name: Publish Viewer 0.6.4 stable
+on:
+  push:
+    branches: ['release/l1-viewer-064-stable-20261217']
+    paths: ['.github/workflows/viewer-064-stable-once.yml']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish stable Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: python3 .github/release-viewer-064/publish.py .github/release-viewer-064/l1-workspace-viewer_v0_6_4_1217.zip
