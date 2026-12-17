@@ -74,8 +74,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "HTML 0.6.2·Windows r0004 유지 / Viewer 0.6.4 격리 설치 PASS · 서비스 전환 별도",
-      "next_action": "r0006 정식 자산 확인 후 Viewer 대상 등록 여부 점검"
+      "status": "HTML 0.6.2·Windows r0004 유지 / Viewer 0.6.4 정식 Release Latest · 서비스 전환 별도",
+      "next_action": "r0006에 따라 승인된 호스트의 Viewer 대상 등록 여부 점검"
     },
     {
       "id": "viewer-skill-management",
