@@ -4,6 +4,8 @@
 
 설치 파일 배치(STAGED)와 운영 화면 전환(ACTIVE)을 분리한다. [r0005](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md)의 설치 전제와 순서를 아래 내용으로 갱신한다. Windows 단독 HTML은 [r0004](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md)를 유지한다. 정식 게시 여부는 [Latest](https://github.com/wonhwipark/L1Work/releases/latest)의 인덱스와 실제 자산으로 판정한다. 이 문서만으로 설치나 서비스 변경을 실행하지 않는다.
 
+[정식 Release Latest](https://github.com/wonhwipark/L1Work/releases/tag/public-skills-20261217-viewer-064)에 Viewer 0.6.4와 기존 17종을 게시했다. SHA256SUMS와 skill-index.json의 공개 다운로드를 확인했다. 호스트 설치 및 서비스 활성화는 별도다.
+
 ## 1. 설치 범위
 
 - l1-workspace-viewer_v0_6_4_1217.zip · 34,232 B · SHA-256 `890402d052ce956999de3f3687dca3a6e165dfb0c073001c0e2f874f21fc9f0f`
