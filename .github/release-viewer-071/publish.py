@@ -78,7 +78,7 @@ def main(z):
   check(len(expected)==22,'asset count')
   notes='Viewer 0.7.1 · 인증 화면 자동 갱신 및 Linux Sync Agent(기본 비활성). 별도 HTML은 오프라인 예시. 기존 17종 유지. 격리 설치·합성 API/복구·브라우저 자체시험. 사내 어댑터·설치·운영·독립 리뷰 NOT_RUN.\n'+asset+' SHA-256 '+digest+'\n'+html+' SHA-256 '+htmlsha
   check(run('api','repos/wonhwipark/CoWork-Skill-Collab/branches/main','--jq','.commit.sha')==z.with_name('head').read_text().strip(),'CoWork main moved')
-  run('release','create',tag,'-R',repo,'--draft','--target',run('rev-parse','HEAD'),'--title','L1 Skills · Viewer 0.7.1 · Dashboard + Linux Sync','--notes',notes,*map(str,sorted(d.iterdir())))
+  run('release','create',tag,'-R',repo,'--draft','--target',subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'--title','L1 Skills · Viewer 0.7.1 · Dashboard + Linux Sync','--notes',notes,*map(str,sorted(d.iterdir())))
   draft=next(x for x in json.loads(run('api','repos/'+repo+'/releases?per_page=100')) if x['tag_name']==tag)
   check(draft['draft'] and not draft['prerelease'],'draft state')
   match(draft,expected)
