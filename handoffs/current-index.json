@@ -5,16 +5,20 @@
     {
       "id": "updater",
       "title": "Knowledge Updater",
-      "primary": "L1_KNOWLEDGE_UPDATER_QWEN36_ANALYSIS_QUALITY_IMPLEMENTATION_HANDOFF_r0005_20261128_KST.md",
-      "primary_label": "r0005",
+      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0005_20261218_KST.md",
+      "primary_label": "정본 통합 r0005 · R3 13건 반영",
       "related": [
+        {
+          "file": "L1_KNOWLEDGE_UPDATER_QWEN36_ANALYSIS_QUALITY_IMPLEMENTATION_HANDOFF_r0005_20261128_KST.md",
+          "label": "Source Map·Qwen 기존 실행 인계 r0005"
+        },
         {
           "file": "L1_KNOWLEDGE_UPDATER_QWEN36_EXECUTION_REFERENCE_r0005_20261128_KST.md",
           "label": "실행 참조"
         }
       ],
-      "status": "인계 / G0 대기",
-      "next_action": "실제 진입점·SHA 확인"
+      "status": "개정 인계 / R3 REVISE 반영 / G0·실행 미확인, 운영 쓰기 HOLD",
+      "next_action": "r0005 §11A G0-1 실제 실행본 지문 읽기 전용 확인"
     },
     {
       "id": "source-map",
