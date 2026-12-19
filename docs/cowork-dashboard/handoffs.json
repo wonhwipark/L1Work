@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_ISSUE_ANALYZER_REPORT_RCA_CHECKLIST_HANDOFF_r0002_20261219_KST.md",
+      "title": "Issue Analyzer 보고서·인과 역추적 개선 체크리스트",
+      "published_on": "2026-12-19"
+    },
+    {
       "filename": "L1_ISSUE_ANALYZER_REPORT_RCA_CHECKLIST_HANDOFF_r0001_20261219_KST.md",
       "title": "Issue Analyzer 보고서·인과 역추적 개선 체크리스트",
       "published_on": "2026-12-19"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md",
       "title": "L1 Workspace 0.7.1 적용 인계 · HTML 자동 갱신과 Linux Sync Agent",
-      "published_on": "2026-12-18"
-    },
-    {
-      "filename": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md",
-      "title": "Viewer 0.7.0 및 단독 HTML 0.7.0 적용 인계서",
       "published_on": "2026-12-18"
     }
   ]
