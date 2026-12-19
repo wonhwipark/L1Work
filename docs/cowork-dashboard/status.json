@@ -5,14 +5,14 @@
     "windows_stage1": "기록 미관측"
   },
   "counts": {
-    "projects": 10,
-    "receipts": 14,
-    "requests": 19,
-    "reviews": 14,
-    "works": 10
+    "projects": 11,
+    "receipts": 46,
+    "requests": 55,
+    "reviews": 47,
+    "works": 11
   },
   "cutover": "GitHub LIVE (호스트 보고 수용)",
-  "generated_at": "2026-11-20T23:05:57Z",
+  "generated_at": "2026-12-19T00:02:05Z",
   "handoffs": [
     {
       "id": "msc-b-viewer",
@@ -26,7 +26,7 @@
     }
   ],
   "schema": "COWORK_PUBLIC_STATUS_V1",
-  "snapshot_date": "2026-11-21",
+  "snapshot_date": "2026-12-19",
   "source": "APPROVED_AGGREGATE_ONLY",
   "sync_mode": "MANUAL_ALLOWLIST",
   "work_cards": [
@@ -75,12 +75,12 @@
       "title": "업무 자동화 후보"
     },
     {
-      "action_kind": "OTHER",
+      "action_kind": "BLOCKED",
       "category": "knowledge-design",
       "next_action": "실행 환경 확인 후 설계 검증",
       "owner": "GPT",
       "phase_index": 0,
-      "phase_label": "단계 미확인",
+      "phase_label": "검증 게이트 대기",
       "review_label": "독립 리뷰 증거 미검증",
       "test_label": "자체시험 기록 · 별도 검증",
       "title": "지식 구조 설계"
