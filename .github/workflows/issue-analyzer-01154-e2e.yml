@@ -1,4 +1,4 @@
-name: Publish Issue Analyzer 0.11.54 E2E only
+name: Publish Issue Analyzer 0.11.54 E2E only - corrected package
 on:
   push:
     branches: ['release/issue-analyzer-01154-e2e-20261219']
