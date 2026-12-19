@@ -4,7 +4,7 @@ repo='wonhwipark/L1Work'
 tag='issue-analyzer-v0.11.54-e2e-20261219'
 source=Path('.github/release-issue-analyzer-01151/issue-analyzer_v0_11_51_1219_development.zip')
 source_sha='4217bcb6bf557de47d7ae7cc8732515ec3b17343e9d85756a9e3634d08c766d5'
-asset='issue-analyzer_v0_11_54_1219_development.zip'
+asset='issue-analyzer_v0_11_54_1219.zip'
 base_tag='public-skills-20261218-viewer-071'
 index_sha='d8b2f6fcfd3715b2661a9589bd90d8cba07540dce7ce7169d4f9e95f05c26748'
 out=Path(os.environ['RUNNER_TEMP'])/'ia54'
@@ -39,6 +39,7 @@ def build():
         old=stem+'_v0_11_51.md';new=stem+'_v0_11_54.md'
         check(old in d and new not in d,'notes path')
         d[new]=d[stem+'.md']
+        del d[old]
     m=json.loads(d['.skill-release.json']);m['version']='0.11.54'
     d['.skill-release.json']=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
     # The prior build timestamp remains source provenance, not a claim of a new functional build.
@@ -47,7 +48,7 @@ def build():
     d['PACKAGE_CONTENTS.sha256']=''.join(digest(b)+'  '+n+'\n' for n,b in sorted(d.items()) if n!='PACKAGE_CONTENTS.sha256').encode()
     verify(d,'0.11.54')
     for n,b in original.items():
-        if n not in allowed|{'.skill-release.json','PACKAGE_CONTENTS.sha256'}:check(d[n]==b,'unexpected change '+n)
+        if n not in allowed|{'.skill-release.json','PACKAGE_CONTENTS.sha256','RELEASE_NOTES_v0_11_51.md','VALIDATION_v0_11_51.md'}:check(d[n]==b,'unexpected change '+n)
         if n.endswith('.py') and n in allowed:check(d[n]==b.replace(b'0.11.51',b'0.11.54'),'functional change '+n)
     out.mkdir()
     z=out/asset
