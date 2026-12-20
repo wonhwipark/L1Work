@@ -113,6 +113,10 @@
       "primary_label": "보고서·인과 역추적 체크리스트 r0002 · 기준선·산출물 보존·단계 게이트 보강",
       "related": [
         {
+          "file": "L1_ISSUE_ANALYZER_NUMERIC_DIAGNOSIS_HANDOFF_r0001_20261221_KST.md",
+          "label": "숫자 진단 r0001 · 7-2와 1-D만 확인"
+        },
+        {
           "file": "L1_ISSUE_ANALYZER_REPORT_RCA_CHECKLIST_HANDOFF_r0001_20261219_KST.md",
           "label": "이전 체크리스트 r0001"
         },
