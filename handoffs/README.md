@@ -173,6 +173,11 @@
 
 <!-- END HANDOFF_CURRENT_INDEX -->
 
+## SRS / HLD 공통 작성 양식
+
+- [SRS/HLD 양식 패키지](SRS_HLD_TEMPLATES/README.md) · [SRS 기본 양식](SRS_HLD_TEMPLATES/SRS_template.md) · [HLD v1.0 공식 기준 양식](SRS_HLD_TEMPLATES/HLD_template.md) · [HLD v1.1-modified 비교본](SRS_HLD_TEMPLATES/HLD_template_v1.1_modified.md)
+- 빈 공통 양식만 게시하며 Feature 설계·실행 인계와 분리. v1.1-modified는 기본 양식으로 승인되지 않은 비교본.
+
 ## Viewer 다운로드
 
 - **L1 Workspace HTML 0.6.2** · [Windows Claude Code 인계서 r0004](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · [단독 HTML](https://github.com/wonhwipark/L1Work/raw/refs/heads/main/handoffs/L1_Workspace_HTML_062_1216.html) · [통합 ZIP](https://github.com/wonhwipark/L1Work/raw/refs/heads/main/handoffs/l1-workspace-html_v0_6_2_1216.zip)
