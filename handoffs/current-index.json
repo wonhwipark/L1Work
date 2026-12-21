@@ -257,6 +257,15 @@
       ],
       "status": "오케스트레이션 인계 / Preview-only, 쓰기 BLOCKED / 현장 NOT_RUN",
       "next_action": "P1 읽기 전용 G0 회신 확인"
+    },
+    {
+      "id": "l1-tx-overview",
+      "title": "L1 TX 기술 공유",
+      "primary": "L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md",
+      "primary_label": "L1 TX Overview v0.1 · HTML 원본",
+      "related": [],
+      "status": "공유 초안 게시 / 실제 소스·단말 검증 NOT_RUN",
+      "next_action": "HTML 다운로드 후 브라우저에서 검토"
     }
   ]
 }
