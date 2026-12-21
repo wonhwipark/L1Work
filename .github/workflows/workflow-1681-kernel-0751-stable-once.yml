@@ -1,0 +1,39 @@
+name: Publish Workflow 1.6.81 and Kernel 0.7.51 stable
+on:
+  push:
+    branches: ['release/l1-workflow-1681-kernel-0751-stable-20261222']
+    paths: ['.github/workflows/workflow-1681-kernel-0751-stable-once.yml']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Kernel suite and Workflow 1.6.80 integration
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2
+          export PATH="$RUNNER_TEMP/venv/bin:$PATH"
+          python3 .github/release-workflow-1681-kernel-0751/verify.py
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified commit and redownload Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/release-workflow-1681-kernel-0751/publish.py .github/release-workflow-1681-kernel-0751
