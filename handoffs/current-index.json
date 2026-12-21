@@ -5,9 +5,13 @@
     {
       "id": "updater",
       "title": "Knowledge Updater",
-      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0007_20261219_KST.md",
-      "primary_label": "정본 통합 r0007 · 출처 class 권위 상한 렌더 강제 반영",
+      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0008_20261222_KST.md",
+      "primary_label": "정본 통합 r0008 · L1 도메인 관계 7종 및 슬롯 충족률 측정",
       "related": [
+        {
+          "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0007_20261219_KST.md",
+          "label": "이전 정본 통합 r0007 · 출처 class 권위 상한 렌더 강제 반영"
+        },
         {
           "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0006_20261218_KST.md",
           "label": "이전 정본 통합 r0006 · 대화형 검토 6건 반영"
@@ -26,7 +30,7 @@
         }
       ],
       "status": "개정 인계 / R3 REVISE + r0005·r0006 대화형 검토 반영 / G0·실행 미확인, 운영 쓰기 HOLD",
-      "next_action": "r0007 §11A G0-1 실제 실행본 지문 읽기 전용 확인"
+      "next_action": "G0-1 전달 후 G0-2에서 관계 7종 슬롯 충족률(SFR·RR) 숫자 실측 회신"
     },
     {
       "id": "source-map",
