@@ -5,9 +5,13 @@
     {
       "id": "updater",
       "title": "Knowledge Updater",
-      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0008_20261222_KST.md",
-      "primary_label": "정본 통합 r0008 · L1 도메인 관계 7종 및 슬롯 충족률 측정",
+      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0009_20261223_KST.md",
+      "primary_label": "정본 통합 r0009 · Viewer 읽기용 설명",
       "related": [
+        {
+          "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0008_20261222_KST.md",
+          "label": "이전 정본 통합 r0008 · L1 도메인 관계 7종 및 슬롯 충족률 측정"
+        },
         {
           "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0007_20261219_KST.md",
           "label": "이전 정본 통합 r0007 · 출처 class 권위 상한 렌더 강제 반영"
@@ -29,8 +33,8 @@
           "label": "실행 참조"
         }
       ],
-      "status": "개정 인계 / R3 REVISE + r0005·r0006 대화형 검토 반영 / G0·실행 미확인, 운영 쓰기 HOLD",
-      "next_action": "G0-1 전달 후 G0-2에서 관계 7종 슬롯 충족률(SFR·RR) 숫자 실측 회신"
+      "status": "설계 판정 완료 · 실제 미리보기 NOT_RUN · 정본 갱신 및 운영 승격 HOLD",
+      "next_action": "자주 보는 기존 문서 1건으로 저장 없이 읽기용 설명을 시험하고 이해도 3문항 확인"
     },
     {
       "id": "source-map",
