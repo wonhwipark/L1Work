@@ -1,0 +1,35 @@
+name: Publish Issue Analyzer 0.11.58 stable
+on:
+  push:
+    branches: ['release/issue-analyzer-01158-stable-20261223']
+    paths: ['.github/workflows/issue-analyzer-01158-stable-once.yml']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify staged package and run regression
+        run: python3 .github/release-issue-analyzer-01158-stable/verify.py
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified commit and redownload Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/release-issue-analyzer-01158-stable/publish.py .github/release-issue-analyzer-01158-stable
