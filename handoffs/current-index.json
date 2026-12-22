@@ -162,16 +162,20 @@
     {
       "id": "job-mcp",
       "title": "Job-list · Agent MCP",
-      "primary": "L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md",
-      "primary_label": "공통 E2E r0002",
+      "primary": "L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md",
+      "primary_label": "v0.4.40 Once·MCP 조회 디버깅 및 수정 r0001",
       "related": [
+        {
+          "file": "L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md",
+          "label": "공통 E2E r0002"
+        },
         {
           "file": "L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md",
           "label": "기존 전문 스킬 r0001"
         }
       ],
-      "status": "통합 실행 인계 / 현장 G0 대기",
-      "next_action": "실제 Runner·LLM·MCP 계약 및 기존 결과 확인"
+      "status": "v0.4.40 설치·완료 보고 / Agent 응답 정합성 UNKNOWN / 진단·수정 인계",
+      "next_action": "기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정"
     },
     {
       "id": "control-center",
@@ -270,11 +274,16 @@
     {
       "id": "issue-analyzer-core-drift",
       "title": "Issue Analyzer · Core Drift 진단",
-      "primary": "L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md",
-      "primary_label": "Job List v0.4.40 · 진단 인계 공개 r0003",
-      "related": [],
-      "status": "정식 Latest Release 및 원격 검증 PASS / 현장 설치·실행 NOT_RUN / 독립 리뷰 대기",
-      "next_action": "기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회"
+      "primary": "L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md",
+      "primary_label": "사내 변경 통합·안전 갱신 r0001",
+      "related": [
+        {
+          "file": "L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md",
+          "label": "Job List v0.4.40 · 진단 인계 공개 r0003"
+        }
+      ],
+      "status": "현장 관측 기반 통합 인계 / 영수증 정합성 미확인 / 실제 통합·설치 NOT_RUN",
+      "next_action": "활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증"
     }
   ]
 }

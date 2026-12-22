@@ -7,9 +7,9 @@
 
 ## 최근 변경
 
-- **12/23**　[Issue Analyzer · Core Drift 진단](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md) · 기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회
+- **12/23**　[Job-list · Agent MCP](L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md) · 기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정
+- **12/23**　[Issue Analyzer · Core Drift 진단](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) · 활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
 - **12/22**　[L1 TX 기술 공유](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) · HTML 다운로드 후 브라우저에서 검토
-- **12/22**　[Operations Agent · 공개 설계](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md) · 사내 담당 모듈 갱신 후 r0009 §4로 제목 초안 작성; Agent G0a 별도
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -107,7 +107,7 @@
 | 업무 | 최신 인계서 | 파일명 |
 |---|---|---|
 | L1Hub · CoWork 셋업 | [통합 셋업 r0011](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md) | `L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md` |
-| Job-list · Agent MCP | [공통 E2E r0002](L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md) | `L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md` |
+| Job-list · Agent MCP | [v0.4.40 Once·MCP 조회 디버깅 및 수정 r0001](L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md) | `L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md` |
 | Operations Agent · 공개 설계 | [공개 r0009 · 연간 업무목표 제목 작성 가이드](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md) | `L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md` |
 | Project Control Center | [구축 r0001](L1_PROJECT_CONTROL_CENTER_WORK_GPT_HANDOFF_r0001_20261128_KST.md) | `L1_PROJECT_CONTROL_CENTER_WORK_GPT_HANDOFF_r0001_20261128_KST.md` |
 
@@ -120,11 +120,11 @@
 - 다음 조치　진입 브리프로 시작, §9.2 G0 7항목 조회
 - 관련 문서　[사내 Claude Code 진입 브리프 r0001](L1_COWORK_INHOUSE_CLAUDE_ENTRY_BRIEF_r0001_20261216_KST.md) · [Windows OpenCode 위임 r0002](L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md)
 
-**Job-list · Agent MCP** · 2026-12-10 08:42
+**Job-list · Agent MCP** · 2026-12-23 07:30
 
-- 상태　통합 실행 인계 / 현장 G0 대기
-- 다음 조치　실제 Runner·LLM·MCP 계약 및 기존 결과 확인
-- 관련 문서　[기존 전문 스킬 r0001](L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md)
+- 상태　v0.4.40 설치·완료 보고 / Agent 응답 정합성 UNKNOWN / 진단·수정 인계
+- 다음 조치　기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정
+- 관련 문서　[공통 E2E r0002](L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md) · [기존 전문 스킬 r0001](L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md)
 
 **Operations Agent · 공개 설계** · 2026-12-22 07:14
 
@@ -143,16 +143,17 @@
 
 | 업무 | 최신 인계서 | 파일명 |
 |---|---|---|
-| Issue Analyzer · Core Drift 진단 | [Job List v0.4.40 · 진단 인계 공개 r0003](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md` |
+| Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
 
 <details>
 <summary>기타 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**Issue Analyzer · Core Drift 진단** · 2026-12-23 07:16
+**Issue Analyzer · Core Drift 진단** · 2026-12-23 07:30
 
-- 상태　정식 Latest Release 및 원격 검증 PASS / 현장 설치·실행 NOT_RUN / 독립 리뷰 대기
-- 다음 조치　기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회
+- 상태　현장 관측 기반 통합 인계 / 영수증 정합성 미확인 / 실제 통합·설치 NOT_RUN
+- 다음 조치　활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
+- 관련 문서　[Job List v0.4.40 · 진단 인계 공개 r0003](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md)
 
 **L1 TX 기술 공유** · 2026-12-22 08:28
 
