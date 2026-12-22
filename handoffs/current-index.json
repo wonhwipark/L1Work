@@ -266,6 +266,15 @@
       "related": [],
       "status": "공유 초안 게시 / 실제 소스·단말 검증 NOT_RUN",
       "next_action": "HTML 다운로드 후 브라우저에서 검토"
+    },
+    {
+      "id": "issue-analyzer-core-drift",
+      "title": "Issue Analyzer · Core Drift 진단",
+      "primary": "L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md",
+      "primary_label": "Job List v0.4.40 · 진단 인계 공개 r0003",
+      "related": [],
+      "status": "정식 Latest Release 및 원격 검증 PASS / 현장 설치·실행 NOT_RUN / 독립 리뷰 대기",
+      "next_action": "기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회"
     }
   ]
 }

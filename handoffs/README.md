@@ -1,15 +1,15 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 15개** · 등록 검토 대기 26개 · 한국 시간 기준
+**최신 인계서 16개** · 등록 검토 대기 26개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 변경
 
+- **12/23**　[Issue Analyzer · Core Drift 진단](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md) · 기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회
 - **12/22**　[L1 TX 기술 공유](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) · HTML 다운로드 후 브라우저에서 검토
 - **12/22**　[Operations Agent · 공개 설계](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md) · 사내 담당 모듈 갱신 후 r0009 §4로 제목 초안 작성; Agent G0a 별도
-- **12/22**　[Knowledge Updater](L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0008_20261222_KST.md) · G0-1 전달 후 G0-2에서 관계 7종 슬롯 충족률(SFR·RR) 숫자 실측 회신
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -143,10 +143,16 @@
 
 | 업무 | 최신 인계서 | 파일명 |
 |---|---|---|
+| Issue Analyzer · Core Drift 진단 | [Job List v0.4.40 · 진단 인계 공개 r0003](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
 
 <details>
 <summary>기타 · 진행 상태와 다음 조치, 관련 문서</summary>
+
+**Issue Analyzer · Core Drift 진단** · 2026-12-23 07:16
+
+- 상태　정식 Latest Release 및 원격 검증 PASS / 현장 설치·실행 NOT_RUN / 독립 리뷰 대기
+- 다음 조치　기존 예약 갱신 후 고정 Job ID의 결과·영수증 읽기 전용 조회
 
 **L1 TX 기술 공유** · 2026-12-22 08:28
 
