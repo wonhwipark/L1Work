@@ -5,9 +5,17 @@
     {
       "id": "updater",
       "title": "Knowledge Updater",
-      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0011_20261223_KST.md",
-      "primary_label": "정본 통합 r0011 · 경량 LLM 읽기 시험",
+      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0012_20261224_KST.md",
+      "primary_label": "정본 통합 r0012 · 읽기 미리보기",
       "related": [
+        {
+          "file": "L1_KNOWLEDGE_READING_PREVIEW_GUIDE_r0012_20261224_KST.md",
+          "label": "한 쪽 실행 안내 r0012 · 읽기 미리보기 1건"
+        },
+        {
+          "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0011_20261223_KST.md",
+          "label": "이전 정본 통합 r0011 · R4 지적 반영"
+        },
         {
           "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0010_20261223_KST.md",
           "label": "이전 정본 통합 r0010 · 독립 리뷰 R4 대상"
@@ -41,8 +49,8 @@
           "label": "실행 참조"
         }
       ],
-      "status": "r0010 독립 리뷰 REVISE 반영 · r0011 추가 리뷰 및 1건 시험 NOT_RUN · 정본 승격 HOLD",
-      "next_action": "§11P 1단계에서 모델 서버의 기록 여부와 출력 한도부터 확인하고 불명확하면 호출 없이 종료"
+      "status": "기존 1건 조건부 허용 · 실제 시험 NOT_RUN · Viewer 연동과 보관은 후속 검토",
+      "next_action": "한 쪽 실행 안내로 무저장 근거 확인 후 한 동작의 가독성과 오류·누락 점검"
     },
     {
       "id": "source-map",
