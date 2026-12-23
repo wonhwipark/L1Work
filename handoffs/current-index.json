@@ -5,9 +5,13 @@
     {
       "id": "updater",
       "title": "Knowledge Updater",
-      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0009_20261223_KST.md",
-      "primary_label": "정본 통합 r0009 · Viewer 읽기용 설명",
+      "primary": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0010_20261223_KST.md",
+      "primary_label": "정본 통합 r0010 · 경량 LLM 읽기용 설명",
       "related": [
+        {
+          "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0009_20261223_KST.md",
+          "label": "이전 정본 통합 r0009 · 지식 본문 가독성 판정"
+        },
         {
           "file": "L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0008_20261222_KST.md",
           "label": "이전 정본 통합 r0008 · L1 도메인 관계 7종 및 슬롯 충족률 측정"
@@ -33,8 +37,8 @@
           "label": "실행 참조"
         }
       ],
-      "status": "설계 판정 완료 · 실제 미리보기 NOT_RUN · 정본 갱신 및 운영 승격 HOLD",
-      "next_action": "자주 보는 기존 문서 1건으로 저장 없이 읽기용 설명을 시험하고 이해도 3문항 확인"
+      "status": "1건 무저장 시험 설계 · 실제 생성과 독자 평가 NOT_RUN · 정본 승격 HOLD",
+      "next_action": "§11P에 따라 기존 문서 1건의 무저장 가능 여부부터 확인하고 기능·조건·예외를 최대 3회로 설명"
     },
     {
       "id": "source-map",
