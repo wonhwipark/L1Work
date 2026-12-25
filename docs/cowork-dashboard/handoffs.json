@@ -2,19 +2,19 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
-      "filename": "L1_ISSUE_ANALYZER_NUMERIC_DIAGNOSIS_HANDOFF_r0001_20261221_KST.md",
-      "title": "Issue Analyzer 숫자 진단 · 7-2와 1-D",
-      "published_on": "2026-12-21"
+      "filename": "L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0001_20261225_KST.md",
+      "title": "L1 code-analyzer 0.15.9 실제 코드 측정 질문지 r0001 (숫자 회신)",
+      "published_on": "2026-12-25"
     },
     {
-      "filename": "L1_ISSUE_ANALYZER_REPORT_RCA_CHECKLIST_HANDOFF_r0002_20261219_KST.md",
-      "title": "Issue Analyzer 보고서·인과 역추적 개선 체크리스트",
-      "published_on": "2026-12-19"
+      "filename": "L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md",
+      "title": "Job List v0.4.40 · Once 및 MCP 결과 조회 디버깅/수정 인계",
+      "published_on": "2026-12-23"
     },
     {
-      "filename": "L1_ISSUE_ANALYZER_REPORT_RCA_CHECKLIST_HANDOFF_r0001_20261219_KST.md",
-      "title": "Issue Analyzer 보고서·인과 역추적 개선 체크리스트",
-      "published_on": "2026-12-19"
+      "filename": "L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md",
+      "title": "Issue Analyzer v0.11.52 → v0.11.58 사내 변경 통합 및 안전 갱신 인계",
+      "published_on": "2026-12-23"
     }
   ]
 }

@@ -1,7 +1,7 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 16개** · 등록 검토 대기 26개 · 한국 시간 기준
+**최신 인계서 16개** · 등록 검토 대기 27개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
@@ -120,7 +120,7 @@
 - 다음 조치　진입 브리프로 시작, §9.2 G0 7항목 조회
 - 관련 문서　[사내 Claude Code 진입 브리프 r0001](L1_COWORK_INHOUSE_CLAUDE_ENTRY_BRIEF_r0001_20261216_KST.md) · [Windows OpenCode 위임 r0002](L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md)
 
-**Job-list · Agent MCP** · 2026-12-23 07:30
+**Job-list · Agent MCP** · 2026-12-23 07:31
 
 - 상태　v0.4.40 설치·완료 보고 / Agent 응답 정합성 UNKNOWN / 진단·수정 인계
 - 다음 조치　기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정
@@ -149,7 +149,7 @@
 <details>
 <summary>기타 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**Issue Analyzer · Core Drift 진단** · 2026-12-23 07:30
+**Issue Analyzer · Core Drift 진단** · 2026-12-23 07:31
 
 - 상태　현장 관측 기반 통합 인계 / 영수증 정합성 미확인 / 실제 통합·설치 NOT_RUN
 - 다음 조치　활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
@@ -165,13 +165,14 @@
 ## 등록 검토
 
 <details>
-<summary>미분류 문서 26개 보기</summary>
+<summary>미분류 문서 27개 보기</summary>
 
 정본 미분류 / 실제 적용 미확인 · 검토 후 [인덱스](current-index.json)에 등록하세요.
 
 - [COWORK CLAUDE HANDOFF PUBLISH PERMISSION CHECK r0001 20261216 KST](COWORK_CLAUDE_HANDOFF_PUBLISH_PERMISSION_CHECK_r0001_20261216_KST.md)
 - [L1 CHANNEL RECOVERY LOW LLM INTEGRATED DESIGN HANDOFF r0015 20261202 KST](L1_CHANNEL_RECOVERY_LOW_LLM_INTEGRATED_DESIGN_HANDOFF_r0015_20261202_KST.md)
 - [L1 CLEANUP CROSS PLATFORM INTEGRATION ONESHOT r0002 20261202 KST](L1_CLEANUP_CROSS_PLATFORM_INTEGRATION_ONESHOT_r0002_20261202_KST.md)
+- [L1 CODE ANALYZER REALCODE MEASUREMENT QUESTIONS HANDOFF r0001 20261225 KST](L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0001_20261225_KST.md)
 - [L1 COWORK WINDOWS LINUX SETUP HANDOFF r0003 20261204 KST](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0003_20261204_KST.md)
 - [L1 COWORK WINDOWS LINUX SETUP HANDOFF r0004 20261204 KST](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0004_20261204_KST.md)
 - [L1 COWORK WINDOWS LINUX SETUP HANDOFF r0005 20261204 KST](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0005_20261204_KST.md)
