@@ -65,8 +65,10 @@ def build():
         rows.append((updated, key, safe(p["title"]), links,
                      safe(p["status"]), safe(p["next_action"])))
     changed = run("diff", "--name-only", baseline, "HEAD", "--", "handoffs/").splitlines()
+    # Only top-level handoffs/*.md are handoffs (same rule as the workflow trigger
+    # and build_handoff_history.py); files in subfolders such as templates are skipped.
     pending = sorted({Path(p).name for p in changed
-                      if p.startswith("handoffs/") and p.endswith(".md")
+                      if Path(p).parent == Path("handoffs") and p.endswith(".md")
                       and Path(p).name not in included and Path(p).name != "README.md"
                       and (ROOT / p).is_file()})
     for name in pending:

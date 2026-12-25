@@ -60,6 +60,16 @@ class HandoffIndexTests(unittest.TestCase):
         self.assertIn("정본 미분류 / 실제 적용 미확인", text)
         self.assertIn("[r0001](EXAMPLE_HANDOFF_r0001.md)", text)
 
+    def test_subfolder_documents_ignored(self):
+        (self.root / "handoffs/TEMPLATES").mkdir()
+        (self.root / "handoffs/TEMPLATES/HLD_template.md").write_text("# Template\n")
+        (self.root / "handoffs/EXAMPLE_HANDOFF_r0002.md").write_text("# New\n")
+        subprocess.run(["git","add","."], cwd=self.root, check=True)
+        subprocess.run(["git","commit","-qm","template"], cwd=self.root, check=True)
+        text = self.render()
+        self.assertNotIn("HLD_template", text)
+        self.assertIn("EXAMPLE_HANDOFF_r0002.md", text)
+
     def test_compact_index_keeps_status_and_related_links(self):
         self.data["projects"][0]["related"] = [{"file":"EXAMPLE_HANDOFF_r0001.md","label":"참조"}]
         self.save()
