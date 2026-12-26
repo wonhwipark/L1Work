@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261226-job-list-0444",
+  "title": "L1 Skills - job-list 0.4.44",
+  "notes": "Linux Once · JOB-20261226-JOB-READBACK-V0444-01\nv0.4.40 진단 결과의 영수증, 실행 이력과 무결성을 읽기 전용으로 대조합니다. job-result-read로 LOCAL, Q01~Q11, C1~C6을 조회하세요. 이전 요청을 재등록하거나 대기 건을 강제 종료하지 않습니다. 사내 설치, 실제 MCP, 독립 리뷰는 NOT_RUN입니다. 로컬 격리 시험 32건 통과. 만료 2027-01-31 23:59:59 KST.\njob-list_v0_4_44_1226.zip SHA-256 9a1bbaf727057dc43e3a5f641bc2009f46febe5d56395bf85983cf8abfb7d4fd",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.44",
+      "zip": "job-list_v0_4_44_1226.zip",
+      "sha256": "9a1bbaf727057dc43e3a5f641bc2009f46febe5d56395bf85983cf8abfb7d4fd"
+    }
+  ]
+}
