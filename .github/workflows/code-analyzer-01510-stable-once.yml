@@ -1,0 +1,35 @@
+name: Publish Code Analyzer 0.15.10 stable
+on:
+  push:
+    branches: ['release/code-analyzer-01510-stable-20261226']
+    paths: ['.github/workflows/code-analyzer-01510-stable-once.yml']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify staged package, run regression and clean install
+        run: python3 .github/release-code-analyzer-01510-stable/verify.py
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified commit and redownload Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/release-code-analyzer-01510-stable/publish.py .github/release-code-analyzer-01510-stable
