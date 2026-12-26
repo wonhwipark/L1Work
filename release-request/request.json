@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261226-l1-cleanup-0139",
+  "title": "L1 Skills - l1-cleanup 0.13.9",
+  "notes": "l1-cleanup 0.13.9 (from 0.13.8). SKILL.md를 짧은 진입 지침으로 줄이고(57.6KB→6.2KB), 검토 필요 항목에 실제 크기를 표시하고, 보고서 버전 표기를 바로잡았습니다. OpenCode 세션 정리의 기본 보존일은 60일에서 15일(최소 14일)로 바뀌었고, 첫 실행은 미리보기만 하며 opencode-clean --approve --confirm APPROVE_OPENCODE_SESSION_CLEANUP 로 한 번 승인한 뒤 자동 정리합니다. 이미 저장된 정책의 보존일은 바뀌지 않습니다. 게시 실행에서 Linux 시험을 0.13.8과 비교해 새 실패가 없어야 게시합니다. NOT_RUN: Windows 실행, 실제 OpenCode 세션 삭제, 업무 호스트 설치·E2E. l1-cleanup_v0_13_9_1226.zip SHA-256 fb0d266c94ad44d9d8b7a11951e39611da2d72b4b48555aced74bd878c531c22",
+  "updates": [
+    {
+      "skill": "l1-cleanup",
+      "version": "0.13.9",
+      "zip": "l1-cleanup_v0_13_9_1226.zip",
+      "sha256": "fb0d266c94ad44d9d8b7a11951e39611da2d72b4b48555aced74bd878c531c22"
+    }
+  ]
+}
