@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261226-job-list-0445",
+  "title": "L1 Skills - job-list 0.4.45",
+  "notes": "Linux Once · JOB-20261226-CA-Q9-RECHECK-03\nHOME 조회 실패 시 검증된 정규 설치 위치에서 프로세스 홈을 복구합니다. v0.4.43의 Q9 실행 흔적이나 대기 건이 있으면 WAIT 6으로 보류합니다. job-result-read로 결과를 조회하세요. 로컬 격리 시험 39건 통과. 사내 설치, 실제 MCP, 독립 리뷰 NOT_RUN. 만료 2027-01-31 23:59:59 KST.\njob-list_v0_4_45_1226.zip SHA-256 028eda88a29459c3c76968f86741519441814a175a7c76121890b37791d777c6",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.45",
+      "zip": "job-list_v0_4_45_1226.zip",
+      "sha256": "028eda88a29459c3c76968f86741519441814a175a7c76121890b37791d777c6"
+    }
+  ]
+}
