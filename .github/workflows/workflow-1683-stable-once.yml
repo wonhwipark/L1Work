@@ -1,0 +1,38 @@
+name: Publish Fix Workflow 1.6.83 stable
+on:
+  push:
+    branches: ['release/l1-workflow-1683-stable-20261226']
+    paths: ['.github/workflows/workflow-1683-stable-once.yml']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and compare full test results with 1.6.81
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2
+          "$RUNNER_TEMP/venv/bin/python" .github/release-workflow-1683/verify.py
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified commit and redownload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/release-workflow-1683/publish.py .github/release-workflow-1683
