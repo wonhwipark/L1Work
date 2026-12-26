@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261226-job-list-0442",
+  "title": "L1 Skills - job-list 0.4.42",
+  "notes": "job-list 0.4.42 (from 0.4.40). 번들 요청을 code-analyzer Q9 재확인(JOB-20261226-CA-Q9-RECHECK-01) 하나로 바꿨습니다. 읽기 전용, 1회 실행, 모델 호출 없음, 결과는 숫자만 조회됩니다. 호스트의 data/config/q9-target.json과 code-analyzer 0.15.11 이상이 갖춰지기 전에는 접수하지 않고 대기해 시도를 소모하지 않습니다. 시작하지 못한 0.4.40 drift 대기 행은 SUPERSEDED로 닫습니다. 0.4.41 후보(미게시)의 변경은 포함하지 않습니다. Linux에서 새 시험 15건, 0.4.40 대비 새 실패 없음, 새 설치와 업그레이드를 확인했습니다. NOT_RUN: 사내 설치, 실제 코드 측정, 예약 실행, 독립 리뷰. job-list_v0_4_42_1226.zip SHA-256 924e2f5106a5ca0fb1513e17d4f5621f370d2decffc25c797424638f00d69bf2",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.42",
+      "zip": "job-list_v0_4_42_1226.zip",
+      "sha256": "924e2f5106a5ca0fb1513e17d4f5621f370d2decffc25c797424638f00d69bf2"
+    }
+  ]
+}

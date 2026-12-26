@@ -1,0 +1,40 @@
+name: Publish release request
+on:
+  push:
+    branches: ['release/**', 'claude/**']
+    paths: ['release-request/**']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check packages and compare tests with the published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2
+          "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish as Latest and read it back
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 release-request/publish_release.py publish release-request
