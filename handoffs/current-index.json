@@ -94,6 +94,10 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
+          "label": "오늘의 업무 · 설계 r0002 반영 인계 r0001"
+        },
+        {
           "file": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md",
           "label": "이전 0.7.0 통합 r0006"
         },
@@ -120,6 +124,15 @@
       ],
       "status": "정식 Release · 사내 연결 및 활성화 미실행",
       "next_action": "r0007 §2 인증 경로·게시 도구·조회본 권한 확인"
+    },
+    {
+      "id": "viewer-today-lead",
+      "title": "Viewer · 오늘의 업무",
+      "primary": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
+      "primary_label": "미완료 Work 재개와 파트장 판단 지원 r0001",
+      "related": [],
+      "status": "설계 r0002 반영 · 파트 판단 링크와 건수 보류 · 현장 미검증",
+      "next_action": "현행 Viewer의 미완료 Work 조회 범위와 빈 화면 상태 구분 확인"
     },
     {
       "id": "viewer-skill-management",
