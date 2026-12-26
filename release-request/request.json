@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261226-job-list-0446",
+  "title": "L1 Skills - job-list 0.4.46",
+  "notes": "Linux Once · JOB-20261226-CA-Q9-RECHECK-04\n업무 모듈 import 전 HOME을 복원하고 현재 버전의 활성화 실패 위치를 기록합니다. Skill Updater 0.5.45 실제 호출 함수 격리시험 PASS. v0.4.43 또는 v0.4.45의 Q9 실행 흔적이나 대기 건이 있으면 WAIT 6으로 보류합니다. job-result-read로 결과를 조회하세요. 로컬 격리 시험 44건 통과. 사내 설치, 실제 MCP, 독립 리뷰 NOT_RUN. 만료 2027-01-31 23:59:59 KST.\njob-list_v0_4_46_1226.zip SHA-256 45696d2674fb065dad8c0d46db69d6beb4a6378fc1b0099eeea95b574c115ec6",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.46",
+      "zip": "job-list_v0_4_46_1226.zip",
+      "sha256": "45696d2674fb065dad8c0d46db69d6beb4a6378fc1b0099eeea95b574c115ec6"
+    }
+  ]
+}
