@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0447",
+  "title": "L1 Skills - job-list 0.4.47",
+  "notes": "Linux Once · JOB-20261227-CA-Q9-RECHECK-05\nQ9 자동 탐색에서 해석 불가능한 사용자 홈 경로를 건너뛰고 유효한 경로를 계속 처리합니다. 유효 루트가 없으면 WAIT 2, 명시 설정 오류면 WAIT 3. source_scan 숫자 제공. 잘못된 경로·손상된 JSON·권한 문제 격리, 분석 시작 전 의존조건 재검사, 모듈별 실패 원인 제공. 이전 Q9 대기 및 실행 근거 보호. 로컬 격리 시험 58건 통과. 공개 Skill Updater 0.5.45 실제 호출 함수 및 혼합 경로 격리시험 PASS. 사내 설치, 실제 MCP, 독립 리뷰 NOT_RUN. 만료 2027-01-31 23:59:59 KST.\njob-list_v0_4_47_1227.zip SHA-256 adca05b7e7d70fb9db4dc452bc9b96a60b391631ad7289071361611e658bbc3d",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.47",
+      "zip": "job-list_v0_4_47_1227.zip",
+      "sha256": "adca05b7e7d70fb9db4dc452bc9b96a60b391631ad7289071361611e658bbc3d"
+    }
+  ]
+}
