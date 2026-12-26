@@ -1,15 +1,15 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 16개** · 등록 검토 대기 30개 · 한국 시간 기준
+**최신 인계서 17개** · 등록 검토 대기 30개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 변경
 
+- **12/26**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md) · r0007 §2 인증 경로·게시 도구·조회본 권한 확인
+- **12/26**　[Viewer · 오늘의 업무](L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md) · 현행 Viewer의 미완료 Work 조회 범위와 빈 화면 상태 구분 확인
 - **12/24**　[Knowledge Updater](L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0012_20261224_KST.md) · 한 쪽 실행 안내로 무저장 근거 확인 후 한 동작의 가독성과 오류·누락 점검
-- **12/23**　[Job-list · Agent MCP](L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md) · 기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정
-- **12/23**　[Issue Analyzer · Core Drift 진단](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) · 활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -27,11 +27,11 @@
 <details>
 <summary>Viewer와 화면 관리 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**Viewer · Workflow · Ledger** · 2026-12-18 08:34
+**Viewer · Workflow · Ledger** · 2026-12-26 15:45
 
 - 상태　정식 Release · 사내 연결 및 활성화 미실행
 - 다음 조치　r0007 §2 인증 경로·게시 도구·조회본 권한 확인
-- 관련 문서　[이전 0.7.0 통합 r0006](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md) · [이전 Windows HTML 0.6.2 적용 r0004](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · [Linux 설치 전용 r0006](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0006_20261217_KST.md) · [이전 설치 검증 r0005](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md) · [이전 r4 설치 r0002](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md) · [패키지 출처 r0001](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
+- 관련 문서　[오늘의 업무 · 설계 r0002 반영 인계 r0001](L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md) · [이전 0.7.0 통합 r0006](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0006_20261218_KST.md) · [이전 Windows HTML 0.6.2 적용 r0004](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0004_20261216_KST.md) · [Linux 설치 전용 r0006](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0006_20261217_KST.md) · [이전 설치 검증 r0005](L1_VIEWER_SKILL_UPDATER_LINUX_INSTALLATION_HANDOFF_r0005_20261217_KST.md) · [이전 r4 설치 r0002](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0002_20261216_KST.md) · [패키지 출처 r0001](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0001_20261215_KST.md)
 
 **Viewer Skill Management** · 2026-11-30 11:53
 
@@ -145,6 +145,7 @@
 |---|---|---|
 | Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
+| Viewer · 오늘의 업무 | [미완료 Work 재개와 파트장 판단 지원 r0001](L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md) | `L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md` |
 
 <details>
 <summary>기타 · 진행 상태와 다음 조치, 관련 문서</summary>
@@ -159,6 +160,11 @@
 
 - 상태　공유 초안 게시 / 실제 소스·단말 검증 NOT_RUN
 - 다음 조치　HTML 다운로드 후 브라우저에서 검토
+
+**Viewer · 오늘의 업무** · 2026-12-26 15:45
+
+- 상태　설계 r0002 반영 · 파트 판단 링크와 건수 보류 · 현장 미검증
+- 다음 조치　현행 Viewer의 미완료 Work 조회 범위와 빈 화면 상태 구분 확인
 
 </details>
 

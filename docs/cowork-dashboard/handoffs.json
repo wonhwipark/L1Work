@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
+      "title": "오늘의 업무 · 미완료 Work 재개와 파트장 판단 지원",
+      "published_on": "2026-12-26"
+    },
+    {
       "filename": "L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0002_20261226_KST.md",
       "title": "L1 code-analyzer 0.15.10 실제 코드 측정 질문지 r0002 (숫자 회신)",
       "published_on": "2026-12-25"
@@ -10,11 +15,6 @@
       "filename": "L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0001_20261225_KST.md",
       "title": "L1 code-analyzer 0.15.9 실제 코드 측정 질문지 r0001 (숫자 회신)",
       "published_on": "2026-12-25"
-    },
-    {
-      "filename": "L1_JOBLIST_V0440_ONCE_MCP_READBACK_DEBUG_FIX_HANDOFF_r0001_20261223_KST.md",
-      "title": "Job List v0.4.40 · Once 및 MCP 결과 조회 디버깅/수정 인계",
-      "published_on": "2026-12-23"
     }
   ]
 }
