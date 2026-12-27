@@ -2,8 +2,8 @@
 # Published 0.4.51 through the real updater, then the candidate. Synthetic pipeline with the public Kernel.
 set -u
 P="$HOME/l1sw-private-skills"; REQ="$GITHUB_WORKSPACE/release-request"; W="$RUNNER_TEMP/e2e"; mkdir -p "$W"; cd "$W"
-read_job() { python3 -B "$P/job-list/bin/job-list-core.py" job-result-read --job-id "$1" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("READ", d.get("query_status"), d.get("result_code"), d.get('job_run_id'),d.get('runner_receipt_state')); [print("  ", l) for l in d.get("lines") or []]'; }
-wait_job() { for i in $(seq 1 60); do s=$(read_job "$1"); case "$s" in *EVIDENCE_*|*SURVEYED*|*NO_WORKSPACE*) break;; esac; sleep 2; done; echo "$s"; }
+read_job() { python3 -B "$P/job-list/bin/job-list-core.py" job-result-read --job-id "$1" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("READ", d.get("query_status"), d.get("result_code"), d.get("job_run_id"),d.get("runner_receipt_state")); [print("  ", l) for l in d.get("lines") or []]'; }
+wait_job() { for i in $(seq 1 60); do s=$(read_job "$1") || { echo "Unable to parse job output" >&2; return 1; }; case "$s" in *EVIDENCE_*|*SURVEYED*|*NO_WORKSPACE*) break;; esac; sleep 2; done; echo "$s"; }
 for z in skill-updater_v0_5_45_1212 work-ledger-kernel_v0_7_51_1222; do gh release download public-skills-20261227-job-list-0451 -R wonhwipark/L1Work -p "$z.zip" || exit 1; done
 echo 'bb60d74231ee1d6beccd302c59fbf85591f91126a0a2de50716ca5ee2fa7d6cd  skill-updater_v0_5_45_1212.zip' | sha256sum -c - || exit 1
 echo '68f83a3331566fda124ee2aa70d022d9251b9114c01627ef614d52d5dc8a4e80  work-ledger-kernel_v0_7_51_1222.zip' | sha256sum -c - || exit 1
