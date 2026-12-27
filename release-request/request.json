@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261228-smfd-flow-014",
+  "title": "L1 Skills - smfd-flow 0.1.4",
+  "notes": "smfd-flow 0.1.4 (from 0.1.3). \"이어서\"만으로 재작업까지 이어지게 고쳤다. HLD 확인 실패, 재비교, Gap 0건, 근거 부족에서 같은 단계를 반복하지 않는다. SRS·HLD 입력·HLD가 바뀌면 그 뒤 단계를 다시 한다. 소스 폴더를 나중에 정하는 set-branch를 추가했다. 번호만 같은 다른 Gap은 담당자와 완료를 물려받지 않는다. 빈 시나리오는 HLD 확인을 통과하지 않는다. 승인 명령에서 --approved를 빼고, 요청문 해석을 고쳤다. assign은 여러 Gap을 한 번에 받는다. 0.1.3 작업 폴더는 그대로 이어서 쓴다. hld-composer 0.4.33, hld-code-compare 0.10.16과 연결 실행 확인. NOT_RUN: 실제 skillsilent, 사내 모델, code-analyzer 정밀 비교, 업무 호스트 설치.",
+  "updates": [
+    {
+      "skill": "smfd-flow",
+      "version": "0.1.4",
+      "zip": "smfd-flow_v0_1_4_1228.zip",
+      "sha256": "d208e77668b8a4917daf83ce0a69576643be4d1d92ba181c744ecb4170ea31dd"
+    }
+  ]
+}
