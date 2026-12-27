@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0450",
+  "title": "L1 Skills - job-list 0.4.50",
+  "notes": "job-list 0.4.50 (from 0.4.49). 구조 보기를 만들 준비가 됐는지 설치 파일과 작업 공간만 읽어 번호 12개로 답하는 Job(JOB-20261227-STRUCTURE-VIEW-READY-01)입니다. 읽기 전용, 1회 실행, 모델 호출 없음. 상주 MCP에서 갱신 뒤 조회가 BRIDGE_RELOAD_FAILED로 실패하던 문제도 고쳤습니다. Linux에서 패키지 시험 35건, 0.4.49 대비 새 실패 없음, 0.4.49를 불러온 프로세스가 교체 뒤에도 조회되는 것을 확인했습니다. NOT_RUN: 사내 설치, 실제 호스트 진단, 사내 MCP 조회, 독립 리뷰. job-list_v0_4_50_1227.zip SHA-256 806d839fb46a17dd13e41ef07c55f47ac04a371697c543e8a3ac23905716ab32",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.50",
+      "zip": "job-list_v0_4_50_1227.zip",
+      "sha256": "806d839fb46a17dd13e41ef07c55f47ac04a371697c543e8a3ac23905716ab32"
+    }
+  ]
+}
