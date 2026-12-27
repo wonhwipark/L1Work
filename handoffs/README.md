@@ -1,15 +1,15 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 18개** · 등록 검토 대기 36개 · 한국 시간 기준
+**최신 인계서 19개** · 등록 검토 대기 36개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 변경
 
+- **12/27**　[TL 데일리 업무 개선](L1_TL_DAILY_WORK_IMPROVEMENT_r0001_20261227_KST.md) · SLTE 변경분 필터 3개를 만들어 하루 사용, §5 질문 3개 회신
 - **12/27**　[Viewer · 모듈 구조 보기](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) · 진단 Job 결과 확인, 이어서 G0-A 화면 확인
 - **12/27**　[Operations Agent · 공개 설계](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0010_20261227_KST.md) · 사내 최신 배정·검토 과제 확인 후 r0010 §4·6 적용; Agent G0a 별도
-- **12/26**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md) · r0007 §2 인증 경로·게시 도구·조회본 권한 확인
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -145,6 +145,7 @@
 |---|---|---|
 | Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
+| TL 데일리 업무 개선 | [개선안 v1.1 · 평가 반영](L1_TL_DAILY_WORK_IMPROVEMENT_r0001_20261227_KST.md) | `L1_TL_DAILY_WORK_IMPROVEMENT_r0001_20261227_KST.md` |
 | Viewer · 모듈 구조 보기 | [구조 보기 r0004 · 두 경로 병행 검증](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) | `L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md` |
 | Viewer · 오늘의 업무 | [미완료 Work 재개와 파트장 판단 지원 r0001](L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md) | `L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md` |
 
@@ -161,6 +162,11 @@
 
 - 상태　공유 초안 게시 / 실제 소스·단말 검증 NOT_RUN
 - 다음 조치　HTML 다운로드 후 브라우저에서 검토
+
+**TL 데일리 업무 개선** · 2026-12-27 22:28
+
+- 상태　제안 게시 · 사내 확인과 적용 NOT_RUN
+- 다음 조치　SLTE 변경분 필터 3개를 만들어 하루 사용, §5 질문 3개 회신
 
 **Viewer · 모듈 구조 보기** · 2026-12-27 18:20
 
