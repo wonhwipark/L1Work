@@ -135,6 +135,15 @@
       "next_action": "현행 Viewer의 미완료 Work 조회 범위와 빈 화면 상태 구분 확인"
     },
     {
+      "id": "viewer-structure",
+      "title": "Viewer · 모듈 구조 보기",
+      "primary": "L1_STRUCTURE_VIEW_CONCEPT_HO_r0002_20261227_KST.md",
+      "primary_label": "구조 보기 r0002 · 두 전달 방법과 갱신 기준",
+      "related": [],
+      "status": "설계 평가용 · 기존 Updater 주관 · 실제 연동 NOT_RUN",
+      "next_action": "§7의 세 질문으로 전달 경로·변경 보존·근거 이동 평가"
+    },
+    {
       "id": "viewer-skill-management",
       "title": "Viewer Skill Management",
       "primary": "L1_VIEWER_OPERATIONS_SKILL_MANAGEMENT_DETAILED_DESIGN_r0002_20261128_KST.md",
