@@ -7,10 +7,9 @@
 
 ## 최근 변경
 
-- **12/27**　[개발 파트 업무목표 작성 가이드](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0010_20261227_KST.md) · 조건부 업무 전환 및 검증·개선 과제 관리 보완
+- **12/27**　[Operations Agent · 공개 설계](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0010_20261227_KST.md) · 사내 최신 배정·검토 과제 확인 후 r0010 §4·6 적용; Agent G0a 별도
 - **12/26**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md) · r0007 §2 인증 경로·게시 도구·조회본 권한 확인
 - **12/26**　[Viewer · 오늘의 업무](L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md) · 현행 Viewer의 미완료 Work 조회 범위와 빈 화면 상태 구분 확인
-- **12/24**　[Knowledge Updater](L1_KNOWLEDGE_CANONICAL_CONSOLIDATION_HANDOFF_r0012_20261224_KST.md) · 한 쪽 실행 안내로 무저장 근거 확인 후 한 동작의 가독성과 오류·누락 점검
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -127,7 +126,7 @@
 - 다음 조치　기존 동일 Job의 로컬·MCP·Agent 결과 대조 후 입증된 결함만 수정
 - 관련 문서　[공통 E2E r0002](L1_JOBLIST_LLM_MCP_END_TO_END_IMPLEMENTATION_HANDOFF_r0002_20261130_KST.md) · [기존 전문 스킬 r0001](L1_JOBLIST_KNOWLEDGE_UPDATER_RECOVERY_MCP_EXECUTION_RESULT_HANDOFF_r0001_20261128_KST.md)
 
-**Operations Agent · 공개 설계** · 2026-12-27 KST
+**Operations Agent · 공개 설계** · 2026-12-27 15:29
 
 - 상태　업무목표 작성 지침 보완 / 기존 R1 설계 판정 유지 / B-0 미해결 / 현장 NOT_RUN
 - 다음 조치　사내 최신 배정·검토 과제 확인 후 r0010 §4·6 적용; Agent G0a 별도
