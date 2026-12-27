@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261228-code-analyzer-01512",
+  "title": "L1 Skills - Code Analyzer 0.15.12",
+  "notes": "code-analyzer 0.15.12 (from 0.15.11). 운용 흐름을 점검해 고쳤다. 포인터·참조를 돌려주는 함수가 behavior-doc에서 빠지던 문제와 함수 본문 안의 반복문 매크로를 함수로 세던 문제를 고쳤다. \"OO 기능만 분석해줘\"가 필수 인자 없이 실행되어 항상 실패하던 문제, 등록한 빌드 옵션이 behavior-doc에 반영되지 않던 문제를 고쳤다. 입력이 같으면 behavior-doc이 기존 문서를 돌려준다. route-request --plan-only는 run 폴더를 만들지 않는다. SKILL.md의 버전 이력과 중복 규칙, 쓰지 않는 review 폴더를 뺐다. 0.15.11 이하로 만든 호출 그림과 관계 표는 다시 생성한다. 다른 스킬 변경 없음. NOT_RUN: 사내 L1 코드 재측정, 실제 skillsilent, 업무 호스트 설치, 독립 리뷰.",
+  "updates": [
+    {
+      "skill": "code-analyzer",
+      "version": "0.15.12",
+      "zip": "code-analyzer_v0_15_12_1228.zip",
+      "sha256": "da9350602785a10325080fae825ac0558ada4128bb57dbf5c9e8a2e8e2e47f71"
+    }
+  ]
+}
