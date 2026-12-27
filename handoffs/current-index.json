@@ -330,6 +330,15 @@
       ],
       "status": "현장 관측 기반 통합 인계 / 영수증 정합성 미확인 / 실제 통합·설치 NOT_RUN",
       "next_action": "활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증"
+    },
+    {
+      "id": "tl-daily-work",
+      "title": "TL 데일리 업무 개선",
+      "primary": "L1_TL_DAILY_WORK_IMPROVEMENT_r0001_20261227_KST.md",
+      "primary_label": "개선안 v1.1 · 평가 반영",
+      "related": [],
+      "status": "제안 게시 · 사내 확인과 적용 NOT_RUN",
+      "next_action": "SLTE 변경분 필터 3개를 만들어 하루 사용, §5 질문 3개 회신"
     }
   ]
 }
