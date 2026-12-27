@@ -334,9 +334,13 @@
     {
       "id": "tl-daily-work",
       "title": "TL 데일리 업무 개선",
-      "primary": "L1_TL_DAILY_WORK_IMPROVEMENT_r0002_20261227_KST.md",
-      "primary_label": "SLTE 이슈·사후 점검 r0002",
+      "primary": "L1_TL_DAILY_WORK_IMPROVEMENT_r0003_20261227_KST.md",
+      "primary_label": "아침 확인 · 읽기 전용 페이지 r0003",
       "related": [
+        {
+          "file": "L1_TL_DAILY_WORK_IMPROVEMENT_r0002_20261227_KST.md",
+          "label": "사후 점검 판정 기준 §3 · r0002"
+        },
         {
           "file": "L1_TL_DAILY_WORK_IMPROVEMENT_r0001_20261227_KST.md",
           "label": "이전 개선안 v1.1 · r0001"
@@ -346,8 +350,8 @@
           "label": "오늘의 업무 · 기존 연결 조건"
         }
       ],
-      "status": "업무메모 보존 설계 · 연동 및 시험 NOT_RUN",
-      "next_action": "운영본 메모 저장·재조회 경로 확인 후 Jira 필터 3개와 사후 점검 1건 대조"
+      "status": "구현 인계 · 운영본 확인·구현·시험 NOT_RUN · Viewer 연결은 별도 승인",
+      "next_action": "Jira 필터 3개로 시작하고 별도 페이지 구현 전 §3의 다섯 항목 확인"
     }
   ]
 }
