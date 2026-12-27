@@ -1,7 +1,7 @@
 # L1 code-analyzer 재확인·Legacy LTE 관계 표 Job 인계서 r0004
 
 - 작성: 2026-12-27 KST. r0003를 대체한다.
-- 게시본: **job-list 0.4.48** (stable).
+- 게시본: **job-list 0.4.49** (stable). 0.4.49는 0.4.48의 문서만 고친 버전이며 Job ID와 결과 경로가 같다.
 - Job ID: `JOB-20261227-CA-Q9-RECHECK-06`
 - 읽기 전용. 1회 실행, 재시도 없음. 모델 호출 없음. 2027-01-31까지.
 
