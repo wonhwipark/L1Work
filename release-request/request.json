@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0454",
+  "title": "L1 Skills - job-list 0.4.54",
+  "notes": "job-list 0.4.54 (from 0.4.53). 읽기 어려운 Knowledge 문서 최대 3건의 첫 화면 초안을 만들어 지금 문서와 나란히 보여주는 Job(JOB-20261227-KNOWLEDGE-REWRITE-01)입니다. 소유자 승인에 따라 호스트의 OpenCode 기본 모델을 문서마다 한 번 부르며, 모든 도구를 막고 재시도하지 않습니다. 기존 문서와 다른 스킬은 바꾸지 않습니다. Linux에서 패키지 시험 70건, 0.4.53 대비 새 실패 없음, 실제 skill-updater와 모의 모델로 실행을 확인했습니다. NOT_RUN: 사내 실행, 실제 모델의 글 품질, 사내 MCP 조회, 독립 리뷰. job-list_v0_4_54_1227.zip SHA-256 023add753b35a5e14f1729800bc3fb85ffb42265d47f0dec12ee5d4aa4c7dc43",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.54",
+      "zip": "job-list_v0_4_54_1227.zip",
+      "sha256": "023add753b35a5e14f1729800bc3fb85ffb42265d47f0dec12ee5d4aa4c7dc43"
+    }
+  ]
+}
