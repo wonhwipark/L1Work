@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0453",
+  "title": "L1 Skills - job-list 0.4.53",
+  "notes": "job-list 0.4.53 · Knowledge 호출 경로 집중 확인\n\nLinux Once JOB-20261227-KNOWLEDGE-ROUTE-01. 표준 설치본과 OpenCode 및 OpenCode-Onprem의 링크, 안내 파일, 복사본과 버전·구현 차이를 구분합니다. 표준 설치본의 읽기용 설명 단서와 Viewer의 입력·표시 단서, 조사 한계를 따로 보고합니다. 실행 이력을 보존하며 작업 대상 변경 및 모델 호출은 없습니다.\n\n격리 Linux에서 65건 및 0.4.52 업그레이드·이전 결과 조회·중복 차단 PASS. 실제 운영 호스트, 브라우저 표시 및 독립 리뷰 NOT_RUN. 정적 단서는 실제 호출이나 구현 수락을 의미하지 않습니다.\njob-list_v0_4_53_1227.zip SHA-256 484af657b97c87f9f17e1f3e67d7346b0151c74b7a60c09b258dda8dca893773",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.53",
+      "zip": "job-list_v0_4_53_1227.zip",
+      "sha256": "484af657b97c87f9f17e1f3e67d7346b0151c74b7a60c09b258dda8dca893773"
+    }
+  ]
+}
