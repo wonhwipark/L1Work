@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0449",
+  "title": "L1 Skills - job-list 0.4.49",
+  "notes": "job-list 0.4.49 (from 0.4.48). 문서 수정 버전입니다. README와 SKILL의 현재 안내를 JOB-20261227-CA-Q9-RECHECK-06 기준으로 다시 쓰고 0.4.47 안내는 이력으로 분리했습니다. 실행 코드는 버전 문자열 외에 같고 Job ID·결과 경로·시작 마커도 같아, 이미 실행한 Job은 다시 실행되지 않습니다. Linux에서 패키지 시험 66건, 0.4.48 대비 새 실패 없음, 0.4.48 실행 후 업그레이드해도 결과가 그대로인 것을 확인했습니다. NOT_RUN: 사내 설치, MCP 조회, 독립 리뷰. job-list_v0_4_49_1227.zip SHA-256 0c39fb8cbb90f084f1f161e449d1eb2e71bb369c2f3ff63414d8e53552e83543",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.49",
+      "zip": "job-list_v0_4_49_1227.zip",
+      "sha256": "0c39fb8cbb90f084f1f161e449d1eb2e71bb369c2f3ff63414d8e53552e83543"
+    }
+  ]
+}
