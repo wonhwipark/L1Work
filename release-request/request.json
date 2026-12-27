@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0452",
+  "title": "L1 Skills - job-list 0.4.52",
+  "notes": "job-list 0.4.52 · Knowledge 원본과 표시 확인\n\nLinux Once JOB-20261227-KNOWLEDGE-READ-CHECK-01. 직전 조사 결과와 영수증을 재사용해 실행·설정·과거 기록을 구분하고 읽기용 설명 구현 단서와 문서 한 건의 저장 HTML을 확인합니다. 로그인된 실제 화면과 정적 파일을 구분합니다. 지식 원본 변경, 모델 호출, 이전 Job 재실행은 없습니다.\n\n기존 배포 문서 12개를 제외했습니다. 설치 시 직전 배포본과 내용이 같은 해당 문서만 정리하며 사용자 편집본과 기존 Job 조회를 보존합니다.\n\n격리 Linux 시험 54건 및 0.4.51에서 업그레이드 후 이전 결과 조회·중복 차단 확인 PASS. 운영 호스트 설치·실제 화면·독립 리뷰 NOT_RUN.\njob-list_v0_4_52_1227.zip SHA-256 9014a6dbd84dc1800d4fde849ff0e0e57ab543c88e300e86a2f68db57947807c",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.52",
+      "zip": "job-list_v0_4_52_1227.zip",
+      "sha256": "9014a6dbd84dc1800d4fde849ff0e0e57ab543c88e300e86a2f68db57947807c"
+    }
+  ]
+}
