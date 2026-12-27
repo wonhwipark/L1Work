@@ -258,9 +258,13 @@
     {
       "id": "part-operation-agent",
       "title": "Operations Agent · 공개 설계",
-      "primary": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md",
-      "primary_label": "공개 r0009 · 연간 업무목표 제목 작성 가이드",
+      "primary": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0010_20261227_KST.md",
+      "primary_label": "공개 r0010 · 업무목표 및 조건부 배정 관리",
       "related": [
+        {
+          "file": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0009_20261222_KST.md",
+          "label": "공개 r0009 · 연간 업무목표 제목 작성 가이드"
+        },
         {
           "file": "L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0008_20261214_KST.md",
           "label": "공개 r0008 · 기존 R1 보완 설계 계약"
@@ -274,8 +278,8 @@
           "label": "이전 공개 r0006"
         }
       ],
-      "status": "업무목표 작성 가이드 개정 / 기존 R1 설계 판정 유지 / B-0 미해결 / 현장 NOT_RUN",
-      "next_action": "사내 담당 모듈 갱신 후 r0009 §4로 제목 초안 작성; Agent G0a 별도"
+      "status": "업무목표 작성 지침 보완 / 기존 R1 설계 판정 유지 / B-0 미해결 / 현장 NOT_RUN",
+      "next_action": "사내 최신 배정·검토 과제 확인 후 r0010 §4·6 적용; Agent G0a 별도"
     },
     {
       "id": "clpr-workspace-history",
