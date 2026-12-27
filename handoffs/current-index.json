@@ -137,11 +137,11 @@
     {
       "id": "viewer-structure",
       "title": "Viewer · 모듈 구조 보기",
-      "primary": "L1_STRUCTURE_VIEW_CONCEPT_HO_r0002_20261227_KST.md",
-      "primary_label": "구조 보기 r0002 · 두 전달 방법과 갱신 기준",
+      "primary": "L1_STRUCTURE_VIEW_CONCEPT_HO_r0003_20261227_KST.md",
+      "primary_label": "구조 보기 r0003 · 두 전달 방법과 확인 기준",
       "related": [],
-      "status": "설계 평가용 · 기존 Updater 주관 · 실제 연동 NOT_RUN",
-      "next_action": "§7의 세 질문으로 전달 경로·변경 보존·근거 이동 평가"
+      "status": "설계 평가용 · 방법 2 신규 개발 필요 · 실제 연동 NOT_RUN",
+      "next_action": "설계 GPT가 §7의 세 질문 판정 후 G0-A 화면 확인"
     },
     {
       "id": "viewer-skill-management",
