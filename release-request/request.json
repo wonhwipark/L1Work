@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261227-job-list-0451",
+  "title": "L1 Skills - job-list 0.4.51",
+  "notes": "job-list 0.4.51 (from 0.4.50). 분석 결과가 source map, 보고서, ledger, Knowledge 문서를 거쳐 화면까지 가는 길을 46문항으로 확인하고 읽기 어려운 문서 1건을 추적하는 Job(JOB-20261227-KNOWLEDGE-PATH-SURVEY-01)입니다. 답마다 확인·추정·못 찾음을 구분합니다. 읽기 전용, 1회 실행, 모델 호출 없음. Linux에서 패키지 시험 39건, 0.4.50 대비 새 실패 없음, 실제 skill-updater로 0.4.50 다음에 실행되는 것을 확인했습니다. NOT_RUN: 사내 설치, 실제 호스트 서베이, 사내 MCP 조회, 독립 리뷰. job-list_v0_4_51_1227.zip SHA-256 750c34c046b3cbdf058ceaecfca8e3af414833321b75fb817b888a2d464d098d",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.51",
+      "zip": "job-list_v0_4_51_1227.zip",
+      "sha256": "750c34c046b3cbdf058ceaecfca8e3af414833321b75fb817b888a2d464d098d"
+    }
+  ]
+}
