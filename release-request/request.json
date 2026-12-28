@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261229-skill-updater-0547",
+  "title": "Skill Updater 0.5.47 \u00b7 automatic verified cleanup",
+  "notes": "Only skill-updater changes. Linux file-level rollback and restart recovery. Verified cleanup runs on the first update. Explicit retention.apply_verified_cleanup=false is preserved. Use cleanup-preview to inspect candidates offline. Protect still-needed obsolete files with always_keep_local_paths. Leave Viewer enrollment and viewer_in_use_v1 unchanged pending host confirmation. Review automatic self-update policy before staging. Use existing external Bootstrap and confirm VERIFIED. No host activation performed by this release.",
+  "updates": [
+    {
+      "skill": "skill-updater",
+      "version": "0.5.47",
+      "from": "0.5.46",
+      "sha256": "77f309c11345b8c4f1fcd03774e55cfae45fdc81d302278fa2cfb06eea596078",
+      "zip": "skill-updater_v0_5_47_1229.zip"
+    }
+  ]
+}
