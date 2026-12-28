@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261229-job-list-0456",
+  "title": "L1 Skills · Job List 0.4.56",
+  "notes": "Linux Once · JOB-20261229-VIEWER-REGISTER-01. Skill Updater 0.5.45의 표준 설정에 Viewer가 없으면 등록합니다. 기존 활성·비활성 상태를 유지하며 신규 등록 시 운영 경로 충돌이 있으면 비활성으로 등록합니다. 설정 변경 전 백업, 설치·메모 변경·모델 호출 없음. 이전 결과 보존, 미시작 Once 교체. 실제 호스트 등록·구현 독립 리뷰 NOT_RUN. job-list_v0_4_56_1229.zip SHA-256 12c5b6e32334243163c238f42793ef40525e09b805b75867fa4b16dff410881c",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.56",
+      "zip": "job-list_v0_4_56_1229.zip",
+      "sha256": "12c5b6e32334243163c238f42793ef40525e09b805b75867fa4b16dff410881c"
+    }
+  ]
+}
