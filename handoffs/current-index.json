@@ -79,6 +79,20 @@
       "next_action": "보완 r0001 §7 계약 변경 4건 GPT 판정 후 G0-1 실행본 확인"
     },
     {
+      "id": "code-analyzer-recheck",
+      "title": "Code Analyzer · 사내 재확인",
+      "primary": "L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md",
+      "primary_label": "0.15.12 재측정 r0001",
+      "related": [
+        {
+          "file": "L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md",
+          "label": "이전 측정 Job r0004"
+        }
+      ],
+      "status": "0.15.12 게시 / 사내 재측정 대기",
+      "next_action": "인계서 1~3단계 수행 후 A·B 두 줄 회신"
+    },
+    {
       "id": "viewer-analyzer",
       "title": "Viewer · Code Analyzer",
       "primary": "L1_SOURCE_MAP_VIEWER_ANALYZER_DEVELOPMENT_DELIVERY_r0001_20261127_KST.md",
@@ -93,6 +107,30 @@
       "primary": "L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md",
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
+        {
+          "file": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
+          "label": "새 Work 화면 0.7.5 연결 인계 r0001 · 연결 절차, 권한, 복귀"
+        },
+        {
+          "file": "L1_VIEWER_073_SEPARATE_INSTALL_PROCEDURE_r0001_20261229_KST.md",
+          "label": "0.7.3 별도 폴더 설치 절차 r0001 · 서비스 전환 없음"
+        },
+        {
+          "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0003_20261228_KST.md",
+          "label": "공통 화면·Linux 모듈 분리 설계 r0003 · §7 읽기 전용 확인 03·04"
+        },
+        {
+          "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0002_20261228_KST.md",
+          "label": "이전 모듈 분리 설계 r0002 · 질문은 r0003으로 대체"
+        },
+        {
+          "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0001_20261228_KST.md",
+          "label": "이전 모듈 분리 설계 r0001 · 질문은 r0002로 대체"
+        },
+        {
+          "file": "L1_VIEWER_LINUX_GAP_SURVEY_REQUEST_r0001_20261228_KST.md",
+          "label": "Linux 운영본 차이 조사 r0001 · 숫자 12줄 회신"
+        },
         {
           "file": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
           "label": "오늘의 업무 · 설계 r0002 반영 인계 r0001"
@@ -123,7 +161,7 @@
         }
       ],
       "status": "정식 Release · 사내 연결 및 활성화 미실행",
-      "next_action": "r0007 §2 인증 경로·게시 도구·조회본 권한 확인"
+      "next_action": "새 Work 화면 연결 인계 r0001 §2 확인 후 09행 회신 · 운영 전환 보류"
     },
     {
       "id": "viewer-today-lead",
@@ -241,6 +279,10 @@
         {
           "file": "L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md",
           "label": "Windows OpenCode 위임 r0002"
+        },
+        {
+          "file": "L1WORK_OPERATION_STRUCTURE_HANDOFF_r0001_20261228_KST.md",
+          "label": "L1Work 운영구조 v1.5 · HTML 안내 r0001"
         }
       ],
       "status": "r0011 인계 및 R1 지적 반영 r0002 게시 / 현장 NOT_RUN",

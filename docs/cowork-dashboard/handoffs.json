@@ -2,19 +2,19 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
-      "filename": "L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md",
-      "title": "L1 code-analyzer 재확인·Legacy LTE 관계 표 Job 인계서 r0004",
-      "published_on": "2026-12-27"
+      "filename": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
+      "title": "새 Work 화면(Viewer 0.7.5) 연결 인계 · 연결 절차, 권한 설정, 복귀 방법",
+      "published_on": "2026-12-29"
     },
     {
-      "filename": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
-      "title": "오늘의 업무 · 미완료 Work 재개와 파트장 판단 지원",
-      "published_on": "2026-12-26"
+      "filename": "L1_VIEWER_073_RELEASE_HANDOFF_r0001_20261229_KST.md",
+      "title": "L1 Workspace Viewer 0.7.3 적용 인계 · 지원 조합 1.6.83/0.7.51과 http 접속",
+      "published_on": "2026-12-29"
     },
     {
-      "filename": "L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0003_20261226_KST.md",
-      "title": "L1 code-analyzer Q9 재확인 Job 인계서 r0003",
-      "published_on": "2026-12-26"
+      "filename": "L1_SKILL_UPDATER_0546_FIX_REQUEST_HANDOFF_r0001_20261229_KST.md",
+      "title": "Skill Updater 0.5.46 수정 요청서 r0001",
+      "published_on": "2026-12-29"
     }
   ]
 }
