@@ -108,6 +108,10 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_LINUX_GAP_SURVEY_REQUEST_r0001_20261228_KST.md",
+          "label": "Linux 운영본 차이 조사 r0001 · 숫자 12줄 회신"
+        },
+        {
           "file": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
           "label": "오늘의 업무 · 설계 r0002 반영 인계 r0001"
         },
