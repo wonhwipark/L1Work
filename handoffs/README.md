@@ -1,15 +1,15 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 19개** · 등록 검토 대기 37개 · 한국 시간 기준
+**최신 인계서 19개** · 등록 검토 대기 36개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 변경
 
+- **12/28**　[L1Hub · CoWork 셋업](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md) · 진입 브리프로 시작, §9.2 G0 7항목 조회
 - **12/27**　[TL 데일리 업무 개선](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md) · Jira 필터 3개로 시작하고 별도 페이지 구현 전 §3의 여섯 항목 확인
 - **12/27**　[Viewer · 모듈 구조 보기](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) · 진단 Job 결과 확인, 이어서 G0-A 화면 확인
-- **12/27**　[Operations Agent · 공개 설계](L1_DEVELOPMENT_PART_2027_OPERATION_HANDOFF_PUBLIC_r0010_20261227_KST.md) · 사내 최신 배정·검토 과제 확인 후 r0010 §4·6 적용; Agent G0a 별도
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -114,11 +114,11 @@
 <details>
 <summary>협업과 운영 · 진행 상태와 다음 조치, 관련 문서</summary>
 
-**L1Hub · CoWork 셋업** · 2026-12-16 08:41
+**L1Hub · CoWork 셋업** · 2026-12-28 09:16
 
 - 상태　r0011 인계 및 R1 지적 반영 r0002 게시 / 현장 NOT_RUN
 - 다음 조치　진입 브리프로 시작, §9.2 G0 7항목 조회
-- 관련 문서　[사내 Claude Code 진입 브리프 r0001](L1_COWORK_INHOUSE_CLAUDE_ENTRY_BRIEF_r0001_20261216_KST.md) · [Windows OpenCode 위임 r0002](L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md)
+- 관련 문서　[사내 Claude Code 진입 브리프 r0001](L1_COWORK_INHOUSE_CLAUDE_ENTRY_BRIEF_r0001_20261216_KST.md) · [Windows OpenCode 위임 r0002](L1Hub_Windows_Claude_OpenCode_Delegation_r0002_20261212_KST.md) · [L1Work 운영구조 v1.5 · HTML 안내 r0001](L1WORK_OPERATION_STRUCTURE_HANDOFF_r0001_20261228_KST.md)
 
 **Job-list · Agent MCP** · 2026-12-23 07:31
 
@@ -184,7 +184,7 @@
 ## 등록 검토
 
 <details>
-<summary>미분류 문서 37개 보기</summary>
+<summary>미분류 문서 36개 보기</summary>
 
 정본 미분류 / 실제 적용 미확인 · 검토 후 [인덱스](current-index.json)에 등록하세요.
 
@@ -216,7 +216,6 @@
 - [L1 MSC LINK SKILL G0 REVIEW HANDOFF r0001 20261116 KST](L1_MSC_LINK_SKILL_G0_REVIEW_HANDOFF_r0001_20261116_KST.md)
 - [L1 STRUCTURE VIEW CONCEPT HO r0002 20261227 KST](L1_STRUCTURE_VIEW_CONCEPT_HO_r0002_20261227_KST.md)
 - [L1 STRUCTURE VIEW CONCEPT HO r0003 20261227 KST](L1_STRUCTURE_VIEW_CONCEPT_HO_r0003_20261227_KST.md)
-- [L1 TL DAILY WORK IMPROVEMENT r0004 20261227 KST](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md)
 - [L1 VIEWER DEVELOPMENT OWNERSHIP TRANSITION HANDOFF r0002 20261130 KST](L1_VIEWER_DEVELOPMENT_OWNERSHIP_TRANSITION_HANDOFF_r0002_20261130_KST.md)
 - [L1 WORKSPACE VIEWER V056 TECHNICAL KNOWLEDGE READABILITY COMPLETE HANDOFF r0001 20261126 KST](L1_WORKSPACE_VIEWER_V056_TECHNICAL_KNOWLEDGE_READABILITY_COMPLETE_HANDOFF_r0001_20261126_KST.md)
 - [L1 WORKSPACE VIEWER V057 KNOWLEDGE SECTION ORDER COMPLETE HANDOFF r0001 20261126 KST](L1_WORKSPACE_VIEWER_V057_KNOWLEDGE_SECTION_ORDER_COMPLETE_HANDOFF_r0001_20261126_KST.md)
