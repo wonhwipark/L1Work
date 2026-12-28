@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261229-viewer-075",
+  "title": "L1 Skills · L1 Workspace Viewer 0.7.5",
+  "notes": "Viewer만 수정했습니다. 업무 상세 맨 위에 최종안과 시도 비교표를 추가했습니다.\n\n- 최종 내용(원인, 수정, 검증, 남은 일)과 최근 3회 시도를 표로 보여 줍니다. 이전 시도는 접어 둡니다. 채택 전에는 \"현재 유력안\"으로 표시합니다.\n- 조회 전용입니다. 인증 서버가 fields에 attempts를 넣고 attempt_sources로 근거를 하나씩 허용해야 표시됩니다. 허용되지 않은 시도는 내용을 보내지 않고 일부만 조회됐다고 알립니다. 설정 방법은 패키지 README에 있습니다.\n\n**지원 조합**\n- Workflow 1.6.84 / Kernel 0.7.52: 최종안과 시도 비교표 표시\n- Workflow 1.6.83 / Kernel 0.7.51, Workflow 1.6.78 / Kernel 0.7.49: 0.7.4와 같은 상세 화면\n- 섞인 조합과 표에 없는 버전은 차단\n\n기존 메인 화면 dist/index.html과 dashboard_sync.py는 0.7.4와 같은 파일입니다. 설치는 비활성 배치이며 서비스 자동 전환은 없습니다. 다른 스킬 자산은 그대로입니다.\n\n**확인:** 세 조합 합성 시험, 권한 회수·동시 변경 차단, Chrome 합성 화면, 0.7.4에서 갱신.\n**NOT_RUN:** 사내 설치, 인증 서버 연결, 운영 활성화, 독립 리뷰.\n\n- `l1-workspace-viewer_v0_7_5_1229.zip` SHA-256 `b590515d3d4aaab544aa3872f8360616518b3bb785b1611dd8be79a741bcd7d8`",
+  "updates": [
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.7.5",
+      "zip": "l1-workspace-viewer_v0_7_5_1229.zip",
+      "sha256": "b590515d3d4aaab544aa3872f8360616518b3bb785b1611dd8be79a741bcd7d8",
+      "from": "0.7.4"
+    }
+  ]
+}
