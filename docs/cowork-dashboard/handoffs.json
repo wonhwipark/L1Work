@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md",
+      "title": "code-analyzer 0.15.12 사내 재확인 인계서 r0001",
+      "published_on": "2026-12-28"
+    },
+    {
       "filename": "L1WORK_OPERATION_STRUCTURE_HANDOFF_r0001_20261228_KST.md",
       "title": "L1Work 운영구조 · 최신 참고본 인계 r0001",
       "published_on": "2026-12-28"
@@ -10,11 +15,6 @@
       "filename": "L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md",
       "title": "L1 code-analyzer 재확인·Legacy LTE 관계 표 Job 인계서 r0004",
       "published_on": "2026-12-27"
-    },
-    {
-      "filename": "L1_VIEWER_TODAY_LEAD_HANDOFF_r0001_20261226_KST.md",
-      "title": "오늘의 업무 · 미완료 Work 재개와 파트장 판단 지원",
-      "published_on": "2026-12-26"
     }
   ]
 }

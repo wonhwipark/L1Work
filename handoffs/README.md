@@ -1,15 +1,15 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 19개** · 등록 검토 대기 36개 · 한국 시간 기준
+**최신 인계서 20개** · 등록 검토 대기 35개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 변경
 
+- **12/28**　[Code Analyzer · 사내 재확인](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) · 인계서 1~3단계 수행 후 A·B 두 줄 회신
 - **12/28**　[L1Hub · CoWork 셋업](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md) · 진입 브리프로 시작, §9.2 G0 7항목 조회
 - **12/27**　[TL 데일리 업무 개선](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md) · Jira 필터 3개로 시작하고 별도 페이지 구현 전 §3의 여섯 항목 확인
-- **12/27**　[Viewer · 모듈 구조 보기](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) · 진단 Job 결과 확인, 이어서 G0-A 화면 확인
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -143,6 +143,7 @@
 
 | 업무 | 최신 인계서 | 파일명 |
 |---|---|---|
+| Code Analyzer · 사내 재확인 | [0.15.12 재측정 r0001](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) | `L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md` |
 | Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
 | TL 데일리 업무 개선 | [아침 확인 · 읽기 전용 페이지 r0004](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md) | `L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md` |
@@ -151,6 +152,12 @@
 
 <details>
 <summary>기타 · 진행 상태와 다음 조치, 관련 문서</summary>
+
+**Code Analyzer · 사내 재확인** · 2026-12-28 09:46
+
+- 상태　0.15.12 게시 / 사내 재측정 대기
+- 다음 조치　인계서 1~3단계 수행 후 A·B 두 줄 회신
+- 관련 문서　[이전 측정 Job r0004](L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md)
 
 **Issue Analyzer · Core Drift 진단** · 2026-12-23 07:31
 
@@ -184,7 +191,7 @@
 ## 등록 검토
 
 <details>
-<summary>미분류 문서 36개 보기</summary>
+<summary>미분류 문서 35개 보기</summary>
 
 정본 미분류 / 실제 적용 미확인 · 검토 후 [인덱스](current-index.json)에 등록하세요.
 
@@ -196,7 +203,6 @@
 - [L1 CODE ANALYZER Q9 RECHECK JOB HANDOFF r0001 20261226 KST](L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0001_20261226_KST.md)
 - [L1 CODE ANALYZER Q9 RECHECK JOB HANDOFF r0002 20261226 KST](L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0002_20261226_KST.md)
 - [L1 CODE ANALYZER Q9 RECHECK JOB HANDOFF r0003 20261226 KST](L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0003_20261226_KST.md)
-- [L1 CODE ANALYZER Q9 RECHECK JOB HANDOFF r0004 20261227 KST](L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md)
 - [L1 CODE ANALYZER REALCODE MEASUREMENT QUESTIONS HANDOFF r0001 20261225 KST](L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0001_20261225_KST.md)
 - [L1 CODE ANALYZER REALCODE MEASUREMENT QUESTIONS HANDOFF r0002 20261226 KST](L1_CODE_ANALYZER_REALCODE_MEASUREMENT_QUESTIONS_HANDOFF_r0002_20261226_KST.md)
 - [L1 COWORK WINDOWS LINUX SETUP HANDOFF r0003 20261204 KST](L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0003_20261204_KST.md)
