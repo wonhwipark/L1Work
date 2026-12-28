@@ -1,0 +1,28 @@
+{
+  "tag": "public-skills-20261229-workflow-1684",
+  "title": "L1 Skills · Workflow 1.6.84 · Kernel 0.7.52 · Viewer 0.7.4",
+  "notes": "세 스킬을 한 조합으로 게시합니다. 함께 갱신하세요.\n\n**l1-fix-workflow 1.6.84 · work-ledger-kernel 0.7.52**\n- 같은 Work 안에 1차·2차·3차 시도를 쌓고, README 첫 화면에 최종안(채택 전이면 현재 유력안)과 최근 3회 시도를 표시합니다. 전체는 자동 생성되는 시도이력.md에서 봅니다.\n- \"시도 보여줘\", \"1차랑 3차 비교해줘\", \"2차는 왜 실패했어?\"로 조회합니다. 실패 이유 기록과 최종 채택은 attempt preview, 사용자 승인, attempt apply 순서로 저장합니다. 시험을 통과해도 자동으로 최종이 되지 않습니다.\n- 수정: 설계가 바뀌면 이전 시도의 실패 기록이 사라져 보이던 문제, 통과한 뒤에도 지난 실패가 막힌 점에 남던 문제, 실패한 시도가 논의 문서에 나오지 않던 문제.\n- 기존 Work, 게시된 파일 이름, 원장 형식, 상태 전이, 권한과 승인 정책은 그대로입니다.\n\n**l1-workspace-viewer 0.7.4**\n- 지원 조합표에 Workflow 1.6.84 / Kernel 0.7.52를 추가했습니다. 1.6.78 / 0.7.49와 1.6.83 / 0.7.51은 유지하고 섞인 조합은 차단합니다. 화면 파일은 0.7.3과 같습니다. 설치는 비활성 배치이며 서비스 자동 전환은 없습니다.\n\n**확인:** 패키지 시험에서 이전 게시본 대비 새 실패 없음(이전부터 실패하던 workflow 시험은 그대로 남아 있음), Viewer 합성 대조.\n**NOT_RUN:** 사내 설치, 사내 Agent/MCP E2E, Viewer 운영 활성화, 독립 리뷰.\n\n- `work-ledger-kernel_v0_7_52_1229.zip` SHA-256 `c04183764296b94b76ab45f2ea5bac9b767ae29a6d2c01cab836f51c4139c40a`\n- `l1-fix-workflow_v1_6_84_1229.zip` SHA-256 `2884002f640e2528d2dd7e3c85e52bcfaa94b011760e70ae04c74178dfbb3bce`\n- `l1-workspace-viewer_v0_7_4_1229.zip` SHA-256 `427e789c111ced845b0fd8f26cf9c7be187fc02003bdbed86d870c9fd1f203b9`",
+  "updates": [
+    {
+      "skill": "work-ledger-kernel",
+      "version": "0.7.52",
+      "zip": "work-ledger-kernel_v0_7_52_1229.zip",
+      "sha256": "c04183764296b94b76ab45f2ea5bac9b767ae29a6d2c01cab836f51c4139c40a",
+      "from": "0.7.51"
+    },
+    {
+      "skill": "l1-fix-workflow",
+      "version": "1.6.84",
+      "zip": "l1-fix-workflow_v1_6_84_1229.zip",
+      "sha256": "2884002f640e2528d2dd7e3c85e52bcfaa94b011760e70ae04c74178dfbb3bce",
+      "from": "1.6.83"
+    },
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.7.4",
+      "zip": "l1-workspace-viewer_v0_7_4_1229.zip",
+      "sha256": "427e789c111ced845b0fd8f26cf9c7be187fc02003bdbed86d870c9fd1f203b9",
+      "from": "0.7.3"
+    }
+  ]
+}
