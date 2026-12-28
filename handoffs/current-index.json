@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0003_20261228_KST.md",
+          "label": "공통 화면·Linux 모듈 분리 설계 r0003 · §7 읽기 전용 확인 03·04"
+        },
+        {
           "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0002_20261228_KST.md",
-          "label": "공통 화면·Linux 모듈 분리 설계 r0002 · §7 숫자 2줄 회신"
+          "label": "이전 모듈 분리 설계 r0002 · 질문은 r0003으로 대체"
         },
         {
           "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0001_20261228_KST.md",
@@ -149,7 +153,7 @@
         }
       ],
       "status": "정식 Release · 사내 연결 및 활성화 미실행",
-      "next_action": "r0007 §2 인증 경로·게시 도구·조회본 권한 확인"
+      "next_action": "모듈 분리 r0003 §7 숫자 두 줄 확인 · 운영 전환 보류"
     },
     {
       "id": "viewer-today-lead",
