@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261228-viewer-072",
+  "title": "L1 Skills · L1 Workspace Viewer 0.7.2",
+  "notes": "Linux Viewer 0.7.2 · 설치 시 기존 화면을 유지하고 Work 읽기 전용 화면을 dist/work/index.html에 별도 배치합니다. 기존 설치 대상에 관리되지 않는 운영 폴더가 있으면 중단합니다. 서비스 자동 전환과 Job 실행은 없습니다. 사전 검사 기준은 Workflow 1.6.78 / Kernel 0.7.49입니다. 운영 연결·메모 보존·실서비스 복귀·구현 독립 리뷰 NOT_RUN. l1-workspace-viewer_v0_7_2_1228.zip SHA-256 ff03f77fbb4dedb8fb60bb09ed4cfd45256bb8c8b89beb8e76d5b920b92bdb65",
+  "updates": [
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.7.2",
+      "zip": "l1-workspace-viewer_v0_7_2_1228.zip",
+      "sha256": "ff03f77fbb4dedb8fb60bb09ed4cfd45256bb8c8b89beb8e76d5b920b92bdb65"
+    }
+  ]
+}
