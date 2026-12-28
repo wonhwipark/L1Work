@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261229-skill-updater-0546",
+  "title": "Skill Updater 0.5.46 \u00b7 managed file recovery",
+  "notes": "Only skill-updater changes. Linux file-level rollback and restart recovery. Verified cleanup defaults to preview. Review local files before enabling retention.apply_verified_cleanup. Leave Viewer enrollment and viewer_in_use_v1 unchanged pending host confirmation. Review automatic self-update policy before staging. Use existing external Bootstrap and confirm VERIFIED. No host activation performed by this release.",
+  "updates": [
+    {
+      "skill": "skill-updater",
+      "version": "0.5.46",
+      "from": "0.5.45",
+      "sha256": "164503875e1c4cc84c35dfc3677895f96a55a2a572dae46460d44633017f5955",
+      "zip": "skill-updater_v0_5_46_1229.zip"
+    }
+  ]
+}
