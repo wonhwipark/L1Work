@@ -108,6 +108,10 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
+          "label": "새 Work 화면 0.7.5 연결 인계 r0001 · 연결 절차, 권한, 복귀"
+        },
+        {
           "file": "L1_VIEWER_073_SEPARATE_INSTALL_PROCEDURE_r0001_20261229_KST.md",
           "label": "0.7.3 별도 폴더 설치 절차 r0001 · 서비스 전환 없음"
         },
@@ -157,7 +161,7 @@
         }
       ],
       "status": "정식 Release · 사내 연결 및 활성화 미실행",
-      "next_action": "모듈 분리 r0003 §7 숫자 두 줄 확인 · 운영 전환 보류"
+      "next_action": "새 Work 화면 연결 인계 r0001 §2 확인 후 09행 회신 · 운영 전환 보류"
     },
     {
       "id": "viewer-today-lead",
