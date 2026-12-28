@@ -79,6 +79,20 @@
       "next_action": "보완 r0001 §7 계약 변경 4건 GPT 판정 후 G0-1 실행본 확인"
     },
     {
+      "id": "code-analyzer-recheck",
+      "title": "Code Analyzer · 사내 재확인",
+      "primary": "L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md",
+      "primary_label": "0.15.12 재측정 r0001",
+      "related": [
+        {
+          "file": "L1_CODE_ANALYZER_Q9_RECHECK_JOB_HANDOFF_r0004_20261227_KST.md",
+          "label": "이전 측정 Job r0004"
+        }
+      ],
+      "status": "0.15.12 게시 / 사내 재측정 대기",
+      "next_action": "인계서 1~3단계 수행 후 A·B 두 줄 회신"
+    },
+    {
       "id": "viewer-analyzer",
       "title": "Viewer · Code Analyzer",
       "primary": "L1_SOURCE_MAP_VIEWER_ANALYZER_DEVELOPMENT_DELIVERY_r0001_20261127_KST.md",
