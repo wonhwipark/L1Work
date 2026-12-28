@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261228-job-list-0455",
+  "title": "L1 Skills · Job List 0.4.55",
+  "notes": "Viewer 읽기 경로 조사 1회 · JOB-20261228-VIEWER-BOUNDARY-01. 고정된 UI와 서버 소스에서 정적 단서만 집계합니다. 메모·업무 데이터·서비스 변경 및 모델 호출 없음. 이전 일회성 요청은 재실행하지 않습니다. 로컬 72건과 격리 환경 업그레이드·중복 차단 통과. 운영 결과와 독립 리뷰 NOT_RUN. job-list_v0_4_55_1228.zip SHA-256 b99544720c8bedc2943617e9d24b4abb1e38bbdb5fc25799b4c855e0fb26466e",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.55",
+      "zip": "job-list_v0_4_55_1228.zip",
+      "sha256": "b99544720c8bedc2943617e9d24b4abb1e38bbdb5fc25799b4c855e0fb26466e"
+    }
+  ]
+}
