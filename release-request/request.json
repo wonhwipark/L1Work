@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261229-job-list-0457",
+  "title": "L1 Skills - job-list 0.4.57",
+  "notes": "job-list 0.4.57 (from 0.4.56). Viewer 대상 등록 Job JOB-20261229-VIEWER-TARGET-01. 0.4.56은 Updater 스크립트가 게시본과 한 바이트라도 다르면 SKIP_UPDATER로 끝났고 설정 문제는 모두 SKIP_CONFIG 하나였다. 0.4.57은 Updater VERSION 0.5.45 이상이면 공식 target add를 실행하고 그 결과가 기대한 한 줄과 같은지로 판단하며, CLI를 쓸 수 없거나 결과가 다르면 그 한 줄을 직접 써 넣고 METHOD_file로 구분한다. 멈춘 이유는 WHY_ 한 단어로 남긴다. 백업, 파일 잠금, 임시 설정, 충돌 시 비활성 등록은 그대로이고 설치와 활성화는 하지 않는다. Linux에서 패키지 시험 92건 통과(0.4.56 77건 대비 새 실패 없음), 게시된 skill-updater 0.5.45 실제 CLI로 상황별 10건 확인. 이전 Job 결과는 원래 ID로 계속 조회된다. NOT_RUN: 사내 호스트 등록, 독립 리뷰.",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.57",
+      "zip": "job-list_v0_4_57_1229.zip",
+      "sha256": "5dba8f29431bcf6e5bb63de36373607e8d53dfa9324c8e9351efbd01b3fd17c9"
+    }
+  ]
+}
