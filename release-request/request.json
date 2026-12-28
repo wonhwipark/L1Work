@@ -1,13 +1,28 @@
 {
-  "tag": "public-skills-20261228-code-analyzer-01512",
-  "title": "L1 Skills - Code Analyzer 0.15.12",
-  "notes": "code-analyzer 0.15.12 (from 0.15.11). 운용 흐름을 점검해 고쳤다. 포인터·참조를 돌려주는 함수가 behavior-doc에서 빠지던 문제와 함수 본문 안의 반복문 매크로를 함수로 세던 문제를 고쳤다. \"OO 기능만 분석해줘\"가 필수 인자 없이 실행되어 항상 실패하던 문제, 등록한 빌드 옵션이 behavior-doc에 반영되지 않던 문제를 고쳤다. 입력이 같으면 behavior-doc이 기존 문서를 돌려준다. route-request --plan-only는 run 폴더를 만들지 않는다. SKILL.md의 버전 이력과 중복 규칙, 쓰지 않는 review 폴더를 뺐다. 0.15.11 이하로 만든 호출 그림과 관계 표는 다시 생성한다. 다른 스킬 변경 없음. NOT_RUN: 사내 L1 코드 재측정, 실제 skillsilent, 업무 호스트 설치, 독립 리뷰.",
+  "tag": "public-skills-20261229-evidence-check-workflow-1685",
+  "title": "L1 Skills · Issue Analyzer 0.11.61, Workflow 1.6.85, Viewer 0.7.6",
+  "notes": "분석 보고서에서 원본에 없는 근거를 걸러 내고, Workflow 스킬 설명서를 주제별로 정리했습니다.\n\n**issue-analyzer 0.11.61**\n- 보고서를 만들기 전에 인용한 로그 줄과 코드 위치(파일, 줄 번호)를 원본과 비교합니다. 원본에 없으면 근거에서 빼고 Appendix에 사유를 남깁니다.\n- 원본을 읽을 수 없거나 위치를 하나로 정할 수 없으면 빼지 않고 미확인 건수로 표시합니다. 분석은 중단하지 않습니다.\n- 인용이 실제로 있는지만 확인합니다. 자유 서술 문장과 원인 판단이 맞는지는 확인하지 않습니다.\n\n**l1-fix-workflow 1.6.85**\n- 버전별 이력이 쌓인 SKILL.md를 주제별로 정리해 약 32,000자에서 약 5,000자로 줄였습니다. 상세 규칙은 references 문서로 나눴습니다.\n- 명령과 실행 동작은 1.6.84와 같습니다. Kernel 0.7.52와 함께 씁니다.\n\n**l1-workspace-viewer 0.7.6**\n- Workflow 1.6.85 / Kernel 0.7.52 조합을 지원 목록에 추가했습니다. Viewer 0.7.5는 이 조합에서 Work 화면을 닫습니다. 다른 기능은 0.7.5와 같습니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**NOT_RUN:** 사내 설치, 실제 사내 로그, 사내 모델의 새 설명서 사용, 독립 리뷰.\n\n- `issue-analyzer_v0_11_61_1229.zip` SHA-256 `a967f90fe740f756c442a11b57c056955b9b2329648ddcf13d01b5767142498b`\n- `l1-fix-workflow_v1_6_85_1229.zip` SHA-256 `e9c5b27a54e858c2f38ecadba06c1ffbd77cc07420bfaf9cc14c8e2ca73719b8`\n- `l1-workspace-viewer_v0_7_6_1229.zip` SHA-256 `c8c8f795af7f528082b2cb5dacc4f9d3353fcd45ae5925f0b2233079b07bfc79`",
   "updates": [
     {
-      "skill": "code-analyzer",
-      "version": "0.15.12",
-      "zip": "code-analyzer_v0_15_12_1228.zip",
-      "sha256": "da9350602785a10325080fae825ac0558ada4128bb57dbf5c9e8a2e8e2e47f71"
+      "skill": "issue-analyzer",
+      "version": "0.11.61",
+      "zip": "issue-analyzer_v0_11_61_1229.zip",
+      "sha256": "a967f90fe740f756c442a11b57c056955b9b2329648ddcf13d01b5767142498b",
+      "from": "0.11.60"
+    },
+    {
+      "skill": "l1-fix-workflow",
+      "version": "1.6.85",
+      "zip": "l1-fix-workflow_v1_6_85_1229.zip",
+      "sha256": "e9c5b27a54e858c2f38ecadba06c1ffbd77cc07420bfaf9cc14c8e2ca73719b8",
+      "from": "1.6.84"
+    },
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.7.6",
+      "zip": "l1-workspace-viewer_v0_7_6_1229.zip",
+      "sha256": "c8c8f795af7f528082b2cb5dacc4f9d3353fcd45ae5925f0b2233079b07bfc79",
+      "from": "0.7.5"
     }
   ]
 }

@@ -64,9 +64,7 @@ def latest():
 
 def fetch_asset(tag, pins, name, folder):
     dest = Path(folder) / name
-    # The repository is private: web download addresses answer 404 even with a token.
-    subprocess.run(['gh', 'release', 'download', tag, '-R', REPO, '-p', name, '-D', str(folder), '--clobber'],
-                   check=True, timeout=300)
+    get('https://github.com/%s/releases/download/%s/%s' % (REPO, tag, name), dest)
     check(sha(dest) == pins[name], 'download digest mismatch: ' + name)
     return dest
 
@@ -176,6 +174,7 @@ def baseline(folder, req):
     for u in req['updates']:
         cur = index['skills'].get(u['skill'])
         check(cur is not None, u['skill'] + ' is not in the index (adding a new skill is not supported)')
+        check(cur['version'] == u['from'], '%s moved to %s since this was built' % (u['skill'], cur['version']))
         check(number(u['version']) > number(cur['version']),
               '%s %s is not newer than published %s' % (u['skill'], u['version'], cur['version']))
         check(u['zip'] not in pins, u['zip'] + ' already exists in Latest')
@@ -184,6 +183,7 @@ def baseline(folder, req):
 
 def verify(folder):
     folder, req = load_request(folder)
+    new_kernel = next((folder / u['zip'] for u in req['updates'] if u['skill'] == 'work-ledger-kernel'), None)
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         rel, pins, index = baseline(t, req)
@@ -203,7 +203,7 @@ def verify(folder):
             for side in (new, old):
                 kernel = side.parent / 'work-ledger-kernel'
                 if side.name != 'work-ledger-kernel':
-                    safe_extract(kzip, kernel)
+                    safe_extract(new_kernel if side is new and new_kernel else kzip, kernel)
             n_old, f_old = run_tests(old, old.parent / 'work-ledger-kernel')
             n_new, f_new = run_tests(new, new.parent / 'work-ledger-kernel')
             fresh = sorted(f_new - f_old)
@@ -300,7 +300,14 @@ def confirm(folder):
     for u in req['updates']:
         item = index['skills'][u['skill']]
         check(item['version'] == u['version'] and item['sha256'] == u['sha256'].lower(), 'not updated: ' + u['skill'])
-    print('RELEASE_VERIFIED', rel['html_url'], 'assets=%d skills=%d' % (len(pins), len(index['skills'])))
+    with tempfile.TemporaryDirectory() as t:
+        for name in ('skill-index.json','SHA256SUMS',*[u['zip'] for u in req['updates']]):
+            path = Path(t)/name
+            get("https://github.com/"+REPO+"/releases/download/"+req['tag']+"/"+name,path)
+            check(sha(path)==pins[name], 'public digest mismatch')
+        sums = {n:h for h,n in (l.split('  ',1) for l in (Path(t)/'SHA256SUMS').read_text().splitlines())}
+        check(sums=={n:d for n,d in pins.items() if n!='SHA256SUMS'}, 'checksum coverage')
+    print('RELEASE_VERIFIED' , rel['html_url'], 'assets=%d skills=%d' % (len(pins), len(index['skills'])))
 
 
 if __name__ == '__main__':

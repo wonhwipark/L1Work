@@ -1,7 +1,7 @@
-name: Publish release request
+name: Issue Analyzer 0.11.61, Workflow 1.6.85, Viewer 0.7.6
 on:
   push:
-    branches: ['release/**', 'claude/**']
+    branches: ['claude/project-thread-k82wkt']
     paths: ['release-request/**']
 concurrency:
   group: l1work-public-skill-release
@@ -24,6 +24,19 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
           "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+      - name: Check every supported Workflow and Kernel pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/venv/bin/python" release-request/review/pair_check.py "$RUNNER_TEMP/attempts.json"'
+      - name: Browser regression on packaged Work using synthetic data
+        run: |
+          "$RUNNER_TEMP/venv/bin/pip" install playwright==1.51.0
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$RUNNER_TEMP/venv/bin/python" release-request/browser_check.py
+          unzip -q release-request/l1-workspace-viewer_*.zip -d "$RUNNER_TEMP/pkg"
+          cp release-request/review/attempt_browser.js "$RUNNER_TEMP/" && cd "$RUNNER_TEMP"
+          npm install --no-save --ignore-scripts playwright@1.51.0
+          node attempt_browser.js pkg/*/releases/*/dist/work/index.html attempts.json
   publish:
     needs: check
     permissions:
