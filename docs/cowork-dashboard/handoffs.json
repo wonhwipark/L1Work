@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
+      "title": "새 Work 화면(Viewer 0.7.5) 연결 인계 · 연결 절차, 권한 설정, 복귀 방법",
+      "published_on": "2026-12-29"
+    },
+    {
       "filename": "L1_VIEWER_073_RELEASE_HANDOFF_r0001_20261229_KST.md",
       "title": "L1 Workspace Viewer 0.7.3 적용 인계 · 지원 조합 1.6.83/0.7.51과 http 접속",
       "published_on": "2026-12-29"
@@ -10,11 +15,6 @@
       "filename": "L1_SKILL_UPDATER_0546_FIX_REQUEST_HANDOFF_r0001_20261229_KST.md",
       "title": "Skill Updater 0.5.46 수정 요청서 r0001",
       "published_on": "2026-12-29"
-    },
-    {
-      "filename": "L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md",
-      "title": "code-analyzer 0.15.12 사내 재확인 인계서 r0001",
-      "published_on": "2026-12-28"
     }
   ]
 }
