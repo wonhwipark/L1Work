@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0002_20261228_KST.md",
+          "label": "공통 화면·Linux 모듈 분리 설계 r0002 · §7 숫자 2줄 회신"
+        },
+        {
           "file": "L1_VIEWER_COMMON_LINUX_MODULE_DESIGN_r0001_20261228_KST.md",
-          "label": "공통 화면·Linux 모듈 분리 설계 r0001 · 차이 확인 2줄"
+          "label": "이전 모듈 분리 설계 r0001 · 질문은 r0002로 대체"
         },
         {
           "file": "L1_VIEWER_LINUX_GAP_SURVEY_REQUEST_r0001_20261228_KST.md",
