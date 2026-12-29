@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0002_20261229_KST.md",
+          "label": "Viewer 0.7.7 통합 r0002 · 새 프로세스 읽기 전용 제한, 설치, 전환, 복귀 · 16~18행"
+        },
+        {
           "file": "L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0001_20261229_KST.md",
-          "label": "Viewer 0.7.7 통합 r0001 · 설치, Linux 연결, Work 메뉴 전환, 복귀 · 16~18행"
+          "label": "이전 0.7.7 통합 r0001 · r0002로 대체"
         },
         {
           "file": "L1_VIEWER_LIVE_SWITCH_HANDOFF_r0002_20261229_KST.md",
@@ -189,7 +193,7 @@
         }
       ],
       "status": "Viewer 0.7.7 화면 수락 가능 · 운영 전환 준비 · 전환 미승인",
-      "next_action": "0.7.7 통합 인계 r0001 §1 전달 → 16·17행 회신 · 운영 전환은 별도 승인"
+      "next_action": "0.7.7 통합 인계 r0002 §1 전달 → 16d 재확인, 17행 회신 · 운영 전환은 별도 승인"
     },
     {
       "id": "viewer-today-lead",
