@@ -108,6 +108,10 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_LIVE_SWITCH_HANDOFF_r0001_20261229_KST.md",
+          "label": "Work 메뉴 운영 전환 r0001 · 확인 16행, 연습 17행, 전환 18행"
+        },
+        {
           "file": "L1_VIEWER_077_WORK_OVERVIEW_HANDOFF_r0001_20261229_KST.md",
           "label": "Work 상세 · 업무 이해 화면 0.7.7과 문서 링크 r0001 · 격리 시험 15행"
         },
@@ -176,8 +180,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "격리 시험 10행 c 재확인 필요 · Viewer 0.7.7 게시 · 합성 시험 통과",
-      "next_action": "업무 이해 화면 r0001 §1 전달 → 격리 시험 15행 회신 · 운영 전환 보류"
+      "status": "Viewer 0.7.7 화면 수락 가능 · 운영 전환 준비 · 전환 미승인",
+      "next_action": "운영 전환 r0001 §1 전달 → 16행과 15행 전체 회신"
     },
     {
       "id": "viewer-today-lead",
