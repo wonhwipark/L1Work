@@ -112,8 +112,12 @@
           "label": "Viewer 0.7.7 메뉴 전환 r0006 · 남은 연결, 재시작 승인, 전환, 복귀 · 17·18행"
         },
         {
+          "file": "L1_KNOWLEDGE_VIEWER_LINK_STRUCTURE_HANDOFF_r0002_20261230_KST.md",
+          "label": "Knowledge 연동 구조 r0002 · 메뉴 전환 뒤 진행 · 남은 확인은 19행"
+        },
+        {
           "file": "L1_KNOWLEDGE_VIEWER_LINK_STRUCTURE_HANDOFF_r0001_20261230_KST.md",
-          "label": "Knowledge 연동 구조 r0001 · Updater와 Source Map에서 Viewer까지, 확인한 것과 남은 확인"
+          "label": "이전 Knowledge 연동 구조 r0001 · r0002로 대체"
         },
         {
           "file": "L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0005_20261230_KST.md",
