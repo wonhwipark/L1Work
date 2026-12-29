@@ -1,0 +1,719 @@
+# Viewer 0.7.7 통합 인계서 · 설치, Linux 연결, Work 메뉴 전환, 복귀
+
+**r0001 · 2026-12-29 KST · L1-WORKSPACE-RAG-20261111-001 · 업무 GPT 및 Linux 실행 담당자용**
+
+**목표**　기존 주소의 Work 메뉴를 누르면 새 Work 화면이 열리게 한다. 기존 주소와 메뉴 구성, Today, Knowledge 기능은 그대로 쓴다. 문제가 생기면 Work 메뉴의 연결만 되돌린다.
+
+이 문서 하나로 끝까지 진행한다. [운영 전환 r0002](L1_VIEWER_LIVE_SWITCH_HANDOFF_r0002_20261229_KST.md)와 r0001을 대체하고, [0.7.7 인계](L1_VIEWER_077_WORK_OVERVIEW_HANDOFF_r0001_20261229_KST.md)와 [별도 설치 절차](L1_VIEWER_073_SEPARATE_INSTALL_PROCEDURE_r0001_20261229_KST.md)에서 필요한 내용을 옮겨 왔다.
+
+| 단계 | 하는 일 | 운영 화면 | 시작 조건 | 회신 |
+|---|---|---|---|---|
+| 1. 확인 (§3) | 메뉴와 실행 환경을 읽기 전용으로 확인 | 그대로 | §1 요청 전달 | 16행 |
+| 2. 설치·연결·연습 (§4~6) | 별도 폴더에 설치하고 새 경로에 연결한 뒤 복귀까지 연습 | 그대로 | 16행 모두 통과 | 17행 |
+| 3. 전환 (§7) | Work 메뉴의 연결 한 곳을 바꿈 | **바뀜** | 17행 모두 통과, 사용자의 **"운영 전환 승인"** | 18행 |
+| 복귀 (§8) | 메뉴 연결을 되돌림 | 원래대로 | 이상이 보이면 바로 | 18행 |
+
+## 1. 업무 GPT에 한 번 전달할 요청
+
+```text
+저장소 wonhwipark/L1Work · 브랜치 main
+handoffs/L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0001_20261229_KST.md
+Work L1-WORKSPACE-RAG-20261111-001. 이번 범위는 1단계 확인과 2단계 설치·연결·연습까지다.
+기존 09·10·13·14·15행의 시험 결과는 재사용하고, 부족한 것만 확인한다.
+§3을 읽기 전용으로 확인한다. 16행이 모두 통과면 §4~6을 이어서 수행하고, 아니면 멈춘다.
+운영 메뉴, 기존 Viewer 서비스와 폴더, 공용 스킬, 원장, 메모, 예약은 바꾸지 않는다.
+기존 Today 메모 데이터의 보존 확인은 제외한다. 메모는 열거나 바꾸지 않는다.
+경로·주소·계정은 업무 환경에만 남기고 16행과 17행 숫자만 회신한다.
+사용자가 "운영 전환 승인"이라고 하기 전에는 §7을 하지 않는다. 막히면 우회하지 말고 멈춘다.
+```
+
+사용자가 이 요청을 전달하면 1·2단계를 진행해도 된다는 뜻이다. 3단계는 포함하지 않는다.
+
+## 2. 지킬 것과 고정 버전
+
+| 유지할 것 | 방법 |
+|---|---|
+| 기존 주소 | 프로토콜, 호스트, 포트를 바꾸지 않는다. 새 Work는 같은 주소 아래 새 경로로만 추가한다 |
+| 메뉴 | 이름, 순서, 개수를 바꾸지 않는다. Work가 여는 곳만 바꾼다 |
+| Today | 화면과 기능을 그대로 둔다. Today 안의 업무 링크는 기존 Work로 간다 |
+| Knowledge | 화면, 주소, Work로 가는 역링크를 그대로 둔다 |
+| 기존 Work | 주소와 서비스를 끄지 않는다. 복귀할 곳이다 |
+| 공용 스킬 | 18행을 회신하기 전에는 Viewer·Workflow·Kernel 공용 설치본을 갱신하지 않는다. 스킬 업데이트는 전환 뒤에 한다 |
+| 메모 | 열거나 옮기거나 바꾸지 않는다. 데이터 보존 확인은 사용자 결정으로 제외했다 |
+
+**버전은 이 표의 조합만 쓴다.** 섞이면 새 화면이 스스로 닫힌다.
+
+| 구성 | 버전 | SHA-256 |
+|---|---|---|
+| [Viewer](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261229-viewer-077/l1-workspace-viewer_v0_7_7_1229.zip) | 0.7.7 | `32062e5d00de058c9892310167062b75e87b79fb68916b65dea778c5f68bf17e` |
+| [Workflow](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261229-viewer-077/l1-fix-workflow_v1_6_85_1229.zip) | 1.6.85 | `e9c5b27a54e858c2f38ecadba06c1ffbd77cc07420bfaf9cc14c8e2ca73719b8` |
+| [Kernel](https://github.com/wonhwipark/L1Work/releases/download/public-skills-20261229-viewer-077/work-ledger-kernel_v0_7_52_1229.zip) | 0.7.52 | `c04183764296b94b76ab45f2ea5bac9b767ae29a6d2c01cab836f51c4139c40a` |
+| `viewer_run_link.py` · 연결부 | §10 | `a513d2e0a5ad5b039c57d36e3fc628958c873adb2dffccc19ca7f607307dbdae` |
+| `work_live.py` · 운영용 덧씌움 | §10 | `28c29dde40332de397938d051bc2f1afeb7113b56fa32e93cb9bb06d577db36f` |
+| `run_work.py` · 시작 파일 | §10 | `ff602243e706a2ae3506c203dd7d91fac702af2ebd777afae09731da3b4d808a` |
+
+## 3. 1단계 · 읽기 전용 확인
+
+| 회신 위치 | 확인할 것 | 1 | 2 |
+|---|---|---|---|
+| 16a | 제외(기존 메모 데이터 보존 확인) | 항상 1 | 쓰지 않음 |
+| 16b | Work 메뉴가 여는 곳만 바꿀 수 있고, 기존 Work 주소는 그대로 열리는가 | 가능 | 불가 |
+| 16c | 새 Work를 기존 서비스와 다른 프로세스로 띄우고 기존 주소 아래 새 경로로 연결할 수 있는가. Python 3.10 이상인가 | 가능 | 불가 |
+| 16d | 새 프로세스의 계정이 운영 원장과 `analysis_runs`를 읽을 수 있고 쓸 수는 없게 할 수 있는가 | 가능 | 불가 |
+| 16e | 기존 Work에만 있는 기능(편집, 담당자·필터 등)을 기존 화면 링크로 계속 쓸 수 있는가 | 없거나 링크로 충분 | 못 쓰게 되는 기능이 있음 |
+
+확인하지 못하면 0이다. 하나라도 1이 아니면 여기서 멈추고 16행만 회신한다.
+
+- **프로세스를 나누는 이유**　한 프로세스는 Workflow와 Kernel을 한 버전씩만 불러온다. 기존 서비스가 다른 버전을 쓸 수 있으므로 섞지 않는다.
+- **메인 화면 안의 탭이라면**　기존 메인 화면에서 Work가 내부 탭이면 그 항목 하나를 링크로 바꾸게 된다. 바꿀 줄과 되돌릴 줄을 미리 적어 둔다. 이 단계에서는 고치지 않는다.
+
+## 4. 2단계 · 공식 Viewer 설치
+
+세 ZIP을 `$T/zip`에 받아 둔다. `~/viewer-live`는 예시 경로다. **운영 폴더, 자동 갱신 폴더, `~/.claude/skills` 밖의 새 폴더**를 쓴다. 전체 경로에 심볼릭 링크가 없어야 한다. 격리 시험 때 만든 폴더는 그대로 두고 새로 설치한다.
+
+```sh
+set -eu
+T=~/viewer-live/0.7.7
+cd "$T/zip"
+sha256sum -c <<'SUMS'
+32062e5d00de058c9892310167062b75e87b79fb68916b65dea778c5f68bf17e  l1-workspace-viewer_v0_7_7_1229.zip
+e9c5b27a54e858c2f38ecadba06c1ffbd77cc07420bfaf9cc14c8e2ca73719b8  l1-fix-workflow_v1_6_85_1229.zip
+c04183764296b94b76ab45f2ea5bac9b767ae29a6d2c01cab836f51c4139c40a  work-ledger-kernel_v0_7_52_1229.zip
+SUMS
+mkdir "$T/pkg" "$T/workflow" "$T/kernel" "$T/link"
+mkdir -p "$T/stage/l1-workspace-viewer" "$T/entry/l1-workspace-viewer"
+unzip -q l1-workspace-viewer_v0_7_7_1229.zip -d "$T/pkg"
+unzip -q l1-fix-workflow_v1_6_85_1229.zip -d "$T/workflow"
+unzip -q work-ledger-kernel_v0_7_52_1229.zip -d "$T/kernel"
+python3 "$T/pkg/l1-workspace-viewer_v0_7_7_1229/install.py" \
+  --dest "$T/stage/l1-workspace-viewer" --entry "$T/entry/l1-workspace-viewer"
+```
+
+설치 결과가 `"package": "STAGED", "active": "UNCHANGED"`여야 한다. 파일만 놓인 상태이고 운영 화면은 바뀌지 않는다. `STOP`이 나오면 폴더를 비우거나 표식을 만들어 우회하지 않는다.
+
+| STOP 코드 | 뜻 | 할 일 |
+|---|---|---|
+| `UNMANAGED_DEST`, `UNMANAGED_ENTRY` | 대상 폴더에 다른 파일이 있다 | 비어 있는 새 폴더를 쓴다 |
+| `LIVE_ROOT_BLOCKED` | 운영 폴더다 | 설치하지 않는다 |
+| `LINK_BLOCKED` | 경로에 심볼릭 링크가 있다 | 실제 경로로 지정한다 |
+| `HASH_MISMATCH`, `BAD_MANIFEST` | 패키지가 손상됐다 | 다시 받는다 |
+| 그 밖의 코드 | 대상이나 버전이 맞지 않는다 | 멈추고 코드를 현장 기록에 남긴다 |
+
+**새 프로세스를 실행할 서비스 계정으로** 사전 검사를 한다.
+
+```sh
+T=~/viewer-live/0.7.7
+R=$T/stage/l1-workspace-viewer/releases/0.7.7
+export PYTHONPATH=$T/link:$R/integration:$T/workflow/l1-fix-workflow:$T/kernel
+python3 -B "$R/integration/preflight.py"
+```
+
+`status`가 `PASS`이고 `combination.loaded`가 `["1.6.85", "0.7.52"]`여야 한다.
+
+## 5. 2단계 · Linux 연결부 적용
+
+### 5.1 파일
+
+§10의 세 파일을 `$T/link`에 저장하고 SHA-256을 §2와 대조한다. UTF-8, BOM 없음, LF, 마지막 줄바꿈 한 개다. 크기는 `viewer_run_link.py` 16,664 bytes, `work_live.py` 3,196 bytes, `run_work.py` 737 bytes다.
+
+`viewer_run_link.py`는 격리 시험에 쓴 파일과 같다. 이것만 운영 원장에 붙이면 **서비스를 켠 뒤 만든 업무 중 실행 기록이 없는 업무의 상세가 열리지 않고, Today와 Knowledge 링크도 나오지 않는다.** `work_live.py`가 이 두 가지를 해결하고 켜고 끄는 값을 더한다.
+
+### 5.2 사내에서 만들 `site_policy.py`
+
+격리 시험에서 쓴 `policy`를 옮기고 두 함수를 더한다. 로그인과 권한은 기존 서버 기능을 부르며, 고정 사용자나 일괄 허용을 쓰지 않는다.
+
+| 이름 | 돌려줄 것 |
+|---|---|
+| `policy.user(environ)` | 요청마다 확인한 로그인 사용자. 없으면 `None` |
+| `policy.scope(user)` | 세션과 권한 범위를 나타내는 불투명 문자열. 계정이나 권한이 바뀌면 새 값 |
+| `policy.work_ids(user)` | 이 사용자가 볼 수 있는 업무 ID 전체 |
+| `policy.can_read(user, work_id, source_id)` | 근거·이벤트 하나하나의 열람 권한. 판단할 수 없으면 `False` |
+| `policy.show_attempts`, `policy.show_overview` | 둘 다 정확히 `True` |
+| `policy.documents(user, work_id, can_read)` | 선택. 열람을 허용한 기존 문서 링크. 문서별 권한을 확인할 수 없으면 넣지 않는다 |
+| `menu_links(user)` | 이 사용자에게 허용한 기존 메뉴. 예: `{"Today": "/…", "Knowledge": "/…", "Viewer": "/…"}`. `Viewer`는 기존 화면으로 가는 링크다 |
+| `enabled()` | 새 화면을 켤 때만 `True`. 재시작 없이 바꿀 수 있는 서버 설정을 읽고, 읽지 못하면 `False` |
+
+`menu_links`의 값은 `/`로 시작하는 같은 서버 경로만 된다. 문서 링크를 쓴다면 다음과 같이 연결한다.
+
+```python
+    @staticmethod
+    def documents(user, wid, can_read):
+        return viewer_run_link.work_documents(
+            docs_root,   # 게시된 Work 문서의 최상위 폴더. 아래에 works/<Work ID>/ 가 있다
+            docs_url,    # 그 폴더가 열리는 기존 주소. 같은 서버의 /경로 또는 https 주소
+            wid,
+            lambda rel: can_open_document(user, wid, rel),  # 기존 문서 권한 함수. True일 때만 표시
+            can_read)
+```
+
+### 5.3 실행과 연결
+
+`run_work:app`은 WSGI 앱이다. 기존에 쓰는 서버 실행 방식으로 **별도 프로세스**를 띄운다. §4의 `PYTHONPATH`에 아래 값을 더한다.
+
+| 환경 변수 | 값 |
+|---|---|
+| `WORK_LEDGER` | 운영 원장의 실제 경로. 계정에는 읽기 권한만 준다 |
+| `WORK_HTML` | `$R/dist/work/index.html`의 실제 경로 |
+| `WORK_PREFIX` | 새 Work 경로. 예: `/work-new/`. `/`로 시작하고 끝난다 |
+| `OLD_WORK` | 기존 Work 경로. 새 경로와 달라야 한다 |
+
+- 기존 서버는 `WORK_PREFIX` 아래 요청만 새 프로세스로 넘긴다. 경로를 잘라 내지 말고 그대로 전달한다. 다른 경로 설정은 고치지 않는다. 새 프로세스가 서버 밖에서 직접 열리지 않게 한다.
+- `STOP ledger not found`나 `live ledger not confirmed`가 나오면 원장 경로를 다시 본다. 빈 폴더나 실행 기록을 만들어 통과시키지 않는다. `old Work must keep its own path`는 두 Work 경로가 같거나 형식이 틀렸다는 뜻이다.
+- 새 프로세스에 원장 쓰기용 환경 변수를 넣지 않는다. 설정, 코드, 원장 폴더를 웹에 공개하지 않는다.
+- 접속 기록에서 쿼리 문자열을 뺀다. 로그아웃할 때 `window.L1Workspace.clear()`를 부른다.
+- 서버 보안 정책이 HTML 안의 스크립트를 막으면 이 경로에 한해 해시 허용을 따로 승인받는다. 정책 전체를 풀지 않는다.
+
+이때까지 새 경로는 메뉴에 없다. 시험 담당자만 주소를 직접 연다.
+
+## 6. 2단계 · 복귀까지 연습
+
+1. **기준 B0 기록**　기존 메인 화면, 메뉴 설정, 연결 코드, 기동 방법의 사본과 SHA-256을 남긴다. 되돌릴 때 쓸 원본이다.
+2. **새 경로 확인**　메뉴를 거치지 않고 새 경로를 열어 17a·17d·17e를 확인한다.
+3. **메뉴 연습**　메뉴 설정의 **시험용 사본**에서 Work 연결을 새 경로로 바꾸고, 확인하고, 되돌린다. 걸린 시간과 손으로 한 일을 적는다. 운영 메뉴와 운영 메모 저장소는 연결하지 않는다.
+4. **끄기 연습**　`enabled`를 끈다. 새 주소가 기존 Work로 넘어가고 조회가 503이면 정상이다. 다시 켠다.
+
+| 회신 위치 | 확인 | 통과 기준 |
+|---|---|---|
+| 17a | 설치와 조회 | `STAGED`, 사전 검사 `PASS`, 머리글 Viewer 0.7.7. 기존 업무와 프로세스를 켠 뒤 만들어진 업무의 상세가 모두 열린다. 확인용 업무를 운영 원장에 새로 만들지 않는다 |
+| 17b | 전환과 복귀 | 기존 → 새 화면 → 기존에 성공하고, 되돌린 메뉴 설정의 해시가 B0와 같다. 끄기 연습도 통과 |
+| 17c | 다른 메뉴 | 연습 전후로 로그인, Today, Knowledge가 같게 열린다. 새 화면의 Today·Knowledge 링크도 열린다 |
+| 17d | 권한과 쓰기 | 계정 두 개의 목록이 분리된다. 권한 없는 업무 403, 로그아웃 401, POST 405. 권한 없는 근거와 문서 링크가 안 보인다. 이 계정의 원장 쓰기는 거부된다 |
+| 17e | 속도 | 실제 업무 수에서 목록과 상세가 각각 3초 안에 열린다 |
+
+17e가 느리면 `policy.work_ids`부터 빠르게 한다. 상세 한 번에 11번 불린다. 권한 회수를 놓치지 않도록 요청 전체에 걸쳐 결과를 저장하지 않는다. 화면은 15초가 지나면 조회를 포기한다.
+
+연습이 끝나면 새 프로세스는 켜 두어도 된다. 메뉴는 기존 그대로 둔다. 16·17행을 회신하고 멈춘다.
+
+## 7. 3단계 · 운영 전환
+
+사용자가 **"운영 전환 승인"**이라고 한 뒤에 한다. 사용이 적은 시간을 고르고, 되돌릴 담당자가 자리에 있어야 한다.
+
+1. 기존 화면과 메뉴 설정의 해시가 B0와 같은지 본다. 다르면 멈추고 §6의 1번부터 다시 한다.
+2. 새 프로세스와 `enabled`가 켜져 있는지, 새 경로의 목록과 상세가 열리는지 본다.
+3. **Work 메뉴의 연결 한 곳만** 새 경로로 바꾸고 새 탭으로 열리게 한다. Today에 입력 중이던 내용이 화면 이동으로 사라지지 않게 하기 위해서다.
+4. 아래를 확인하고 18행을 회신한다.
+
+| 회신 위치 | 확인 | 통과 기준 |
+|---|---|---|
+| 18a | Work 메뉴 | 기존 주소에서 Work를 누르면 새 화면이 열린다. 검색, 상세, 뒤로 가기가 된다 |
+| 18b | 제외(기존 메모 데이터 보존 확인) | 항상 1 |
+| 18c | Today·Knowledge | 전과 같이 열린다. Today의 업무 링크는 기존 Work로 간다 |
+| 18d | 권한 | 다른 계정의 업무가 보이지 않는다 |
+| 18e | 유지 여부 | 1 새 화면 유지, 2 기존 화면으로 복귀함 |
+
+## 8. 복귀
+
+이전 버전을 다시 설치하지 않는다. **다른 사람의 자료가 보이면 묻지 말고 1번부터 바로 한다.**
+
+1. `enabled`를 끈다. 재시작이 필요 없다. 새 주소를 열면 기존 Work로 넘어가고 새 조회는 503으로 닫힌다.
+2. Work 메뉴 연결을 B0로 되돌리고 해시를 대조한다.
+3. 기존 Work, Today, Knowledge가 열리는지 본다.
+4. 새 프로세스만 멈춘다. 다른 프로세스, 원장, 메모는 건드리지 않는다. 설치 폴더와 기록은 원인을 찾을 때까지 남긴다.
+
+| 증상 | 할 일 |
+|---|---|
+| 다른 사용자의 자료가 보임, 권한 오류, Today·Knowledge 이상 | 바로 복귀 |
+| 새 화면 전체가 안 열림 | 바로 복귀 |
+| 업무 하나의 상세만 안 열림 | 그 업무는 기존 Work로 열고 원인을 기록. 전환은 유지 |
+| 문서 링크만 틀림 | `policy.documents`를 빼고 유지 |
+
+원인을 고치기 전에는 다시 전환하지 않는다.
+
+## 9. 회신과 다음 버전
+
+`행번호 abcde 검산` 형식이다. 검산은 `(6 × 행번호 + a + 2b + 3c + 4d + 5e) % 11`을 두 자리로 적는다. 1은 통과, 2는 실패, 0은 미확인 또는 미실행이다.
+
+| 행 | 단계 | 모두 통과 |
+|---|---|---|
+| 16 | 1 확인 | `16 11111 01` |
+| 17 | 2 설치·연결·연습 | `17 11111 07` |
+| 18 | 3 전환 | `18 11111 02` |
+
+15행은 따로 보내지 않는다. 남아 있던 설치와 권한 확인은 17a와 17d에 넣었다. 회신에 경로, 주소, 계정, 업무 ID, 메모 내용, 오류 원문을 넣지 않는다. 버전, 해시, 항목별 결과, 복귀에 걸린 시간은 현장 기록에 남긴다.
+
+**전환 뒤 스킬을 업데이트할 때**　공용 스킬을 갱신해도 새 Work는 `~/viewer-live/0.7.7`의 고정된 사본으로 계속 돈다. 기존 Work가 공용 설치본을 직접 읽는다면 복귀할 곳이 영향을 받으므로 먼저 확인한다. 새 Viewer로 바꿀 때는 새 버전 폴더와 새 프로세스에 §4~6을 다시 하고, 사용자 승인 뒤 새 Work 경로가 가리키는 프로세스만 바꾼다. 메뉴는 다시 고치지 않는다. 새 연결부의 `make_app` 호출 형식이 같으면 `work_live.py`와 `run_work.py`는 그대로 쓴다.
+
+## 10. 저장할 파일
+
+<details>
+<summary>viewer_run_link.py 전체 코드 · 격리 시험과 같은 연결부</summary>
+
+```python
+"""격리 시험용 Linux 연결부. 공식 패키지 밖에 두며 쓰기·기동 기능은 없다."""
+import hashlib
+import json
+import re
+import stat
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import parse_qs, quote
+
+import attempt_read
+import boundary
+import preflight
+from viewer_read import _id, _public
+from l1_fix_workflow.analysis_execution import read_run
+
+WORK = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
+NONE = "NO_ANALYSIS_RUN"
+TEXT = {
+    "QUEUED": "분석 대기 중입니다.", "RUNNING": "분석 진행 중입니다.",
+    "FAILED": "최근 분석 실행이 실패했습니다.", "FLA_FAILED": "최근 로그 분석이 실패했습니다.",
+    "TIMED_OUT": "최근 분석 실행이 시간 초과됐습니다.", "STALE": "최근 분석이 응답하지 않습니다.",
+    "PREFLIGHT_BLOCKED": "로그 분석 전 검사에서 실행이 중단됐습니다.",
+    "FLA_REVIEW_REQUIRED": "로그 분석 결과가 검토를 기다립니다.",
+    "EVIDENCE_PARTIAL": "분석 근거가 일부만 확보됐습니다. 완료 판단을 보류하세요.",
+    "FOLLOWUP_RECORDED": "추가 분석이 기록됐습니다. 확정 여부를 확인하세요.",
+    "SUCCEEDED": "분석 실행이 끝났습니다. 최종안 채택 여부는 별도로 확인하세요.",
+}
+HEADERS = (("Content-Type", "application/json; charset=utf-8"),
+           ("Cache-Control", "private, no-store, max-age=0"),
+           ("Vary", "Cookie, Authorization"), ("X-Content-Type-Options", "nosniff"))
+
+
+DOCS = (("요약", "README", "README.md"), ("요약", "문서 안내", "문서안내.md"), ("요약", "이슈 개요", "ISSUE_OVERVIEW.md"),
+        ("설계", "현재 설계", "DESIGN_CURRENT.md"), ("설계", "수정 설계", "수정설계.md"),
+        ("설계", "구현 설계", "IMPLEMENTATION.md"), ("설계", "MSC", "MSC_VIEW.md"), ("설계", "요구사항", "REQUIREMENTS.md"),
+        ("분석", "논의와 원인", "WORK_DISCUSSION.md"), ("분석", "수정 논의", "수정논의.md"), ("분석", "코드 사실", "CODE_FACTS.md"),
+        ("검증", "시도 이력", "시도이력.md"), ("검증", "수정 노트", "CODE_CHANGE_NOTE.md"))
+FOLDERS = {"design": "설계", "analysis": "분석", "verification": "검증"}
+
+
+class Changed(Exception):
+    pass
+
+
+def _check(ok):
+    if not ok:
+        raise ValueError("inconsistent input")
+
+
+def _exists(path, is_dir=False):
+    try:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return False
+    _check(stat.S_ISDIR(mode) if is_dir else stat.S_ISREG(mode))
+    return True
+
+
+def _unique(pairs):
+    data = dict(pairs)
+    _check(len(data) == len(pairs))
+    return data
+
+
+def _run(path, wid):
+    _check(_exists(path))
+    r = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+    _check(isinstance(r, dict) and r.get("work_id") == wid and r.get("state") in TEXT)
+    _check(_id(r.get("run_id")) and r["run_id"] != NONE)
+    ids = r.get("evidence_ids", [])
+    _check(isinstance(ids, list) and all(map(_id, ids)) and len(ids) == len(set(ids)))
+    return r
+
+
+def _records(root, wid):
+    base = root / "analysis_runs"
+    _check(_exists(base, True))
+    path = base / (wid + ".json")
+    now = _run(path, wid) if _exists(path) else None
+    past = base / "history"
+    runs = {}
+    if _exists(past, True) and _exists(past / wid, True):
+        for p in (past / wid).iterdir():
+            if p.suffix != ".json":
+                continue
+            row = _run(p, wid)
+            _check(p.stem == row["run_id"] and p.stem not in runs)
+            runs[p.stem] = row
+    if now is not None:
+        name = now["run_id"]
+        if name in runs:
+            _check(json.dumps(runs[name], sort_keys=True) == json.dumps(now, sort_keys=True))
+        runs[name] = now
+        # 공식 조회가 시간 초과를 STALE로 계산하는 경우만 상태 차이를 허용한다.
+        live = read_run(root, wid)
+        expected = dict(now)
+        if now["state"] in ("QUEUED", "RUNNING") and live.get("state") == "STALE":
+            expected.update(state="STALE", reason=live.get("reason"))
+        if live != expected:
+            raise Changed()
+        now = live
+    return now, runs
+
+
+def _same(row, wid, rev):
+    return _public(row) and all(
+        d.get("work_id", wid) == wid and type(d.get("revision", rev)) is type(rev)
+        and d.get("revision", rev) == rev for d in (row, row.get("metadata") or {}))
+
+
+def resolve_viewer_run(kernel, wid, can_read, verified_empty, selected_run_id=None):
+    """서버 전용. verified_empty는 원본과 사본 모두 현재·이력이 없다고 확인한 Work 집합."""
+    _check(WORK.fullmatch(wid))
+    record = kernel.viewer_reader().load_record(wid)
+    rev = record["revision"]
+    _check((type(rev) is int and rev >= 0) or _id(rev))
+    if not _public(record):
+        raise PermissionError
+    now, runs = _records(kernel.storage.root, wid)
+    if not now and not runs:
+        _check(wid in verified_empty)
+    owners = defaultdict(set)
+    for rid, row in runs.items():
+        for eid in row.get("evidence_ids", []):
+            owners[eid].add(rid)
+    diag = kernel.work_resume(wid, "diagnostic", journal_limit=2000)
+    stale = {x["id"] for x in diag["lifecycle"]["stale_evidence"]}
+    rows = record["evidence_index"]
+    counts = Counter(x["id"] for x in rows)
+    _check(all(_id(i) and n == 1 for i, n in counts.items()))
+    superseded = {x.get("supersedes") for x in rows if x.get("confidence_state") == "HUMAN_CONFIRMED"}
+    keys, visible, excluded, conflict = set(), defaultdict(set), set(), set()
+    for row in rows:
+        key, eid = row.get("run_id"), row["id"]
+        if key is not None:
+            _check(_id(key) and key != NONE)
+            keys.add(key)
+        links = owners.get(eid, set())
+        if len(links) > 1 or (key and links and key not in links):
+            conflict.add(eid)
+            excluded.update(links)
+            if key:
+                excluded.add(key)
+            continue
+        owner = key or next(iter(links), None)
+        if not owner:
+            continue
+        good = (_same(row, wid, rev) and row.get("confidence_state") == "HUMAN_CONFIRMED"
+                and eid not in stale and eid not in superseded and not row.get("stale")
+                and not row.get("invalidated") and row.get("evidence_id", eid) == eid
+                and (not record.get("spec_digest") or row.get("spec_digest") == record["spec_digest"])
+                and can_read(eid))
+        if good:
+            visible[owner].add(eid)
+        else:
+            excluded.add(owner)
+
+    # 후보를 특정할 수 없으면 실행 ID를 응답에 싣지 않는다.
+    if selected_run_id is not None:
+        if selected_run_id not in runs and not (not runs and visible.get(selected_run_id)):
+            return {"status": "NOT_FOUND"}
+        rid = selected_run_id
+    elif now:
+        rid = now["run_id"]
+    elif runs or len(keys) > 1:
+        return {"status": "AMBIGUOUS"}
+    elif keys:
+        if not visible:
+            return {"status": "UNBOUND"}
+        rid = next(iter(visible))
+    else:
+        rid = NONE
+
+    source = now if now and now["run_id"] == rid else runs.get(rid)
+    state = source["state"] if source else None
+    ids = visible.get(rid, set())
+    listed = set((source or {}).get("evidence_ids", []))
+    complete = bool(source and rid not in excluded and listed <= ids
+                    and state != "EVIDENCE_PARTIAL")
+    events = []
+    for event in diag["context_events"]:
+        md = event.get("metadata") or {}
+        tags = {d[k] for d in (event, md) for k in ("run_id", "source_run_id") if k in d}
+        if tags and (rid == NONE or tags != {rid}):
+            continue
+        refs = {d["evidence_id"] for d in (event, md) if "evidence_id" in d}
+        eid = event["event_id"]
+        if _id(eid) and _same(event, wid, rev) and refs <= ids and can_read(eid):
+            events.append(eid)
+        else:
+            complete = False
+    note = TEXT.get(state, "외부 근거에서 확인한 실행입니다. 실행 상태는 미확인입니다.")
+    if rid == NONE:
+        note = "분석 실행 기록이 없습니다. 허용된 시도와 진행 이력을 표시합니다."
+    return dict(status="NO_RUN" if rid == NONE else "SELECTED", run_id=rid, state=state,
+                revision=rev, revision_source=record["revision_source"], read_digest=record["read_digest"],
+                evidence_ids=sorted(ids), event_ids=sorted(events), complete=complete,
+                analysis=note, conflicts=conflict,
+                run_digest=hashlib.sha256(json.dumps(runs, sort_keys=True).encode()).hexdigest())
+
+
+def work_documents(docs_root, base_url, wid, can_open, can_read):
+    """기존 업무 문서의 링크. 파일을 만들거나 옮기거나 읽어서 내보내지 않는다.
+
+    docs_root: 게시된 Work 문서 사본의 최상위 폴더(works/<Work ID>/ 포함).
+    base_url: 그 폴더가 열리는 기존 주소. 같은 서버 경로(/...) 또는 https 주소.
+    can_open(rel): 이 사용자가 그 문서를 열 수 있으면 True. can_read(id): 근거 ID 권한.
+    """
+    _check(WORK.fullmatch(wid) and ".." not in wid)
+    folder = Path(docs_root) / "works" / wid
+    base = base_url.rstrip("/") + "/works/" + quote(wid) + "/"
+
+    def usable(rel):
+        parts = Path(rel).parts
+        if not parts or Path(rel).is_absolute() or ".." in parts:
+            return False
+        steps = [folder.joinpath(*parts[:n]) for n in range(len(parts) + 1)]
+        return not any(p.is_symlink() for p in steps) and steps[-1].is_file() and can_open(rel) is True
+
+    out = [dict(group=g, label=label, path=base + quote(rel)) for g, label, rel in DOCS if usable(rel)]
+    mapping = folder / "state" / "artifact_publish_map.json"
+    if not mapping.is_symlink() and mapping.is_file():
+        data = json.loads(mapping.read_text(encoding="utf-8"))
+        _check(data.get("work_id") == wid and isinstance(data.get("entries"), list))
+        count = Counter()
+        for row in sorted(data["entries"], key=lambda x: str(x.get("published_path"))):
+            rel, eid = row.get("published_path"), row.get("evidence_id")
+            if not isinstance(rel, str) or not _id(eid):
+                continue
+            parts = Path(rel).parts
+            group = FOLDERS.get(parts[1]) if len(parts) == 3 and parts[0] == "artifacts" else None
+            # 사람이 읽는 보고서만 싣는다. 원시 JSON은 README에서 계속 열 수 있다.
+            if not group or count[group] >= 4 or Path(rel).suffix.lower() not in (".md", ".html", ".pdf"):
+                continue
+            if can_read(eid) and usable(rel):
+                count[group] += 1
+                out.append(dict(group=group, label=Path(rel).stem.split("__")[0][:60], path=base + quote(rel)))
+    return out
+
+
+def _reply(code, status):
+    return code, HEADERS, json.dumps({"status": status}).encode()
+
+
+def _detail(mount, kernel, policy, user, wid, scope, query, inventory, verified_empty):
+    def authorized():
+        g = inventory()
+        if g["scope"] != scope or wid not in g["work_ids"]:
+            raise PermissionError
+
+    def allowed(key):
+        return policy.can_read(user, wid, key) is True
+
+    def snapshot():
+        authorized()
+        item = resolve_viewer_run(kernel, wid, allowed, verified_empty)
+        if item["status"] not in ("SELECTED", "NO_RUN"):
+            return item, None
+        g = {k: item[k] for k in ("revision", "run_id", "complete", "evidence_ids", "event_ids", "analysis")}
+        g.update(allowed=True, scope=scope, work_id=wid,
+                 fields=["title", "stage", "next", "blocker", "finding", "event_text", "analysis"])
+        if policy.show_attempts is True:
+            sources = attempt_read.source_ids(kernel, wid)
+            g["attempt_sources"] = [s for s in sources if s not in item["conflicts"] and allowed(s)]
+            g["fields"].append("attempts")
+            if getattr(policy, "show_overview", False) is True:
+                g["fields"].append("overview")
+                links = getattr(policy, "documents", None)
+                g["documents"] = links(user, wid, allowed) if callable(links) else []
+        return item, g
+
+    for _ in range(2):
+        authorized()
+        grant = None
+
+        def check_access(requested):
+            authorized()
+            if requested != wid or grant is None:
+                raise PermissionError
+            if "attempts" in grant["fields"] and policy.show_attempts is not True:
+                raise PermissionError
+            if "overview" in grant["fields"] and getattr(policy, "show_overview", False) is not True:
+                raise PermissionError
+            for key in ("evidence_ids", "event_ids", "attempt_sources"):
+                if not all(allowed(i) for i in grant.get(key, ())):
+                    raise PermissionError
+            return grant
+
+        try:
+            found, grant = snapshot()
+            if grant is None:
+                authorized()
+                return _reply(200, "unbound")
+            response = mount.read(inventory, check_access, method="GET",
+                                  resource="detail", query_string=query)
+            if response[0] in (401, 403):
+                return response
+            check_access(wid)
+            after = snapshot()
+            check_access(wid)
+            if after == (found, grant):
+                return response
+        except Changed:
+            if grant is not None:
+                check_access(wid)
+            else:
+                authorized()
+        except Exception:
+            if grant is not None:
+                check_access(wid)
+            else:
+                authorized()
+            raise
+    return _reply(409, "mismatch")
+
+
+def make_app(kernel, policy, html_file, *, verified_empty=(), prefix="/work-test/"):
+    """호스트는 인증된 별도 시험 주소에만 연결한다."""
+    html = Path(html_file).resolve(strict=True)
+    release = Path(boundary.__file__).resolve().parents[1]
+    pairs = {"0.7.5": ["1.6.84", "0.7.52"], "0.7.6": ["1.6.85", "0.7.52"],
+             "0.7.7": ["1.6.85", "0.7.52"]}
+    _check(html == release / "dist/work/index.html" and release.name in pairs)
+    _check(prefix.startswith("/") and prefix.endswith("/") and prefix != "/")
+    empty = frozenset(verified_empty)
+    page, mount = html.read_bytes(), boundary.IsolatedWork(kernel)
+
+    def handle(env):
+        user = policy.user(env)
+        if user is None:
+            return _reply(401, "denied")
+        if env["REQUEST_METHOD"] != "GET":
+            code, headers, body = _reply(405, "unavailable")
+            return code, headers + (("Allow", "GET"),), body
+        path = env.get("PATH_INFO", "")
+        if path not in (prefix, prefix + "api/works", prefix + "api/detail"):
+            return _reply(404, "unavailable")
+        check = preflight.check()
+        if not mount.ready or check["status"] != "PASS" or check["checks"]["combination"]["loaded"] != pairs[release.name]:
+            return _reply(503, "unsupported")
+        if path == prefix:
+            return 200, (("Content-Type", "text/html; charset=utf-8"),) + HEADERS[1:], page
+
+        def inventory():
+            if policy.user(env) != user:
+                raise PermissionError
+            return dict(allowed=True, scope=policy.scope(user), complete=True,
+                        work_ids=sorted(policy.work_ids(user)), fields=["title", "state", "updated_at"])
+
+        query = env.get("QUERY_STRING", "")
+        if path.endswith("/works"):
+            return mount.read(inventory, lambda w: {"allowed": False}, method="GET",
+                              resource="works", query_string=query)
+        if len(query) > 1024:
+            return _reply(400, "unavailable")
+        try:
+            p = parse_qs(query, keep_blank_values=True, max_num_fields=2)
+            (wid,), (scope,) = p["work_id"], p["scope"]
+        except (ValueError, KeyError):
+            return _reply(400, "unavailable")
+        if not WORK.fullmatch(wid) or not _id(scope):
+            return _reply(400, "unavailable")
+        return _detail(mount, kernel, policy, user, wid, scope, query, inventory, empty)
+
+    def app(environ, start_response):
+        try:
+            code, headers, body = handle(environ)
+        except PermissionError:
+            code, headers, body = _reply(403, "denied")
+        except Exception:
+            code, headers, body = _reply(503, "unavailable")
+        start_response(f"{code} -", [*headers, ("Content-Length", str(len(body)))])
+        return [body]
+    return app
+```
+
+</details>
+
+<details>
+<summary>work_live.py 전체 코드 · 운영용 덧씌움</summary>
+
+```python
+"""운영용 덧씌움. 시험을 통과한 연결부(viewer_run_link.py)를 고치지 않고 감싼다.
+
+Viewer 버전과 무관하다. 연결부의 make_app 호출 형식이 같으면 그대로 쓴다.
+읽기 전용이며 메뉴, 기존 Work, 메모, 원장을 바꾸지 않는다.
+"""
+import json
+import re
+from pathlib import Path
+from urllib.parse import parse_qs
+
+NAMES = ("Knowledge", "Recovery", "Source Map", "Viewer", "Files", "Today")
+PATH = re.compile(r"/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*/?")
+
+
+def make_live_app(make_app, kernel, policy, html_file, *, ledger_root, prefix, old_work, enabled, menu_links):
+    """ledger_root: 운영 원장의 실제 경로. kernel이 연 경로와 같아야 한다.
+    prefix: 새 Work 주소(/로 끝남). old_work: 그대로 남겨 두는 기존 Work 주소.
+    enabled(): 정확히 True일 때만 새 화면을 연다. 끄면 기존 Work로 보낸다.
+    menu_links(user): 이 사용자에게 허용한 기존 메뉴 {"Today": "/경로"}.
+    """
+    root = Path(ledger_root).resolve(strict=True)
+    runs = root / "analysis_runs"
+    # 원장 경로가 틀리면 빈 목록이 정상처럼 보인다. 기동할 때 막는다.
+    if Path(kernel.storage.root) != root or runs.is_symlink() or not any(runs.glob("*.json")):
+        raise ValueError("live ledger not confirmed")
+    if not PATH.fullmatch(old_work) or old_work.rstrip("/") == prefix.rstrip("/"):
+        raise ValueError("old Work must keep its own path")
+
+    def build(empty=()):
+        return make_app(kernel, policy, html_file, verified_empty=empty, prefix=prefix)
+
+    base = build()
+
+    def app(env, start_response):
+        path = env.get("PATH_INFO", "")
+        if enabled() is not True:
+            page = path == prefix and env.get("REQUEST_METHOD") == "GET"
+            start_response("302 Found" if page else "503 -", [
+                ("Cache-Control", "private, no-store, max-age=0"), ("Content-Length", "0"),
+                *([("Location", old_work)] if page else [])])
+            return [b""]
+        if path == prefix + "api/detail":
+            # 사본이 아니라 원본을 읽으므로, 파일이 없으면 실제로 실행 기록이 없는 업무다.
+            # 읽기 실패, 손상, 이력만 남은 경우는 연결부가 계속 닫는다.
+            wid = parse_qs(env.get("QUERY_STRING", "")[:1024]).get("work_id", [""])[0]
+            return build({wid})(env, start_response)
+        if path != prefix + "api/works":
+            return base(env, start_response)
+        head = []
+        body = b"".join(base(env, lambda status, headers: head.append((status, headers))))
+        status, headers = head[0]
+        if status.startswith("200"):
+            data = json.loads(body)
+            links = menu_links(policy.user(env))
+            data["viewer_links"] = {k: v for k, v in links.items()
+                                    if k in NAMES and isinstance(v, str) and PATH.fullmatch(v)}
+            body = json.dumps(data, ensure_ascii=False).encode()
+            headers = [h for h in headers if h[0] != "Content-Length"] + [("Content-Length", str(len(body)))]
+        start_response(status, headers)
+        return [body]
+    return app
+```
+
+</details>
+
+<details>
+<summary>run_work.py 전체 코드 · 시작 파일</summary>
+
+```python
+"""새 Work 프로세스의 시작 파일. site_policy는 사내에서 만든다."""
+import os
+from pathlib import Path
+
+import viewer_run_link
+import work_live
+from site_policy import enabled, menu_links, policy
+from work_ledger_kernel.kernel import WorkLedgerKernel
+
+ledger = Path(os.environ["WORK_LEDGER"])
+# Kernel은 없는 폴더를 새로 만들 수 있으므로 먼저 확인한다.
+if not (ledger / "analysis_runs").is_dir():
+    raise SystemExit("STOP ledger not found")
+
+app = work_live.make_live_app(
+    viewer_run_link.make_app, WorkLedgerKernel(ledger), policy, os.environ["WORK_HTML"],
+    ledger_root=ledger, prefix=os.environ["WORK_PREFIX"], old_work=os.environ["OLD_WORK"],
+    enabled=enabled, menu_links=menu_links)
+```
+
+</details>
+
+## 11. 확인한 것과 하지 못한 것
+
+- **PASS · 가상 업무**　이 문서의 §4 명령을 새 폴더에서 그대로 실행하고 §10의 코드를 문서에서 꺼내 설치본에 붙였다. 간단한 기존 화면 대역과 별도 프로세스를 HTTP로 연결해, Chrome에서 Work 메뉴 → 새 화면 → 상세 → Today·Knowledge 링크 → 뒤로 가기를 확인했다. 끄기 302와 503, 메뉴 복귀, 새 프로세스를 멈춘 뒤 기존 화면 유지, 403·401·405, 원장 해시 불변, 잘못된 원장 경로의 기동 거부도 통과했다. 기동 뒤 만든 업무, 손상된 실행 기록, 다른 프로세스가 원장에 쓰는 동안의 조회도 시험했다.
+- **제외**　기존 Today 메모 데이터의 보존 확인. 확인하지 않았으므로 보존을 보장하지 않는다.
+- **NOT_RUN**　사내 설치와 연결, 실제 로그인·권한·메뉴, 실제 업무 수에서의 속도, 독립 리뷰, 운영 전환.
