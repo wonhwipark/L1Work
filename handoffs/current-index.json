@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0002_20261229_KST.md",
+          "label": "Work 상세 · 실행 조회·선택·근거 연결 계약 r0002"
+        },
+        {
           "file": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0001_20261229_KST.md",
-          "label": "Work 상세 · 실행 ID 선택과 digest 근거 연결 r0001"
+          "label": "이전 Work 상세 실행 연결 r0001 · r0002로 대체"
         },
         {
           "file": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
@@ -164,8 +168,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "09행 회신 확인 · 실행 ID 연결 보완안 게시 · 격리 시험 미실행",
-      "next_action": "실행 ID·근거 연결 인계 §1 읽기 전용 대조 후 11행 회신 · 운영 전환 보류"
+      "status": "09행 회신 확인 · 실행 연결 계약 r0002 게시 · 격리 시험 미실행",
+      "next_action": "실행 연결 계약 r0002 §2 읽기 전용 대조 후 13행 회신 · 운영 전환 보류"
     },
     {
       "id": "viewer-today-lead",
