@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_077_MENU_SWITCH_HANDOFF_r0006_20261230_KST.md",
+          "label": "Viewer 0.7.7 메뉴 전환 r0006 · 남은 연결, 재시작 승인, 전환, 복귀 · 17·18행"
+        },
+        {
           "file": "L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0005_20261230_KST.md",
-          "label": "Viewer 0.7.7 통합 r0005 · job-list 0.4.60이 메뉴 전환을 이어서 진행 · P·S·D 숫자"
+          "label": "Viewer 0.7.7 통합 r0005 · 설치와 전체 코드 참고용 · 남은 전환은 r0006"
         },
         {
           "file": "L1_VIEWER_077_INTEGRATED_SWITCH_HANDOFF_r0004_20261230_KST.md",
@@ -204,8 +208,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "Viewer 0.7.7 설치·읽기 전용 시험 통과 · 메뉴 전환 승인 · job-list 0.4.60 실행 대기",
-      "next_action": "JOB-20261230-VIEWER-MENU-01 결과의 P·S·D 줄 확인 · S 6번이 1 또는 2면 전환 완료, 6이면 클릭 확인"
+      "status": "Viewer 0.7.7 설치·읽기 전용 시험 통과 · 메뉴 전환 전 · 기존 Viewer 재시작 미승인",
+      "next_action": "r0006 §1 요청 전달 → 17행 회신 → 사용자 \"재시작 승인\" 뒤 전환 → 18행 회신"
     },
     {
       "id": "viewer-today-lead",
