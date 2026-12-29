@@ -450,9 +450,13 @@
     {
       "id": "issue-analyzer-crash",
       "title": "Issue Analyzer · SDM·Crash 사내 모듈",
-      "primary": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md",
-      "primary_label": "sdm2-parser 유지·split-set과 KFLT 구분·v2 목표 r0006",
+      "primary": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0007_20261230_KST.md",
+      "primary_label": "사내 Job 결과 반영 r0007",
       "related": [
+        {
+          "file": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md",
+          "label": "이전 r0006 · sdm2-parser 유지, split-set과 KFLT 구분"
+        },
         {
           "file": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0005_20261229_KST.md",
           "label": "이전 r0005 · SDM 모듈 분리와 61 설치 절차"
@@ -474,8 +478,8 @@
           "label": "이전 r0001 · 덤프 해석 중심"
         }
       ],
-      "status": "설계 방향 동의 / 구현 보류 / SDM 연동부만 독립화 / v1은 임시 호환, v2가 최종 목표",
-      "next_action": "추가 문서 4개 이동 후 61 설치, 업무 GPT가 sdm2-parser 연동과 split-set·KFLT 계약 검토"
+      "status": "설계 방향 동의 / 구현 보류 / 확인 질문 12개 중 7개 답 또는 단서 확보",
+      "next_action": "업무 GPT가 단서 4개와 KFLT, crash report, split-set 확인"
     }
   ]
 }
