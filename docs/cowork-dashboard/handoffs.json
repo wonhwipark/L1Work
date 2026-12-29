@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0002_20261229_KST.md",
+      "title": "Work 상세의 실행 조회·선택·근거 연결 계약 · Linux 연결부 적용 인계",
+      "published_on": "2026-12-29"
+    },
+    {
       "filename": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0001_20261229_KST.md",
       "title": "Work 상세가 열리지 않거나 근거가 빠질 때 · Linux Viewer 연결 인계",
       "published_on": "2026-12-29"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_VIEWER_075_WORK_SCREEN_CONNECTION_HANDOFF_r0001_20261229_KST.md",
       "title": "새 Work 화면(Viewer 0.7.5) 연결 인계 · 연결 절차, 권한 설정, 복귀 방법",
-      "published_on": "2026-12-29"
-    },
-    {
-      "filename": "L1_VIEWER_073_RELEASE_HANDOFF_r0001_20261229_KST.md",
-      "title": "L1 Workspace Viewer 0.7.3 적용 인계 · 지원 조합 1.6.83/0.7.51과 http 접속",
       "published_on": "2026-12-29"
     }
   ]
