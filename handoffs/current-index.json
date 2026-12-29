@@ -414,11 +414,16 @@
     {
       "id": "issue-analyzer-crash",
       "title": "Issue Analyzer · Crash 분석 모듈",
-      "primary": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md",
-      "primary_label": "사내 crash 모듈 설계 인계 r0001",
-      "related": [],
-      "status": "사내 설계 인계 / crash 입력 형태 미확인 / 코어 연결부·사내 구현 NOT_RUN",
-      "next_action": "업무 GPT가 crash 입력 형태와 사내 활성본 버전 확인 후 모듈 설계"
+      "primary": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0002_20261229_KST.md",
+      "primary_label": "시나리오 역추적 중심 설계 인계 r0002",
+      "related": [
+        {
+          "file": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md",
+          "label": "이전 r0001 · 덤프 해석 중심"
+        }
+      ],
+      "status": "사내 설계 인계 / crash 입력 형태·정상 시나리오 자료 미확인 / 코어 보완·사내 구현 NOT_RUN",
+      "next_action": "업무 GPT가 crash 입력과 정상 시나리오 자료 확인 후 역추적 중심으로 설계"
     }
   ]
 }
