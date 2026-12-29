@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_VIEWER_077_MENU_SWITCH_HANDOFF_r0006_20261230_KST.md",
+      "title": "Viewer 0.7.7 Work 메뉴 전환 인계서 · 남은 연결, 재시작, 복귀",
+      "published_on": "2026-12-30"
+    },
+    {
       "filename": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0003_20261229_KST.md",
       "title": "Work 상세에서 최종안과 근거 확인하기 · Linux 연결부 격리 시험",
       "published_on": "2026-12-29"
@@ -9,11 +14,6 @@
     {
       "filename": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0002_20261229_KST.md",
       "title": "Work 상세의 실행 조회·선택·근거 연결 계약 · Linux 연결부 적용 인계",
-      "published_on": "2026-12-29"
-    },
-    {
-      "filename": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0001_20261229_KST.md",
-      "title": "Work 상세가 열리지 않거나 근거가 빠질 때 · Linux Viewer 연결 인계",
       "published_on": "2026-12-29"
     }
   ]
