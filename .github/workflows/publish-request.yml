@@ -1,7 +1,7 @@
-name: job-list 0.4.61 stable · Issue Analyzer crash module questions
+name: job-list 0.4.62 stable · Viewer and Knowledge link questions
 on:
   push:
-    branches: ['release/job-list-0461-stable-20261230']
+    branches: ['release/job-list-0462-stable-20261230']
     paths: ['release-request/**']
 concurrency:
   group: l1work-public-skill-release
