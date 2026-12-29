@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261230-job-list-0461",
+  "title": "L1 Skills - job-list 0.4.61",
+  "notes": "job-list 0.4.61 (from 0.4.60). Issue Analyzer SDM·crash 모듈 설계 인계서 r0006의 확인 질문 12개(U1~U12)에 숫자로 답하는 읽기 전용 Job JOB-20261230-IA-CRASH-QUESTIONS-01을 넣었습니다.\n\n- 설치된 `sdm2-parser`와 crash 스킬의 코드·문서, 끝난 SDM 변환의 시작·종료 시각만 읽습니다. parser를 실행하지 않고 로그, SDM, crash report, 심볼 파일을 열지 않습니다. 모델 호출 0회입니다.\n- 결과는 `A:` 답, `E:` 근거의 세기(1 확인, 2 문구에서 찾은 단서, 0 없음), `T:` 변환 건수와 최대 초입니다. 코드, 경로, 로그, 키워드가 없습니다. **0은 확인하지 못함**입니다.\n- 승인 범위(10번)와 자료 확보 여부(11번)는 사람이 답해야 하므로 항상 0입니다. 나머지 0과 단서는 README의 요청문을 업무 GPT에 전달해 채웁니다.\n- 설치, 설정, 스킬은 바꾸지 않습니다. 이전 Job 결과는 원래 ID로 계속 조회됩니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 패키지 시험 129건 통과. skill-updater 0.5.48이 있는 새 홈에서 0.4.60 → 0.4.61 설치, 접수, 1회 실행, 두 Job 결과 조회. parser는 모의 파일입니다.\n**NOT_RUN:** 사내 설치와 실행, 실제 `sdm2-parser`와 crash 스킬, 독립 리뷰.",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.61",
+      "zip": "job-list_v0_4_61_1230.zip",
+      "sha256": "13d5a3c6b6bf5879b85e1d571584cb354a70676b4efe3683403b838ad16b8c61",
+      "from": "0.4.60"
+    }
+  ]
+}
