@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261229-skill-updater-0548",
+  "title": "Skill Updater 0.5.48 · 새 버전 스스로 설치",
+  "notes": "Skill Updater만 바꿨습니다. 새 Updater를 받아 두기만 하던 것을, 켜 둔 호스트에서는 갱신이 끝날 때 스스로 설치합니다.\n\n**켜기**\n- 기본값은 그대로 수동입니다. `skill-updater self-update on`을 한 번 실행한 호스트만 자동으로 설치합니다.\n- cron, MCP, AutoTask 설정은 바꾸지 않습니다. 상태는 `self-update status`, 끄기는 `self-update off`, 되돌리기는 `self-update rollback`입니다.\n\n**0.5.47에서 올리기**\n- 0.5.47은 이 버전을 받아 두기만 하므로 한 번은 직접 적용해야 합니다. ZIP을 풀어 `python3 install.py`를 실행하거나, 기존 외부 Bootstrap의 `apply --approve-manual-canary`를 씁니다. 순서는 패키지의 `DEPLOY_BOOTSTRAP.md`에 있습니다.\n\n**함께 고친 문제**\n- 직접 설치한 뒤 남은 대기 기록과, 강제 종료된 설치의 잠금 파일이 다음 갱신을 막던 문제\n- 교체 도중 꺼지면 설치 폴더가 없어질 수 있던 문제. 파일을 하나씩 교체하고, 중단되면 다음 실행이 되돌립니다.\n- 실행하면 깨지는 버전이 설치되던 문제. 설치 전에 실제 설정으로 조회까지 확인하고, 세 번 실패하면 그 버전을 보류합니다.\n- 자동 교체 때 직접 넣은 파일과 실행 권한이 빠지고 백업마다 data가 복사되던 문제\n- 두 갱신이 동시에 시작되면 한쪽이 실패할 수 있던 문제\n\n**확인:** 패키지 시험 243개, 자체점검 70개, Linux 시험 환경의 실제 갱신·예약·cron 실행, 단계별 강제 종료와 디스크 부족, 다른 스킬 19개가 0.5.47과 똑같이 설치되는지 비교.\n**NOT_RUN:** 업무 호스트, 실제 MCP 연결, systemd 타이머, NFS 홈 폴더, Windows.\n\n다른 스킬 파일은 그대로입니다.\n\n- `skill-updater_v0_5_48_1229.zip` SHA-256 `44ba507a07ba3db744f0ff1bf25f0deb5f8b9f9cd91a829b798a9276aee61e2a`",
+  "updates": [
+    {
+      "skill": "skill-updater",
+      "version": "0.5.48",
+      "from": "0.5.47",
+      "sha256": "44ba507a07ba3db744f0ff1bf25f0deb5f8b9f9cd91a829b798a9276aee61e2a",
+      "zip": "skill-updater_v0_5_48_1229.zip"
+    }
+  ]
+}
