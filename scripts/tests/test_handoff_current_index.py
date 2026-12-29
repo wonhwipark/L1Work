@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -78,6 +79,23 @@ class HandoffIndexTests(unittest.TestCase):
         self.assertIn("[참조](EXAMPLE_HANDOFF_r0001.md)", page)
         self.assertIn("다음 조치　검증", page)
         self.assertEqual(page.count("<details>"), page.count("</details>"))
+
+    def test_shows_file_name_and_first_upload_time_in_kst(self):
+        name = "EXAMPLE_HANDOFF_r0002.md"
+        doc = self.root / "handoffs" / name
+        for body, when in [("# New\n", "2026-01-01T15:30:00+0000"),
+                           ("# Edited\n", "2026-01-05T00:00:00+0000")]:
+            doc.write_text(body)
+            subprocess.run(["git","add","."], cwd=self.root, check=True)
+            subprocess.run(["git","commit","-qm","doc"], cwd=self.root, check=True,
+                           env={**os.environ, "GIT_COMMITTER_DATE": when})
+        self.assertIn(f"[`{name}`]({name}) · 올린 시간 2026-01-02 00:30", self.render())
+        self.data["projects"][0]["related"] = [{"file":name,"label":"참조"}]
+        self.save()
+        page = self.render()
+        self.assertIn(f"[`{name}`]({name}) · 올린 시간 2026-01-02 00:30 · [참조]({name})", page)
+        self.assertIn("<br>`EXAMPLE_HANDOFF_r0001.md`<br>올린 시간 ", page)
+        self.assertIn(f"- **2026-01-02 00:30**　[`{name}`]({name})", page)
 
     def test_missing_file_rejected(self):
         self.data["projects"][0]["primary"] = "../missing.md"
