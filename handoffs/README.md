@@ -7,7 +7,7 @@
 
 ## 최근 변경
 
-- **12/29**　[Issue Analyzer · Crash 분석 모듈](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md) · 업무 GPT가 계약을 검토하고 미확인 7건 확인
+- **12/29**　[Issue Analyzer · Crash 분석 모듈](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0004_20261229_KST.md) · 업무 GPT가 계약 검토, core drift 목록 확인, 추출 시간 실측
 - **12/29**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md) · 실행 연결 r0003 §1 전달 → 격리 시험 10·14행 회신 · 운영 전환 보류
 - **12/28**　[Code Analyzer · 사내 재확인](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) · 인계서 1~3단계 수행 후 A·B 두 줄 회신
 
@@ -145,7 +145,7 @@
 |---|---|---|
 | Code Analyzer · 사내 재확인 | [0.15.12 재측정 r0001](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) | `L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md` |
 | Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
-| Issue Analyzer · Crash 분석 모듈 | [provider 계약·코어 변경 설계 r0003](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md) | `L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md` |
+| Issue Analyzer · Crash 분석 모듈 | [전용 독립 provider 계약·코어 변경 설계 r0004](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0004_20261229_KST.md) | `L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0004_20261229_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
 | TL 데일리 업무 개선 | [아침 확인 · 읽기 전용 페이지 r0004](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md) | `L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md` |
 | Viewer · 모듈 구조 보기 | [구조 보기 r0004 · 두 경로 병행 검증](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) | `L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md` |
@@ -166,11 +166,11 @@
 - 다음 조치　활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
 - 관련 문서　[Job List v0.4.40 · 진단 인계 공개 r0003](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md)
 
-**Issue Analyzer · Crash 분석 모듈** · 2026-12-29 21:01
+**Issue Analyzer · Crash 분석 모듈** · 2026-12-29 21:17
 
-- 상태　G0 결과 반영 설계 / 구현 보류 / 미확인 7건
-- 다음 조치　업무 GPT가 계약을 검토하고 미확인 7건 확인
-- 관련 문서　[이전 r0002 · 시나리오 역추적 원칙](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0002_20261229_KST.md) · [이전 r0001 · 덤프 해석 중심](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md)
+- 상태　설계 방향 동의 / 구현 보류 / 300초 초과·재개는 실측 후 확정
+- 다음 조치　업무 GPT가 계약 검토, core drift 목록 확인, 추출 시간 실측
+- 관련 문서　[이전 r0003 · 부분 성공과 재개 초안](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md) · [이전 r0002 · 시나리오 역추적 원칙](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0002_20261229_KST.md) · [이전 r0001 · 덤프 해석 중심](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md)
 
 **L1 TX 기술 공유** · 2026-12-22 08:28
 
