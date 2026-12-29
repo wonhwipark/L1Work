@@ -7,8 +7,8 @@
 
 ## 최근 변경
 
+- **12/30**　[Issue Analyzer · SDM·Crash 사내 모듈](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0007_20261230_KST.md) · 업무 GPT가 단서 4개와 KFLT, crash report, split-set 확인
 - **12/30**　[Viewer · Workflow · Ledger](L1_VIEWER_WORKFLOW_LEDGER_INTEGRATED_HANDOFF_r0007_20261218_KST.md) · r0006 §1 요청 전달 → 17행 회신 → 사용자 "재시작 승인" 뒤 전환 → 18행 회신
-- **12/29**　[Issue Analyzer · SDM·Crash 사내 모듈](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md) · 추가 문서 4개 이동 후 61 설치, 업무 GPT가 sdm2-parser 연동과 split-set·KFLT 계약 검토
 - **12/28**　[Code Analyzer · 사내 재확인](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) · 인계서 1~3단계 수행 후 A·B 두 줄 회신
 
 > 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
@@ -145,7 +145,7 @@
 |---|---|---|
 | Code Analyzer · 사내 재확인 | [0.15.12 재측정 r0001](L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md) | `L1_CODE_ANALYZER_01512_RECHECK_HANDOFF_r0001_20261228_KST.md` |
 | Issue Analyzer · Core Drift 진단 | [사내 변경 통합·안전 갱신 r0001](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md) | `L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_INTEGRATION_HANDOFF_r0001_20261223_KST.md` |
-| Issue Analyzer · SDM·Crash 사내 모듈 | [sdm2-parser 유지·split-set과 KFLT 구분·v2 목표 r0006](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md) | `L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md` |
+| Issue Analyzer · SDM·Crash 사내 모듈 | [사내 Job 결과 반영 r0007](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0007_20261230_KST.md) | `L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0007_20261230_KST.md` |
 | L1 TX 기술 공유 | [L1 TX Overview v0.1 · HTML 원본](L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md) | `L1_TX_OVERVIEW_HANDOFF_r0001_20261222_KST.md` |
 | TL 데일리 업무 개선 | [아침 확인 · 읽기 전용 페이지 r0004](L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md) | `L1_TL_DAILY_WORK_IMPROVEMENT_r0004_20261227_KST.md` |
 | Viewer · 모듈 구조 보기 | [구조 보기 r0004 · 두 경로 병행 검증](L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md) | `L1_STRUCTURE_VIEW_CONCEPT_HO_r0004_20261227_KST.md` |
@@ -166,11 +166,11 @@
 - 다음 조치　활성본·개발본 및 공개 원본 고정 후 기능 단위 통합·회귀 검증
 - 관련 문서　[Job List v0.4.40 · 진단 인계 공개 r0003](L1_ISSUE_ANALYZER_V01152_TO_V01158_CORE_DRIFT_HANDOFF_PUBLIC_r0003_20261223_KST.md)
 
-**Issue Analyzer · SDM·Crash 사내 모듈** · 2026-12-29 22:42
+**Issue Analyzer · SDM·Crash 사내 모듈** · 2026-12-30 07:55
 
-- 상태　설계 방향 동의 / 구현 보류 / SDM 연동부만 독립화 / v1은 임시 호환, v2가 최종 목표
-- 다음 조치　추가 문서 4개 이동 후 61 설치, 업무 GPT가 sdm2-parser 연동과 split-set·KFLT 계약 검토
-- 관련 문서　[이전 r0005 · SDM 모듈 분리와 61 설치 절차](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0005_20261229_KST.md) · [이전 r0004 · 전용 독립 provider 계약](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0004_20261229_KST.md) · [이전 r0003 · 부분 성공과 재개 초안](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md) · [이전 r0002 · 시나리오 역추적 원칙](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0002_20261229_KST.md) · [이전 r0001 · 덤프 해석 중심](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md)
+- 상태　설계 방향 동의 / 구현 보류 / 확인 질문 12개 중 7개 답 또는 단서 확보
+- 다음 조치　업무 GPT가 단서 4개와 KFLT, crash report, split-set 확인
+- 관련 문서　[이전 r0006 · sdm2-parser 유지, split-set과 KFLT 구분](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0006_20261229_KST.md) · [이전 r0005 · SDM 모듈 분리와 61 설치 절차](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0005_20261229_KST.md) · [이전 r0004 · 전용 독립 provider 계약](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0004_20261229_KST.md) · [이전 r0003 · 부분 성공과 재개 초안](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0003_20261229_KST.md) · [이전 r0002 · 시나리오 역추적 원칙](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0002_20261229_KST.md) · [이전 r0001 · 덤프 해석 중심](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md)
 
 **L1 TX 기술 공유** · 2026-12-22 08:28
 
