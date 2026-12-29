@@ -410,6 +410,15 @@
       ],
       "status": "구현 인계 · 운영본 확인·구현·시험 NOT_RUN · Viewer 연결은 별도 승인",
       "next_action": "Jira 필터 3개로 시작하고 별도 페이지 구현 전 §3의 여섯 항목 확인"
+    },
+    {
+      "id": "issue-analyzer-crash",
+      "title": "Issue Analyzer · Crash 분석 모듈",
+      "primary": "L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0001_20261229_KST.md",
+      "primary_label": "사내 crash 모듈 설계 인계 r0001",
+      "related": [],
+      "status": "사내 설계 인계 / crash 입력 형태 미확인 / 코어 연결부·사내 구현 NOT_RUN",
+      "next_action": "업무 GPT가 crash 입력 형태와 사내 활성본 버전 확인 후 모듈 설계"
     }
   ]
 }
