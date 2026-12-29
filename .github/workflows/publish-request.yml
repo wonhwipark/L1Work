@@ -1,0 +1,54 @@
+name: Viewer 0.7.7 stable · work overview
+on:
+  push:
+    branches: ['release/l1-viewer-077-stable-20261229']
+    paths: ['release-request/**']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check packages and compare tests with the published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
+          "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+      - name: Check every supported Workflow and Kernel pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/venv/bin/python" release-request/review/pair_check.py "$RUNNER_TEMP/attempts.json" "$RUNNER_TEMP/overview.json"'
+      - name: Browser regression on packaged Work using synthetic data
+        run: |
+          "$RUNNER_TEMP/venv/bin/pip" install playwright==1.51.0
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$RUNNER_TEMP/venv/bin/python" release-request/browser_check.py
+          unzip -q release-request/l1-workspace-viewer_*.zip -d "$RUNNER_TEMP/pkg"
+          cp release-request/review/attempt_browser.js release-request/review/overview_browser.js "$RUNNER_TEMP/" && cd "$RUNNER_TEMP"
+          npm install --no-save --ignore-scripts playwright@1.51.0
+          node attempt_browser.js pkg/*/releases/*/dist/work/index.html attempts.json
+          node overview_browser.js pkg/*/releases/*/dist/work/index.html overview.json
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish as Latest and read it back
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 release-request/publish_release.py publish release-request
