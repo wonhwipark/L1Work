@@ -108,8 +108,12 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_077_WORK_OVERVIEW_HANDOFF_r0001_20261229_KST.md",
+          "label": "Work 상세 · 업무 이해 화면 0.7.7과 문서 링크 r0001 · 격리 시험 15행"
+        },
+        {
           "file": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0003_20261229_KST.md",
-          "label": "Work 상세 · 실행·근거 연결 r0003 및 격리 시험 10·14행"
+          "label": "실행·근거 연결 r0003 · 시험 준비와 중단 조건"
         },
         {
           "file": "L1_VIEWER_WORK_RUN_EVIDENCE_HANDOFF_r0002_20261229_KST.md",
@@ -172,8 +176,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "09·13행 확인 · 실행 연결 r0003 합성 시험 통과 · 현장 격리 시험 대기",
-      "next_action": "실행 연결 r0003 §1 전달 → 격리 시험 10·14행 회신 · 운영 전환 보류"
+      "status": "격리 시험 10행 c 재확인 필요 · Viewer 0.7.7 게시 · 합성 시험 통과",
+      "next_action": "업무 이해 화면 r0001 §1 전달 → 격리 시험 15행 회신 · 운영 전환 보류"
     },
     {
       "id": "viewer-today-lead",
