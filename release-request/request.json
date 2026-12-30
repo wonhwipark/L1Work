@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0468",
+  "title": "L1 Skills · job-list 0.4.68 · 지식 조회 시험과 issue-analyzer 등록",
+  "notes": "지식 업데이터의 지식 조회를 시험하고, 조건이 모두 맞을 때만 issue-analyzer에 등록하는 Job을 넣었습니다. 자동으로 한 번 실행되며 붙여 넣을 요청문은 없습니다.\n\n**job-list 0.4.68** (JOB-20261231-KNOWLEDGE-CONNECT-01)\n- issue-analyzer와 같은 방식으로 `l1-knowledge-updater`를 조회하고, 결과를 원본 문서의 승인 표시와 비교합니다.\n- 통과하면 issue-analyzer의 `l1-workspace` 지식 사이트에 등록하고 다시 읽어 확인합니다. 실패하면 원래 설정으로 되돌리고, 이미 있는 등록은 바꾸지 않습니다.\n- 0.4.67이 README 문서와 그룹 스킬 폴더를 빠뜨린 것을 고치고, 해당하는 16개 질문에 다시 답합니다.\n- 바꾸는 것은 issue-analyzer의 지식 사이트 설정 하나입니다. 지식 문서, Source Map, 업데이터는 바꾸지 않습니다. 모델 호출 0회입니다.\n- 결과는 숫자뿐이며 문서 내용, 경로, 이름, 검색어가 없습니다.\n\n**되돌리기:** `skillsilent run issue-analyzer knowledge-provider-set -- --site l1-workspace --disabled --json`\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 패키지 시험, 가상 환경에서 0.4.67 위에 설치, 실제 issue-analyzer 0.11.65로 등록과 해제, 등록 실패 뒤 복귀, 결과 조회.\n**NOT_RUN:** 업무 호스트 실행, 실제 지식 업데이터와 문서, 독립 리뷰.\n\n- `job-list_v0_4_68_1231.zip` SHA-256 `e7833b2a65769dbc65a6cefca8281c6864ccf2d4356cdea471877fbdf325230d`\n",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.68",
+      "zip": "job-list_v0_4_68_1231.zip",
+      "sha256": "e7833b2a65769dbc65a6cefca8281c6864ccf2d4356cdea471877fbdf325230d",
+      "from": "0.4.67"
+    }
+  ]
+}
