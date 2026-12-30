@@ -157,6 +157,7 @@ def run_tests(root, kernel):
                 for c in ET.parse(xml).getroot().iter('testcase'):
                     if any(x.tag in ('failure', 'error') for x in c):
                         failed.add(f.name + '::' + c.get('name', ''))
+                        print('  ', f.name, c.get('name', ''), ' '.join((x.get('message') or '') for x in c)[:300].replace('\n', ' '), flush=True)
                 return failed
             except (subprocess.TimeoutExpired, OSError, ET.ParseError):
                 return {f.name + '::<no result>'}

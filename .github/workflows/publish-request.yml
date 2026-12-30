@@ -24,11 +24,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
           "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
-      - name: Show the upgrade test when the comparison stopped
-        if: failure()
+      - name: Repeat the tests that start and stop the new Work
         run: |
           unzip -q release-request/job-list_*.zip -d "$RUNNER_TEMP/jl" && cd "$RUNNER_TEMP/jl/job-list"
-          "$RUNNER_TEMP/venv/bin/python" -B -m pytest -q -p no:cacheprovider tests/test_viewer_upgrade.py
+          for i in $(seq 20); do
+            "$RUNNER_TEMP/venv/bin/python" -B -m pytest -q -x -p no:cacheprovider tests/test_viewer_upgrade.py -k "own_service_from or stopped_one_from"
+          done
   publish:
     needs: check
     permissions:
