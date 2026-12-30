@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-viewer-082",
+  "title": "L1 Skills · Viewer 0.8.2",
+  "notes": "읽던 화면이 갱신 때문에 움직이지 않도록 고치고, 다음 버전부터 Skill Updater 갱신만으로 화면이 바뀔 수 있게 준비했습니다. **이 게시만으로 사내 화면은 바뀌지 않습니다.**\n\n**Viewer 0.8.2**\n- 1분마다 갱신해도 목록과 상세에서 보던 자리가 그대로입니다. 다른 탭에 다녀와도 펼친 항목과 자리가 남습니다.\n- 한 번 읽지 못해도 보던 내용, 연 업무, 검색어가 남고 아래에 알림이 나옵니다. 권한이 없어진 경우에는 지금처럼 지웁니다.\n- 긴 남은 일은 전체를 볼 수 있고, 앞부분만 있는 글은 \"앞부분\"이라고 적고 README로 연결합니다.\n- 서버가 새 버전으로 바뀌면 열린 탭에 새로고침 알림이 나옵니다. 저절로 바뀌지는 않습니다.\n- 설치 폴더에 기존 Viewer 서버(wikiui-live)가 있어도 그 폴더를 건드리지 않고 설치합니다.\n- 지원하는 Workflow·Kernel 조합과 연결 방식 번호를 integration/contract.json에 적었습니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 가상 원장, 다섯 Workflow·Kernel 조합, Chrome 시험, 실제 Skill Updater 0.5.48로 설치.\n**NOT_RUN:** 사내 설치와 교체, 실제 사용자 확인, 독립 리뷰.\n\n- `l1-workspace-viewer_v0_8_2_1231.zip` SHA-256 `85819d3d22dbe7a2cef85157b4dc287c19a2c8799b6304d8fd54fd3ea21c3ba6`\n",
+  "updates": [
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.8.2",
+      "zip": "l1-workspace-viewer_v0_8_2_1231.zip",
+      "sha256": "85819d3d22dbe7a2cef85157b4dc287c19a2c8799b6304d8fd54fd3ea21c3ba6",
+      "from": "0.8.1"
+    }
+  ]
+}

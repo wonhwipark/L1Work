@@ -1,0 +1,59 @@
+name: Viewer 0.8.2 stable · steady Work screen
+on:
+  push:
+    branches: ['release/viewer-082-stable-20261231']
+    paths: ['release-request/**']
+concurrency:
+  group: l1work-public-skill-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'wonhwipark/L1Work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check packages and compare tests with the published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
+          "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+      - name: Check every supported Workflow and Kernel pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/venv/bin/python" release-request/review/pair_check.py "$RUNNER_TEMP/attempts.json" "$RUNNER_TEMP/overview.json"'
+      - name: Browser checks on the packaged Work and the published Viewer 0.5.8, synthetic data
+        run: |
+          python3 release-request/browser_check.py
+          export CHROME_BIN="$(command -v google-chrome)"
+          unzip -q release-request/l1-workspace-viewer_*.zip -d "$RUNNER_TEMP/pkg"
+          unzip -q l1-workspace-viewer-wiki-integrated_v0_5_8_1127.zip -d "$RUNNER_TEMP/old"
+          cp release-request/review/*.js "$RUNNER_TEMP/" && cd "$RUNNER_TEMP"
+          npm install --no-save --ignore-scripts playwright@1.51.0
+          H="$(ls pkg/*/releases/*/dist/work/index.html)"
+          node attempt_browser.js "$H" attempts.json
+          node steady_browser.js "$H" overview.json
+          node overview_browser.js "$H" overview.json
+          node navigation_browser.js "$H" new-work-menu.js
+          node navigation_browser.js "$H" new-work-menu.js li
+          node preferences_browser.js old/viewer-wiki-ui "$H" new-work-menu.js
+  publish:
+    needs: check
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish as Latest and read it back
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 release-request/publish_release.py publish release-request
