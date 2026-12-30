@@ -236,8 +236,8 @@
 
 **Issue Analyzer · SDM·Crash 사내 모듈** · 2026-12-30 09:19
 
-- 상태　D4 계약 확정안 / 코어 개발안 제안 / 구현 보류 / 종료 코드 1과 나뉜 TXT는 완주로 확인
-- 다음 조치　업무 GPT가 실행별 완주 확인 방법 결정, 사용자가 코어 1단계 구현 여부 결정
+- 상태　D4 계약 확정안 / 코어 1단계 0.11.62 배포 완료, 사내 설치 미확인 / 2단계와 3단계 구현 보류
+- 다음 조치　업무 GPT가 실행별 완주 확인 방법 결정, 사용자가 코어 2단계(0.11.63) 진행 여부 결정
 - 관련 문서
   - [`L1_ISSUE_ANALYZER_CORE_C0_C7_C8_DEVELOPMENT_PLAN_r0001_20261230_KST.md`](L1_ISSUE_ANALYZER_CORE_C0_C7_C8_DEVELOPMENT_PLAN_r0001_20261230_KST.md) · 올린 시간 2026-12-30 09:19 · [공개 코어 개발안 C0, C7, C8 r0001 · 코어 담당용](L1_ISSUE_ANALYZER_CORE_C0_C7_C8_DEVELOPMENT_PLAN_r0001_20261230_KST.md)
   - [`L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0008_20261230_KST.md`](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0008_20261230_KST.md) · 올린 시간 2026-12-30 08:01 · [이전 통합 설계 r0008](L1_ISSUE_ANALYZER_CRASH_MODULE_DESIGN_HANDOFF_r0008_20261230_KST.md)
