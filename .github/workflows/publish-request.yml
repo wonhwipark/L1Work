@@ -24,6 +24,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
           "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+      - name: Show the upgrade test when the comparison stopped
+        if: failure()
+        run: |
+          unzip -q release-request/job-list_*.zip -d "$RUNNER_TEMP/jl" && cd "$RUNNER_TEMP/jl/job-list"
+          "$RUNNER_TEMP/venv/bin/python" -B -m pytest -q -p no:cacheprovider tests/test_viewer_upgrade.py
       - name: Check every supported Workflow and Kernel pair
         env:
           GH_TOKEN: ${{ github.token }}
