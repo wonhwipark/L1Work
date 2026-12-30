@@ -169,7 +169,7 @@ def run_tests(root, kernel):
 
 def baseline(folder, req):
     rel, pins = latest()
-    check(rel['tag_name']=='public-skills-20261230-issue-analyzer-01163', 'baseline changed')
+    check(rel['tag_name']=='public-skills-20261230-smfd-flow-040', 'baseline changed')
     work = Path(folder)
     index = json.loads(fetch_asset(rel['tag_name'], pins, 'skill-index.json', work).read_bytes())
     check(index['schema_version'] == 1, 'unknown index schema')
