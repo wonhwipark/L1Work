@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261231-l1-cleanup-01312",
+  "title": "Public skills · l1-cleanup 0.13.12",
+  "notes": "Supersedes 0.13.11. Fix report creation and add actual two-run CLI snapshot comparison regression test. Linux disk pressure diagnostics; existing deletion policy unchanged. On-prem host verification pending.",
+  "updates": [
+    {
+      "skill": "l1-cleanup",
+      "version": "0.13.12",
+      "zip": "l1-cleanup_v0_13_12_1231.zip",
+      "sha256": "758fdd751c638a7e551964c0bc1d1b2d0b007950f7a173eaac73695da393dc92"
+    }
+  ]
+}
