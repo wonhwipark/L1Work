@@ -1,13 +1,13 @@
 {
   "tag": "public-skills-20261231-smfd-flow-050",
   "title": "L1 Skills - smfd-flow 0.5.0",
-  "notes": "smfd-flow 0.5.0 (from 0.4.0). 모든 기능을 PC 브라우저에서 보고 고치는 회의 화면 추가(설치된 컴퓨터의 127.0.0.1에만 열림). 승인 절차 제거, 확인되지 않은 내용은 가정으로 표시. 미결 사항, 분석 결과, 변경 블록의 추가, 제외, 복원. Confluence 링크는 사용 중인 AI의 읽기 도구로 본문을 읽음. 모듈과 블록 이름은 사용자가 입력하며 사용자 폴더에 저장. 0.1.2 이후 공개 버전에서 만든 작업은 그대로 이어서 사용하고, 첫 변경 전 사본을 보관. 자동 시험 378건 중 374건 통과, 4건 건너뜀. NOT_RUN: 업무 호스트(Linux), skillsilent와 OpenCode 모델, 실제 Confluence와 PR 도구, SSH 포트 전달, Windows.",
+  "notes": "smfd-flow 0.5.0 (from 0.4.0). 모든 기능을 PC 브라우저에서 보고 고치는 회의 화면 추가(설치된 컴퓨터의 127.0.0.1에만 열림). 승인 절차 제거, 확인되지 않은 내용은 가정으로 표시. 미결 사항, 분석 결과, 변경 블록의 추가, 제외, 복원. Confluence 링크는 사용 중인 AI의 읽기 도구로 본문을 읽음. 모듈과 블록 이름은 사용자가 입력하며 사용자 폴더에 저장. 0.1.2 이후 공개 버전에서 만든 작업은 그대로 이어서 사용하고, 첫 변경 전 사본을 보관. 자동 시험 379건 중 375건 통과, 4건 건너뜀. NOT_RUN: 업무 호스트(Linux), skillsilent와 OpenCode 모델, 실제 Confluence와 PR 도구, SSH 포트 전달, Windows.",
   "updates": [
     {
       "skill": "smfd-flow",
       "version": "0.5.0",
       "zip": "smfd-flow_v0_5_0_1231.zip",
-      "sha256": "2f4ac8438ebb5ee5a94064b0c3f550bbeef5749743c5ad4d8e473f4ccc871ae3",
+      "sha256": "8fa47d06aff8e369bb2cad31e6bd83d79f97c7f1c45487c12279f8fe9d2b9a08",
       "from": "0.4.0"
     }
   ]
