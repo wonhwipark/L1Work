@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261230-l1-cleanup-01310",
+  "title": "L1 Skills - l1-cleanup 0.13.10",
+  "notes": "Linux auto-clean --worktrees removes eligible inactive linked checkouts after 30 days and preserves branches. auto-clean --folder PATH verifies aged skill temporary files, quarantines and immediately purges them. Use --preview to inspect. Existing scheduled retention unchanged. No host installation or scheduling. Windows not tested. SHA-256 a8383c2b991f211fc2696546ede3bfb19a86d179d2d5e90d22a36a266f0a4269",
+  "updates": [
+    {
+      "skill": "l1-cleanup",
+      "version": "0.13.10",
+      "zip": "l1-cleanup_v0_13_10_1230.zip",
+      "sha256": "a8383c2b991f211fc2696546ede3bfb19a86d179d2d5e90d22a36a266f0a4269"
+    }
+  ]
+}
