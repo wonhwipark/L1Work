@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0469",
+  "title": "L1 Skills · job-list 0.4.69 · 지식 조회 응답 읽기 수정과 등록",
+  "notes": "지식 조회 시험과 issue-analyzer 등록을 다시 합니다. 자동으로 한 번 실행되며 붙여 넣을 요청문은 없습니다.\n\n**job-list 0.4.69** (JOB-20261231-KNOWLEDGE-CONNECT-02)\n- 0.4.68은 `skillsilent`가 답 뒤에 붙이는 실행 기록을 스킬의 답으로 읽는 오류가 있었습니다. issue-analyzer와 같은 방식으로 건너뛰게 고쳤습니다.\n- 시험 조회, 확인 조건, 등록과 되돌리기는 0.4.68과 같습니다. 조건이 모두 맞을 때만 `l1-workspace` 지식 사이트에 등록하고, 이미 있는 등록은 바꾸지 않습니다.\n- 세 스킬의 호출이 어떻게 끝났는지와 종료 코드를 숫자로 함께 알립니다.\n- 바꾸는 것은 issue-analyzer의 지식 사이트 설정 하나입니다. 지식 문서, Source Map, 업데이터는 바꾸지 않습니다. 모델 호출 0회입니다.\n\n**되돌리기:** `skillsilent run issue-analyzer knowledge-provider-set -- --site l1-workspace --disabled --json`\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 패키지 시험, 가상 환경에서 0.4.68 위에 설치, 실행 기록이 붙은 응답으로 조회와 등록과 해제, 등록 실패 뒤 복귀, 결과 조회.\n**NOT_RUN:** 업무 호스트 실행, 실제 지식 업데이터와 문서, 독립 리뷰.\n\n- `job-list_v0_4_69_1231.zip` SHA-256 `cd7d85806bd1264f18ce6dd579ef29b764b2e84f5effacf2064759658155c9b6`\n",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.69",
+      "zip": "job-list_v0_4_69_1231.zip",
+      "sha256": "cd7d85806bd1264f18ce6dd579ef29b764b2e84f5effacf2064759658155c9b6",
+      "from": "0.4.68"
+    }
+  ]
+}
