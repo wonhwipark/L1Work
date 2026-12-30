@@ -108,12 +108,16 @@
       "primary_label": "Viewer 0.7.1 · 자동 갱신 및 Linux Sync r0007",
       "related": [
         {
+          "file": "L1_VIEWER_078_APPLY_HANDOFF_r0001_20261230_KST.md",
+          "label": "Viewer 0.7.8 적용 r0001 · 요청문 하나로 적용, 공개 범위, Knowledge 확인 · 마지막에 18·19·20행"
+        },
+        {
           "file": "L1_VIEWER_077_MENU_SWITCH_HANDOFF_r0006_20261230_KST.md",
-          "label": "Viewer 0.7.7 메뉴 전환 r0006 · 남은 연결, 재시작 승인, 전환, 복귀 · 17·18행"
+          "label": "Viewer 0.7.7 메뉴 전환 r0006 · 전환 완료 · 시작 방법과 복귀 참고용"
         },
         {
           "file": "L1_KNOWLEDGE_VIEWER_LINK_STRUCTURE_HANDOFF_r0002_20261230_KST.md",
-          "label": "Knowledge 연동 구조 r0002 · 메뉴 전환 뒤 진행 · 남은 확인은 19행"
+          "label": "Knowledge 연동 구조 r0002 · 19행은 0.7.8 적용 r0001 요청으로 함께 진행"
         },
         {
           "file": "L1_KNOWLEDGE_VIEWER_LINK_STRUCTURE_HANDOFF_r0001_20261230_KST.md",
@@ -216,8 +220,8 @@
           "label": "패키지 출처 r0001"
         }
       ],
-      "status": "Viewer 0.7.7 설치·읽기 전용 시험 통과 · 메뉴 전환 전 · 기존 Viewer 재시작 미승인",
-      "next_action": "r0006 §1 요청 전달 → 17행 회신 → 사용자 \"재시작 승인\" 뒤 전환 → 18행 회신"
+      "status": "Viewer 0.7.7 Work 메뉴 전환 완료 · 0.7.8 / 1.6.86 / 0.7.53 게시됨 · 사내 적용 전",
+      "next_action": "0.7.8 적용 r0001 §1 요청을 업무 GPT에 한 번 전달 → 마지막에 18·19·20행 회신"
     },
     {
       "id": "viewer-today-lead",
