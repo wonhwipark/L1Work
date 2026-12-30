@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261231-l1-cleanup-01311",
+  "title": "Public skills · l1-cleanup 0.13.11",
+  "notes": "Linux disk-pressure inventory: separate OpenCode/onprem, VS Code, Git worktrees, shared objects; allocated sizes, growth snapshots and existing cleanup previews. Existing deletion and approval policies unchanged. Actual on-prem host verification pending.",
+  "updates": [
+    {
+      "skill": "l1-cleanup",
+      "version": "0.13.11",
+      "zip": "l1-cleanup_v0_13_11_1231.zip",
+      "sha256": "465288f8fc2ff55737061691d7977f9cd8bd351e885af49e98878a772395bc83"
+    }
+  ]
+}
