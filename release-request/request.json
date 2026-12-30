@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-smfd-flow-051",
+  "title": "L1 Skills - smfd-flow 0.5.1",
+  "notes": "smfd-flow 0.5.1 (from 0.5.0). 자료 확인 질문에 번호로 답하면 말한 항목만 변경. 0.5.0은 말하지 않은 항목까지 반영했음. 질문은 7건씩, '네'는 보여 준 항목만 반영. 보류, 다음 회의, 확인 필요는 글을 바꾸지 않고 미결 사항으로 등록. 정정은 분명한 말에만 적용하고 전후를 표시. 요청의 둘째 줄 이후 링크도 등록하고, 붙여 넣은 대화 안의 링크는 열지 않음. 0.5.0까지 만든 작업은 그대로 이어서 사용. 0.5.0에서 이미 반영된 항목은 바꾸지 않으므로 필요하면 번호로 제외. 자동 시험 486건 중 482건 통과, 4건 건너뜀. NOT_RUN: 업무 호스트(Linux), skillsilent와 OpenCode 모델, 실제 Confluence와 PR 도구, SSH 포트 전달, Windows.",
+  "updates": [
+    {
+      "skill": "smfd-flow",
+      "version": "0.5.1",
+      "zip": "smfd-flow_v0_5_1_1231.zip",
+      "sha256": "8970efe0aafe87e5602570127fe431dda8c4a2dec8123a33beef178fc895489a",
+      "from": "0.5.0"
+    }
+  ]
+}
