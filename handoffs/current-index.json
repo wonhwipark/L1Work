@@ -462,9 +462,13 @@
     {
       "id": "issue-analyzer-crash",
       "title": "Issue Analyzer · SDM·Crash 사내 모듈",
-      "primary": "L1_ISSUE_ANALYZER_SDM_CRASH_MODULE_CONTRACT_D4_r0001_20261230_KST.md",
-      "primary_label": "모듈 계약 D4 r0001 · 업무 GPT 전달용",
+      "primary": "L1_ISSUE_ANALYZER_SDM_MODULE_REGISTRATION_r0001_20261230_KST.md",
+      "primary_label": "SDM 모듈 등록 안내 r0001 (0.11.63) · 업무 GPT 전달용",
       "related": [
+        {
+          "file": "L1_ISSUE_ANALYZER_SDM_CRASH_MODULE_CONTRACT_D4_r0001_20261230_KST.md",
+          "label": "모듈 계약 D4 r0001"
+        },
         {
           "file": "L1_ISSUE_ANALYZER_CORE_C0_C7_C8_DEVELOPMENT_PLAN_r0001_20261230_KST.md",
           "label": "공개 코어 개발안 C0, C7, C8 r0001 · 코어 담당용"
@@ -502,8 +506,8 @@
           "label": "이전 r0001 · 덤프 해석 중심"
         }
       ],
-      "status": "D4 계약 확정안 / 코어 1단계 0.11.62 배포 완료, 사내 설치 미확인 / 2단계와 3단계 구현 보류",
-      "next_action": "업무 GPT가 실행별 완주 확인 방법 결정, 사용자가 코어 2단계(0.11.63) 진행 여부 결정"
+      "status": "코어 0.11.63 배포 완료(ia-sdm/2 연결, 나뉜 TXT) / 사내 SDM 모듈 M01~M15 통과(사용자 전달) / 사내 연결 미확인 / 0.11.64 구현 보류",
+      "next_action": "업무 GPT가 등록 안내 §5에 따라 시험용 홈에서 연결을 확인하고 회신"
     }
   ]
 }
