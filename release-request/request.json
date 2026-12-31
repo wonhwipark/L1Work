@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0472",
+  "title": "L1 Skills · job-list 0.4.72 · 지식 문서 목록",
+  "notes": "job-list 0.4.72 (from 0.4.71). 지식 문서의 목록 파일을 job-list 자신의 폴더에 한 번 만들고, 목록 도구를 사본에서 시험합니다. 업데이터에 붙이지 않고 지식 문서, Source Map, Viewer, 예약을 바꾸지 않습니다. 0.4.70과 0.4.71의 Job이 실행 전이면 취소하지 않고 먼저 실행합니다. 결과는 숫자 두 줄이고 모델 호출은 0회입니다. NOT_RUN: 업무 호스트 실행, 실제 지식 업데이터와 문서, 독립 리뷰.",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.72",
+      "zip": "job-list_v0_4_72_1231.zip",
+      "sha256": "2c577b2830dc8f4646e57d3a2a759eaf6d2e124c9e0f9fe774d2a19d43082acd",
+      "from": "0.4.71"
+    }
+  ]
+}
