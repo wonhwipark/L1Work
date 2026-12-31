@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-viewer-083",
+  "title": "L1 Skills · Viewer 0.8.3 · 지식 문서 목록",
+  "notes": "지식 문서 목록 화면을 더했습니다. **이 게시만으로 사내 화면은 바뀌지 않습니다.**\n\n**Viewer 0.8.3**\n- 새 화면 [지식 목록]: 지식 문서를 폴더별로 보여 주고, 제목·ID·경로·적용 범위로 검색하고, 승인 상태로 거릅니다. 읽기만 하며 문서 본문은 열지 않습니다.\n- 서버가 목록 파일의 위치를 정하고 정책에서 켤 때만 열립니다. 켜지 않으면 링크가 없고 업무 화면은 0.8.2와 같습니다. 열려면 서버 쪽 연결 파일도 바꿔야 합니다.\n- 지원하는 Workflow·Kernel 조합과 연결 방식 번호는 0.8.2와 같습니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 가상 원장과 가상 목록, 다섯 Workflow·Kernel 조합, Chrome 시험.\n**NOT_RUN:** 사내 설치와 적용, 실제 목록 파일, 독립 리뷰.\n\n- `l1-workspace-viewer_v0_8_3_1231.zip` SHA-256 `ac9a2a384f99eb4c945c51e666c18e4f6f44d2f216c64baad973c1ddf9d5dc11`\n",
+  "updates": [
+    {
+      "skill": "l1-workspace-viewer",
+      "version": "0.8.3",
+      "zip": "l1-workspace-viewer_v0_8_3_1231.zip",
+      "sha256": "ac9a2a384f99eb4c945c51e666c18e4f6f44d2f216c64baad973c1ddf9d5dc11",
+      "from": "0.8.2"
+    }
+  ]
+}
