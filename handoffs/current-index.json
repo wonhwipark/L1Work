@@ -329,9 +329,13 @@
     {
       "id": "l1hub-cowork",
       "title": "L1Hub · CoWork 셋업",
-      "primary": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0012_20261231_KST.md",
-      "primary_label": "L1Hub 셋업 r0012 · 스킬 전달과 l1-workspace 자동 업로드",
+      "primary": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0013_20261231_KST.md",
+      "primary_label": "L1Hub 셋업 r0013 · job-list 실행과 Windows 설치",
       "related": [
+        {
+          "file": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0012_20261231_KST.md",
+          "label": "이전 L1Hub 셋업 r0012 · 업무 GPT 요청문 방식"
+        },
         {
           "file": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0011_20261211_KST.md",
           "label": "이전 통합 셋업 r0011 · CoWork 결과 교환과 G0~G4 참고용"
@@ -349,8 +353,8 @@
           "label": "L1Work 운영구조 v1.5 · HTML 안내 r0001"
         }
       ],
-      "status": "r0012 게시 / 업무 환경 적용 전",
-      "next_action": "r0012 §4 요청을 업무 GPT에 한 번 전달 → 마지막에 31행 회신 → 이어서 §5 Windows 요청, 32행 회신"
+      "status": "스킬 네 개 전달과 l1-workspace 자동 업로드 적용 / SDM·crash 묶음 남음",
+      "next_action": "업무 GPT가 SDM 모듈을 등록한 뒤 l1-issue-modules 묶음 제작"
     },
     {
       "id": "issue-analyzer-l1hub",
