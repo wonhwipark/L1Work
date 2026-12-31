@@ -260,26 +260,44 @@ def gh(*args):
 def publish(folder):
     folder, req = load_request(folder)
     tag = req['tag']
-    check(not gh('api', 'repos/%s/git/matching-refs/tags/%s' % (REPO, tag), '--jq', '.[].ref'), 'tag exists')
-    check(not gh('api', '--paginate', 'repos/%s/releases?per_page=100' % REPO, '--jq',
-                 '.[]|select(.tag_name=="%s")|.id' % tag), 'release or draft exists')
+    # Resolve uncertain prior create before any further write.
+    def find():
+        return [r for line in gh('api', '--paginate', 'repos/%s/releases?per_page=100' % REPO,
+                             '--jq', '[.[]|select(.tag_name=="%s")]' % tag).splitlines() for r in json.loads(line)]
+    existing=find()
+    check(len(existing)<=1,'multiple matching releases')
+    if existing and not existing[0]['draft']:
+        confirm(folder)
+        return
     with tempfile.TemporaryDirectory() as t:
         out = Path(t) / 'out'
         base, expected = build(folder, req, out)
-
-        def match(release):
-            have = {a['name']: a['digest'] for a in release['assets']}
-            check(have == {n: 'sha256:' + d for n, d in expected.items()}, 'uploaded assets differ')
-
-        gh('release', 'create', tag, '-R', REPO, '--draft', '--target', gh_head(),
-           '--title', req['title'], '--notes', req['notes'], *map(str, sorted(out.iterdir())))
-        draft = next(r for r in json.loads(gh('api', 'repos/%s/releases?per_page=100' % REPO))
-                     if r['tag_name'] == tag)
-        match(draft)
-        check(latest()[0]['id'] == base['id'], 'Latest changed while preparing; delete the draft and rerun')
-        gh('release', 'edit', tag, '-R', REPO, '--draft=false', '--prerelease=false', '--latest')
+        accepted_targets={'b7d1a7d112b1979fe8c16c9b520c44bf8538bb9d',gh_head()}
+        if not existing:
+            check(not gh('api','repos/%s/git/matching-refs/tags/%s' % (REPO,tag),'--jq','.[].ref'),'tag exists without draft')
+            try:
+                gh('release','create',tag,'-R',REPO,'--draft','--target',gh_head(),
+                   '--title',req['title'],'--notes',req['notes'])
+            except subprocess.CalledProcessError:
+                # Failure can be ambiguous; re-query instead of duplicating the create.
+                time.sleep(5)
+                check(bool(find()),'create failed and draft absent')
+            existing=find()
+        check(len(existing)==1,'draft missing')
+        draft=existing[0]
+        check(draft['draft'] and not draft['prerelease'] and draft['target_commitish'] in accepted_targets
+              and draft['name']==req['title'] and draft['body']==req['notes'],'unexpected draft identity')
+        have={a['name']:a['digest'] for a in draft['assets']}
+        check(all(n in expected and d=='sha256:'+expected[n] for n,d in have.items()),'existing draft asset mismatch')
+        missing=[str(out/n) for n in sorted(set(expected)-set(have))]
+        if missing:
+            gh('release','upload',tag,'-R',REPO,*missing)
+        draft=find()[0]
+        have={a['name']:a['digest'] for a in draft['assets']}
+        check(have=={n:'sha256:'+h for n,h in expected.items()},'uploaded assets differ')
+        check(latest()[0]['id']==base['id'],'Latest changed while preparing; draft retained')
+        gh('release','edit',tag,'-R',REPO,'--draft=false','--prerelease=false','--latest')
     confirm(folder)
-
 
 def gh_head():
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
