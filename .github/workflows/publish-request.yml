@@ -1,4 +1,4 @@
-name: job-list 0.4.74 stable · apply Viewer 0.8.3
+name: Viewer 0.8.4 and job-list 0.4.75 stable
 on:
   push:
     branches: ['claude/project-thread-f916oq']
@@ -24,6 +24,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
           "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+      - name: Check every supported Workflow and Kernel pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/venv/bin/python" release-request/review/pair_check.py "$RUNNER_TEMP/attempts.json" "$RUNNER_TEMP/overview.json"'
   publish:
     needs: check
     permissions:

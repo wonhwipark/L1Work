@@ -1,14 +1,21 @@
 {
-  "tag": "public-skills-20261231-job-list-0474",
-  "title": "L1 Skills · job-list 0.4.74 · Viewer 0.8.3과 지식 문서 목록 적용",
-  "notes": "job-list 0.4.74 (from 0.4.73). 새 Work 화면을 Viewer 0.8.3으로 바꾸고 지식 문서 목록을 엽니다. 새 폴더에 설치해 다른 포트에서 업무 화면과 목록을 시험한 뒤에만 바꾸고, 실패하면 이전 버전으로 되돌립니다. 기존 Viewer, 원장, 지식 문서, 매일 갱신 예약은 바꾸지 않습니다. 0.4.70부터 0.4.73까지의 Job이 실행 전이면 취소하지 않고 먼저 실행합니다. 결과는 숫자 두 줄이고 모델 호출은 0회입니다. NOT_RUN: 업무 호스트 실행, 독립 리뷰.",
+  "tag": "public-skills-20270101-viewer-084-job-list-0475",
+  "title": "L1 Skills · Viewer 0.8.4 · job-list 0.4.75 · 글꼴과 화면 톤, 지식 문서 목록 적용",
+  "notes": "Viewer 0.8.4 (from 0.8.3): 업무 화면과 지식 목록의 글꼴 크기와 화면 톤을 고쳤습니다. 서버 코드와 연결 방식은 같습니다. job-list 0.4.75 (from 0.4.74): 새 Work 화면을 Viewer 0.8.4로 바꾸고 지식 문서 목록을 엽니다. 목록을 찾는 위치를 고쳤고, 새 Work와 기존 Viewer가 보이지 않으면 아무것도 바꾸지 않고 이 서버에서 보이는 것을 숫자로 알립니다. 다른 포트에서 시험한 뒤에만 바꾸고, 실패하면 이전 버전으로 되돌립니다. 0.4.70부터 0.4.73까지의 Job이 실행 전이면 먼저 실행합니다. 결과는 숫자 세 줄이고 모델 호출은 0회입니다. NOT_RUN: 업무 호스트 실행, 독립 리뷰.",
   "updates": [
     {
+      "skill": "l1-workspace-viewer",
+      "version": "0.8.4",
+      "zip": "l1-workspace-viewer_v0_8_4_1231.zip",
+      "sha256": "de486959f0bc5741b47ed78f96eddbae3176a6f6d2b4d47fc7a2150c3e5893bf",
+      "from": "0.8.3"
+    },
+    {
       "skill": "job-list",
-      "version": "0.4.74",
-      "zip": "job-list_v0_4_74_1231.zip",
-      "sha256": "055c6957f3cb3fd31dacc3d3436e892f57d484f85f0d6e3f7179143f6e5ae11a",
-      "from": "0.4.73"
+      "version": "0.4.75",
+      "zip": "job-list_v0_4_75_0101.zip",
+      "sha256": "fb9b626c80d92274ade9a0346bf1df2c4bb7749054610cd15b48f550d54bdb35",
+      "from": "0.4.74"
     }
   ]
 }
