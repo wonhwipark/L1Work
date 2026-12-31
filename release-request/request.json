@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0473",
+  "title": "L1 Skills · job-list 0.4.73 · 지식 문서 목록 자동 갱신",
+  "notes": "job-list 0.4.73 (from 0.4.72). 지식 문서 목록을 l1-workspace의 index 폴더에 만들고 매일 23:40과 00:40(한국 시간)에 다시 만듭니다. 사용자 crontab에 표시가 붙은 줄을 넣으며, cron 실행을 먼저 확인하고 안 되면 줄을 뺍니다. 지식 문서, Source Map, 업데이터, Viewer는 바꾸지 않습니다. 0.4.70부터 0.4.72까지의 Job이 실행 전이면 취소하지 않고 먼저 실행합니다. 결과는 숫자 두 줄이고 모델 호출은 0회입니다. NOT_RUN: 업무 호스트 실행, 독립 리뷰.",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.73",
+      "zip": "job-list_v0_4_73_1231.zip",
+      "sha256": "8f254985e3f4b9b95b8d7adea96aa26a563f6217a937a4a6c753b17fdb0036a2",
+      "from": "0.4.72"
+    }
+  ]
+}
