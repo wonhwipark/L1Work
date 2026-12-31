@@ -1,14 +1,14 @@
 {
-  "tag": "public-skills-20261231-viewer-083",
-  "title": "L1 Skills · Viewer 0.8.3 · 지식 문서 목록",
-  "notes": "지식 문서 목록 화면을 더했습니다. **이 게시만으로 사내 화면은 바뀌지 않습니다.**\n\n**Viewer 0.8.3**\n- 새 화면 [지식 목록]: 지식 문서를 폴더별로 보여 주고, 제목·ID·경로·적용 범위로 검색하고, 승인 상태로 거릅니다. 읽기만 하며 문서 본문은 열지 않습니다.\n- 서버가 목록 파일의 위치를 정하고 정책에서 켤 때만 열립니다. 켜지 않으면 링크가 없고 업무 화면은 0.8.2와 같습니다. 열려면 서버 쪽 연결 파일도 바꿔야 합니다.\n- 지원하는 Workflow·Kernel 조합과 연결 방식 번호는 0.8.2와 같습니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 가상 원장과 가상 목록, 다섯 Workflow·Kernel 조합, Chrome 시험.\n**NOT_RUN:** 사내 설치와 적용, 실제 목록 파일, 독립 리뷰.\n\n- `l1-workspace-viewer_v0_8_3_1231.zip` SHA-256 `ac9a2a384f99eb4c945c51e666c18e4f6f44d2f216c64baad973c1ddf9d5dc11`\n",
+  "tag": "public-skills-20261231-job-list-0474",
+  "title": "L1 Skills · job-list 0.4.74 · Viewer 0.8.3과 지식 문서 목록 적용",
+  "notes": "job-list 0.4.74 (from 0.4.73). 새 Work 화면을 Viewer 0.8.3으로 바꾸고 지식 문서 목록을 엽니다. 새 폴더에 설치해 다른 포트에서 업무 화면과 목록을 시험한 뒤에만 바꾸고, 실패하면 이전 버전으로 되돌립니다. 기존 Viewer, 원장, 지식 문서, 매일 갱신 예약은 바꾸지 않습니다. 0.4.70부터 0.4.73까지의 Job이 실행 전이면 취소하지 않고 먼저 실행합니다. 결과는 숫자 두 줄이고 모델 호출은 0회입니다. NOT_RUN: 업무 호스트 실행, 독립 리뷰.",
   "updates": [
     {
-      "skill": "l1-workspace-viewer",
-      "version": "0.8.3",
-      "zip": "l1-workspace-viewer_v0_8_3_1231.zip",
-      "sha256": "ac9a2a384f99eb4c945c51e666c18e4f6f44d2f216c64baad973c1ddf9d5dc11",
-      "from": "0.8.2"
+      "skill": "job-list",
+      "version": "0.4.74",
+      "zip": "job-list_v0_4_74_1231.zip",
+      "sha256": "055c6957f3cb3fd31dacc3d3436e892f57d484f85f0d6e3f7179143f6e5ae11a",
+      "from": "0.4.73"
     }
   ]
 }
