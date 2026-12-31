@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0013_20261231_KST.md",
+      "title": "L1Hub 셋업 인계서 r0013",
+      "published_on": "2026-12-31"
+    },
+    {
       "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0012_20261231_KST.md",
       "title": "L1Hub 셋업 인계서 r0012",
       "published_on": "2026-12-31"
@@ -9,11 +14,6 @@
     {
       "filename": "M2850_feature_survey_handoff_r0001_20261230_KST.md",
       "title": "M2850 FR1 200MHz · 8Rx · 4Tx 조사·검토 인계서 r0001",
-      "published_on": "2026-12-30"
-    },
-    {
-      "filename": "L1_VIEWER_078_APPLY_HANDOFF_r0001_20261230_KST.md",
-      "title": "Viewer 0.7.8 적용 인계서 · 한 번 붙여 넣고 마지막에 한 번 회신",
       "published_on": "2026-12-30"
     }
   ]
