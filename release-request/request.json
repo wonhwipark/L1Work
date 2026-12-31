@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0470",
+  "title": "L1 Skills · job-list 0.4.70 · 코드 41 원인, 지식 반영, Source Map 정확도 확인",
+  "notes": "그룹 지식 조회가 코드 41로 실패하는 이유, 분석 보고서에 지식이 나왔는지, Source Map이 지금 소스와 맞는지 확인합니다. 자동으로 한 번 실행되며 붙여 넣을 요청문은 없습니다.\n\n**job-list 0.4.70** (JOB-20261231-KNOWLEDGE-CAUSE-01)\n- 읽기 전용입니다. 등록, 승인, 복구를 하지 않고 Source Map, 지식, 소스를 고치지 않습니다. 모델 호출 0회입니다.\n- `skillsilent`의 정의와 실제 오류에서 41의 뜻을 찾고, 지식 등록 뒤의 보고서와 승인된 결과가 없는 이유를 확인합니다.\n- Source Map 항목을 소스와 대조합니다. 이 측정이 실패하거나 시간이 넘어도 앞의 확인은 남습니다.\n- 회신은 숫자 두 줄입니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 패키지 시험, 가상 환경에서 0.4.69 위에 설치와 실행과 결과 조회, 틀린 항목과 오래된 항목의 수를 아는 가상 Source Map 대조.\n**NOT_RUN:** 업무 호스트 실행, 실제 Source Map과 소스, 독립 리뷰.\n\n- `job-list_v0_4_70_1231.zip` SHA-256 `661409a665d5cd0b3dbafb8d31f382ce9610a7f79173bbcbf92160010bda26c6`\n",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.70",
+      "zip": "job-list_v0_4_70_1231.zip",
+      "sha256": "661409a665d5cd0b3dbafb8d31f382ce9610a7f79173bbcbf92160010bda26c6",
+      "from": "0.4.69"
+    }
+  ]
+}
