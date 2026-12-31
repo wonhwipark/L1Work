@@ -1,0 +1,13 @@
+{
+  "tag": "public-skills-20261231-l1-cleanup-01313",
+  "title": "Public skills · l1-cleanup 0.13.13",
+  "notes": "Integrate Linux pressure-audit into existing scheduled-clean, with pre-clean inventory and post-clean measured disk free-space delta in daily reports. Explicit /l1-cleanup 정리해줘 follows the same saved-policy workflow. Existing deletion authorizations, cron settings, retention and safety gates unchanged. Actual on-prem host validation pending.",
+  "updates": [
+    {
+      "skill": "l1-cleanup",
+      "version": "0.13.13",
+      "zip": "l1-cleanup_v0_13_13_1231.zip",
+      "sha256": "49e7470aec4531af6f9a939b3a408d26e42f2558961bfa86980928248935b917"
+    }
+  ]
+}
