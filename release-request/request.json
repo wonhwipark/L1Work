@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20261231-job-list-0471",
+  "title": "L1 Skills · job-list 0.4.71 · L1Hub 셋업",
+  "notes": "job-list 0.4.71 (from 0.4.70). L1Hub 셋업 인계서 r0012의 Linux 요청을 Job으로 옮겼습니다. 스킬 다섯 개 게시, l1-workspace 매시간 자동 업로드, SDM·crash 모듈 묶음. 공개 서비스에 있는 저장소이거나 사람 없이 push할 수 없으면 올리지 않습니다. 0.4.70의 Job이 실행 전이면 먼저 실행합니다. 결과는 숫자 두 줄입니다. NOT_RUN: 업무 호스트 실행, 실제 L1Hub push, 실제 cron, 실제 SDM 파서, Windows 설치.",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.71",
+      "zip": "job-list_v0_4_71_1231.zip",
+      "sha256": "978961349ab4ed118cb3aa3860c7eded8f3ad049c784808d99c458b2d324bfd8",
+      "from": "0.4.70"
+    }
+  ]
+}
