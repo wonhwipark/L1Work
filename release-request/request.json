@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20270101-job-list-0479",
+  "title": "L1 Skills · job-list 0.4.79 · 멈춘 이슈 분석 이어서 진행",
+  "notes": "휴일에 멈춘 이슈 하나의 분석을 사람 없이 이어서 보고서까지 만듭니다. 자동으로 한 번 실행되며 붙여 넣을 요청문은 없습니다.\n\n**job-list 0.4.79** (JOB-20270101-ISSUE-CONTINUE-01)\n- Work 원장에서 정해진 Work를 찾고, 지난 분석이 쓴 로그와 코드 폴더를 이어받습니다.\n- issue-analyzer 0.11.66의 등록된 동작으로 분석하고, 업무 호스트의 OpenCode 모델이 판단을 씁니다. 모델은 도구를 쓸 수 없고 최대 두 번 부릅니다.\n- Work 원장, 소스, Source Map은 읽기만 합니다. 코드 수정, PR, Jira 등록은 하지 않습니다.\n- 이어갈 수 없으면 어디에서 왜 멈췄는지 숫자로 알립니다. 회신은 숫자 세 줄입니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 패키지 시험, 실제 issue-analyzer 0.11.66과 공개 C++ 코드로 로그에서 보고서까지 실행, 로그 변환 실패와 모델 오류 흉내.\n**NOT_RUN:** 업무 호스트 실행, 실제 로그와 소스, 실제 OpenCode 모델, 독립 리뷰.\n\n- `job-list_v0_4_79_0101.zip` SHA-256 `3e71a8c19d8c977e5da0d660b15d8d6194ca59f60170cb31a9fa07c70d7906e1`\n",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.79",
+      "zip": "job-list_v0_4_79_0101.zip",
+      "sha256": "3e71a8c19d8c977e5da0d660b15d8d6194ca59f60170cb31a9fa07c70d7906e1",
+      "from": "0.4.78"
+    }
+  ]
+}
