@@ -516,6 +516,15 @@
       ],
       "status": "코어 0.11.63 배포 완료(ia-sdm/2 연결, 나뉜 TXT) / 사내 SDM 모듈 M01~M15 통과(사용자 전달) / 사내 연결 미확인 / 0.11.64 구현 보류",
       "next_action": "업무 GPT가 등록 안내 §5에 따라 시험용 홈에서 연결을 확인하고 회신"
+    },
+    {
+      "id": "joblist-opencode-call",
+      "title": "Job-list · 모델 호출 오류",
+      "primary": "L1_JOBLIST_OPENCODE_CALL_ERROR_ANALYSIS_HANDOFF_r0001_20270102_KST.md",
+      "primary_label": "원인 분석 r0001 · 기록 확인과 호출 시험 10가지",
+      "related": [],
+      "status": "0.4.80, 0.4.81 모델 호출이 모두 오류 / 원인 미확인 / 사내 진단 NOT_RUN",
+      "next_action": "§1 요청문을 업무 GPT에 전달 → §6의 E, C, P, K 줄 회신"
     }
   ]
 }
