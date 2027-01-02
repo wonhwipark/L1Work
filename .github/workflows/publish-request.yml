@@ -1,4 +1,4 @@
-name: job-list 0.4.82 stable · nightly L1 knowledge
+name: job-list 0.4.83 stable · nightly L1 knowledge drafts
 on:
   push:
     branches: ['claude/project-thread-0x0796']
