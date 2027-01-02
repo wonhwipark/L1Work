@@ -2,6 +2,11 @@
   "schema": "L1WORK_HANDOFF_HISTORY_V1",
   "entries": [
     {
+      "filename": "L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md",
+      "title": "job-list 모델 호출 오류 분석·디버깅 인계서 r0002",
+      "published_on": "2027-01-02"
+    },
+    {
       "filename": "L1_JOBLIST_OPENCODE_CALL_ERROR_ANALYSIS_HANDOFF_r0001_20270102_KST.md",
       "title": "job-list 모델 호출 오류 원인 분석 인계서 r0001",
       "published_on": "2027-01-02"
@@ -10,11 +15,6 @@
       "filename": "L1_VIEWER_083_SERVER_CHECK_NUMERIC_HANDOFF_r0001_20270101_KST.md",
       "title": "Viewer 0.8.3 서버 쪽 점검 인계서 r0001 · 객관식 숫자 회신",
       "published_on": "2027-01-01"
-    },
-    {
-      "filename": "L1_COWORK_WINDOWS_LINUX_SETUP_HANDOFF_r0013_20261231_KST.md",
-      "title": "L1Hub 셋업 인계서 r0013",
-      "published_on": "2026-12-31"
     }
   ]
 }
