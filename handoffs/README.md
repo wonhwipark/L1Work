@@ -1,12 +1,13 @@
 <!-- BEGIN HANDOFF_CURRENT_INDEX: managed by scripts/build_handoff_current_index.py -->
 # L1 업무 인계
 
-**최신 인계서 23개** · 등록 검토 대기 41개 · 한국 시간 기준
+**최신 인계서 23개** · 등록 검토 대기 42개 · 한국 시간 기준
 
 [Viewer와 화면 관리](#viewer와-화면-관리) · [분석과 지식](#분석과-지식) · [협업과 운영](#협업과-운영) · [이력](#이전-기록)
 
 ## 최근 올린 문서
 
+- **2027-01-02 13:25**　[`L1_VIEWER_WORK_RECORD_CHECK_OPENCODE_HANDOFF_r0001_20270102_KST.md`](L1_VIEWER_WORK_RECORD_CHECK_OPENCODE_HANDOFF_r0001_20270102_KST.md)
 - **2027-01-02 09:16**　[`L1_JOBLIST_SELF_DEBUG_IMPROVEMENT_HANDOFF_r0001_20270102_KST.md`](L1_JOBLIST_SELF_DEBUG_IMPROVEMENT_HANDOFF_r0001_20270102_KST.md)
 - **2027-01-02 09:11**　[`L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md`](L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md)
 - **2027-01-02 02:01**　[`L1_JOBLIST_OPENCODE_CALL_ERROR_ANALYSIS_HANDOFF_r0001_20270102_KST.md`](L1_JOBLIST_OPENCODE_CALL_ERROR_ANALYSIS_HANDOFF_r0001_20270102_KST.md)
@@ -16,7 +17,6 @@
 - **2026-12-30 21:18**　[`L1_ISSUE_ANALYZER_SDM_MODULE_REGISTRATION_r0001_20261230_KST.md`](L1_ISSUE_ANALYZER_SDM_MODULE_REGISTRATION_r0001_20261230_KST.md)
 - **2026-12-30 14:43**　[`M2850_code_survey_prompt_r0001_20261229_KST.md`](M2850_code_survey_prompt_r0001_20261229_KST.md)
 - **2026-12-30 14:43**　[`M2850_feature_survey_handoff_r0001_20261230_KST.md`](M2850_feature_survey_handoff_r0001_20261230_KST.md)
-- **2026-12-30 10:14**　[`L1_VIEWER_078_APPLY_HANDOFF_r0001_20261230_KST.md`](L1_VIEWER_078_APPLY_HANDOFF_r0001_20261230_KST.md)
 
 > 올린 시간은 문서를 처음 게시한 한국 시간입니다. 분야별 상세의 날짜는 보완 문서를 포함한 최근 변경일입니다. 설치·적용 여부는 분야별 상세에서 확인하세요.
 
@@ -299,10 +299,11 @@
 ## 등록 검토
 
 <details>
-<summary>미분류 문서 41개 보기</summary>
+<summary>미분류 문서 42개 보기</summary>
 
 정본 미분류 / 실제 적용 미확인 · 검토 후 [인덱스](current-index.json)에 등록하세요.
 
+- [`L1_VIEWER_WORK_RECORD_CHECK_OPENCODE_HANDOFF_r0001_20270102_KST.md`](L1_VIEWER_WORK_RECORD_CHECK_OPENCODE_HANDOFF_r0001_20270102_KST.md) · 올린 시간 2027-01-02 13:25
 - [`L1_VIEWER_083_SERVER_CHECK_NUMERIC_HANDOFF_r0001_20270101_KST.md`](L1_VIEWER_083_SERVER_CHECK_NUMERIC_HANDOFF_r0001_20270101_KST.md) · 올린 시간 2027-01-01 15:38
 - [`M2850_code_survey_prompt_r0001_20261229_KST.md`](M2850_code_survey_prompt_r0001_20261229_KST.md) · 올린 시간 2026-12-30 14:43
 - [`M2850_feature_survey_handoff_r0001_20261230_KST.md`](M2850_feature_survey_handoff_r0001_20261230_KST.md) · 올린 시간 2026-12-30 14:43
