@@ -1,5 +1,7 @@
 # job-list 모델 호출 오류 원인 분석 인계서 r0001
 
+> 이 문서는 [r0002](L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md)로 대체됐다. 진단뿐 아니라 수정과 재시험까지 담은 r0002를 쓴다.
+
 작성 2027-01-02 (한국 시간) · 대상 업무 GPT · job-list 0.4.80, 0.4.81
 
 ## 1. 요청
