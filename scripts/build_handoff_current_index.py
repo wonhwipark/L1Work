@@ -102,7 +102,7 @@ def build():
                             "viewer-joblist", "viewer-analyzer")),
         ("분석과 지식", ("issue-analyzer-rca", "issue-analyzer-l1hub", "clpr-workspace-history",
                       "recovery", "updater", "source-map")),
-        ("협업과 운영", ("l1hub-cowork", "job-mcp", "part-operation-agent", "control-center")),
+        ("협업과 운영", ("l1hub-cowork", "job-mcp", "joblist-opencode-call", "joblist-self-debug", "joblist-knowledge-night", "part-operation-agent", "control-center")),
     ]
     known = {k for _, keys in groups for k in keys}
     groups.append(("기타", sorted(ids - known)))

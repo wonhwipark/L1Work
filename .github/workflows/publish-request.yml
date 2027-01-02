@@ -1,7 +1,9 @@
-name: job-list 0.4.88 stable · nightly L1 knowledge drafts without a pre-question
+# Claude pushes release-request/ to a working branch after the user approves that release.
+# Guide: handoffs/L1WORK_RELEASE_PUBLISH_GUIDE_r0003_20270102_KST.md
+name: Publish release request
 on:
   push:
-    branches: ['claude/project-thread-0x0796']
+    branches: ['release/**', 'claude/**']
     paths: ['release-request/**']
 concurrency:
   group: l1work-public-skill-release
@@ -23,7 +25,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install pytest==8.4.2 PyYAML==6.0.2
-          "$RUNNER_TEMP/venv/bin/python" release-request/publish_release.py verify release-request
+          "$RUNNER_TEMP/venv/bin/python" scripts/publish_release.py verify release-request
   publish:
     needs: check
     permissions:
@@ -37,4 +39,4 @@ jobs:
       - name: Publish as Latest and read it back
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 release-request/publish_release.py publish release-request
+        run: python3 scripts/publish_release.py publish release-request
