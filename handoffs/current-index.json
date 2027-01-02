@@ -544,6 +544,20 @@
       ],
       "status": "설계 인계 / 구현·시험·배포 NOT_RUN / r0002 결과와 사내 검토 대기",
       "next_action": "§1 요청문을 업무 GPT에 전달 → §8의 Q 줄과 고칠 점 회신"
+    },
+    {
+      "id": "joblist-knowledge-night",
+      "title": "Job-list · 심야 지식 초안",
+      "primary": "L1_JOBLIST_KNOWLEDGE_NIGHT_CALL_ERROR_FIX_HANDOFF_r0001_20270102_KST.md",
+      "primary_label": "호출 오류 확인·분석·개선 r0001 · 첫 초안까지",
+      "related": [
+        {
+          "file": "L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md",
+          "label": "이슈 분석 job의 호출 오류 r0002 · 원인 번호 공통"
+        }
+      ],
+      "status": "0.4.83이 사전 질문에서 모델 호출 오류로 멈춤 / 원인 미확인 / 사내 확인 NOT_RUN",
+      "next_action": "§1 요청문을 업무 GPT에 전달 → §7의 줄 회신"
     }
   ]
 }
