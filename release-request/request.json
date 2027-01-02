@@ -1,0 +1,14 @@
+{
+  "tag": "public-skills-20270102-job-list-0485",
+  "title": "L1 Skills · job-list 0.4.85 · 갱신 뒤 결과 조회 재로드 실패 수정",
+  "notes": "0.4.82가 떠 있던 MCP 서버에서 0.4.83이나 0.4.84로 갱신하면 `mcp_job_read_bridge` 재로드가 `knowledge_night`의 `STEPS`를 찾지 못해 실패하던 문제를 고쳤습니다.\n\n**job-list 0.4.85** (JOB-20270102-ISSUE-VERDICT-03)\n- 재로드할 때 보조 모듈까지 쓰이는 순서대로 모두 새로 읽습니다.\n- Job은 0.4.84와 같습니다. 이미 실행했으면 다시 실행하지 않고 결과만 보여 주고, 아직이면 한 번 실행합니다.\n\n다른 스킬 자산은 그대로입니다.\n\n**확인:** 0.4.81부터 0.4.84까지를 불러 둔 프로세스에서 갱신 후 재로드, 패키지 시험.\n**NOT_RUN:** 업무 호스트 실행, 실제 MCP 서버, 독립 리뷰.\n\n- `job-list_v0_4_85_0102.zip` SHA-256 `f62cdf77a6fa4d3c8decf396b086e6c796afa311caf0a3154b365c07cc4400aa`\n",
+  "updates": [
+    {
+      "skill": "job-list",
+      "version": "0.4.85",
+      "zip": "job-list_v0_4_85_0102.zip",
+      "sha256": "f62cdf77a6fa4d3c8decf396b086e6c796afa311caf0a3154b365c07cc4400aa",
+      "from": "0.4.84"
+    }
+  ]
+}
