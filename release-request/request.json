@@ -1,0 +1,14 @@
+{
+ "tag": "public-skills-20270102-smfd-flow-072",
+ "title": "L1 Skills - smfd-flow 0.7.2",
+ "notes": "smfd-flow 0.7.2 (from 0.7.1). '이전에 작업했던 거 최신 버전으로 재정리해서 대시보드까지 만들어줘' 한 문장으로 이전 작업의 자료를 다시 읽고 회의 화면까지 엶. 다시 스터디가 끝나면 달라진 것과 화면 주소를 한 번에 알림. '다시 스터디해서 회의 화면 보여줘'가 화면만 열던 문제를 고침. 이전 결정, 담당자, 확정한 결론은 그대로 유지. 자동 시험 725건 중 721건 통과, 4건 건너뜀. NOT_RUN: 업무 호스트(Linux), skillsilent와 OpenCode 모델, 실제 code-analyzer·HLD·비교 스킬 연결, 실제 Confluence와 PR 도구, 실제 스터디 폴더, SSH 포트 전달, Windows.",
+ "updates": [
+  {
+   "skill": "smfd-flow",
+   "version": "0.7.2",
+   "zip": "smfd-flow_v0_7_2_0102.zip",
+   "sha256": "46e1e8aa4387588248f5d63b133afc769fd23f9413a10c56060dbdde6b221455",
+   "from": "0.7.1"
+  }
+ ]
+}
