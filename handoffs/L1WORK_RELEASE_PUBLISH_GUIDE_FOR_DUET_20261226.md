@@ -1,5 +1,7 @@
 # L1Work 스킬 Release 게시 가이드 (Claude Duet용) · 2026-12-26
 
+> **폐기됨 (2027-01-02).** 이 문서(r0001)를 따르지 않는다. 사용자가 게시를 승인하면 Claude가 직접 Release를 만든다. 현재 가이드는 [L1WORK_RELEASE_PUBLISH_GUIDE_r0003_20270102_KST.md](L1WORK_RELEASE_PUBLISH_GUIDE_r0003_20270102_KST.md)이다. 아래는 이력으로만 남긴다.
+
 대상 저장소 `wonhwipark/L1Work`. 작업 환경에서 **Release를 직접 만들 수 없어도**, 브랜치에 파일을 push하면 GitHub Actions가 Release를 만든다. Release 생성 API, 태그 push, 별도 토큰은 필요 없다.
 
 ## 0. 시작 전에

@@ -1,11 +1,13 @@
 # L1Work 스킬 Release 게시 가이드 (Claude Duet용) r0002 · 2026-12-26
 
+> **폐기됨 (2027-01-02).** 이 문서(r0002)를 따르지 않는다. 사용자가 게시를 승인하면 Claude가 직접 Release를 만든다. 현재 가이드는 [L1WORK_RELEASE_PUBLISH_GUIDE_r0003_20270102_KST.md](L1WORK_RELEASE_PUBLISH_GUIDE_r0003_20270102_KST.md)이다. 아래는 이력으로만 남긴다.
+
 대상 저장소 `wonhwipark/L1Work`. **r0001을 대체한다. r0001의 "방법 A"(워크플로를 push해 Actions가 Release를 만드는 방식)는 쓰지 않는다.**
 
 ## 0. 원칙
 
-- **Claude는 Release를 만들지 않는다.** 업로드 묶음을 만들고, 사용자가 Releases 화면에서 올린다.
-- 작업 환경이 Release 생성을 막으면 다른 길(Actions 워크플로, API, 별도 토큰, 태그 push)을 찾지 않는다.
+- (폐기, r0003으로 대체) ~~Claude는 Release를 만들지 않는다. 업로드 묶음을 만들고, 사용자가 Releases 화면에서 올린다.~~
+- (폐기, r0003으로 대체) ~~작업 환경이 Release 생성을 막으면 다른 길(Actions 워크플로, API, 별도 토큰, 태그 push)을 찾지 않는다.~~
 - 사용자가 게시를 요청한 스킬만 넣는다. 정식 Release는 skill-updater 사용자에게 자동 배포된다.
 - 게시는 `confirm`이 `RELEASE_VERIFIED`를 출력한 뒤에만 "게시됐다"고 말한다.
 - **l1-fix-workflow 1.6.82는 게시하지 않는다.** `tzdata` 없는 Windows에서 일반 요청이 모두 실패해 1.6.83으로 대체했고, 1.6.83은 이미 게시됐다.
