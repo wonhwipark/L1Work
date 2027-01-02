@@ -530,6 +530,20 @@
       ],
       "status": "0.4.80, 0.4.81 모델 호출이 모두 오류 / 원인 미확인 / 사내 진단과 디버깅 NOT_RUN",
       "next_action": "r0002 §1 요청문을 업무 GPT에 전달 → §7의 줄 회신"
+    },
+    {
+      "id": "joblist-self-debug",
+      "title": "Job-list · 자체 디버깅 개선",
+      "primary": "L1_JOBLIST_SELF_DEBUG_IMPROVEMENT_HANDOFF_r0001_20270102_KST.md",
+      "primary_label": "개선 설계 r0001 · 원인별 자동 조치, 멈춘 단계부터 이어 실행",
+      "related": [
+        {
+          "file": "L1_JOBLIST_OPENCODE_CALL_ERROR_DEBUG_HANDOFF_r0002_20270102_KST.md",
+          "label": "모델 호출 오류 분석·디버깅 r0002 · 먼저 할 일"
+        }
+      ],
+      "status": "설계 인계 / 구현·시험·배포 NOT_RUN / r0002 결과와 사내 검토 대기",
+      "next_action": "§1 요청문을 업무 GPT에 전달 → §8의 Q 줄과 고칠 점 회신"
     }
   ]
 }
